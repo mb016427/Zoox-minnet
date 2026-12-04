@@ -936,6 +936,12 @@ Object.assign(STR.fr,{legal_h:'Mentions légales',legal_privacy:'Politique de co
 Object.assign(STR.ar,{pay_login:'سجّل الدخول بـ Pi الأول عشان تدفع.',pay_cancel:'اتلغى الدفع.',pay_fail:'الدفع مشي. جرّب تاني.',pay_ok:'تم الدفع',pay_ref:'رقم الدفعة',pay_pending:'بيتأكد الدفع...'});
 Object.assign(STR.en,{pay_login:'Sign in with Pi first to pay.',pay_cancel:'Payment cancelled.',pay_fail:'Payment did not go through. Try again.',pay_ok:'Payment complete',pay_ref:'Payment ID',pay_pending:'Confirming the payment...'});
 Object.assign(STR.fr,{pay_login:"Connectez-vous avec Pi d'abord.",pay_cancel:'Paiement annulé.',pay_fail:'Le paiement a échoué. Réessayez.',pay_ok:'Paiement effectué',pay_ref:'Numéro du paiement',pay_pending:'Confirmation du paiement...'});
+Object.assign(STR.ar,{pay_server:'خدمة الدفع مش جاهزة دلوقتي. جرّب بعد شوية.'});
+Object.assign(STR.en,{pay_server:'The payment service is not ready right now. Try again shortly.'});
+Object.assign(STR.fr,{pay_server:"Le service de paiement n'est pas prêt. Réessayez dans un instant."});
+Object.assign(STR.ar,{test_tag:'سعر تجريبي',test_note:'ده سعر تجريبي للاختبار: 1 π بس بدل السعر الحقيقي. هيرجع للسعر الحقيقي قبل الإطلاق.'});
+Object.assign(STR.en,{test_tag:'Test price',test_note:'This is a test price: 1 π instead of the real price. It goes back to the real price before launch.'});
+Object.assign(STR.fr,{test_tag:'Prix test',test_note:"Prix de test : 1 π au lieu du prix réel. Retour au prix réel avant le lancement."});
 
 /* ---------- 22 Arab League countries + main cities [ar,en,fr] ---------- */
 const CO=[
@@ -1089,10 +1095,10 @@ steps(2,[t('step_pay'),t('step_pickup'),t('step_confirm'),t('step_done')])+
 <div class="opt"><div class="ic">${ic('video')}</div><div class="tx"><b>${t('pickup2')}</b><span>${t('pickup2s',{price:pz(120)})}</span></div><div class="rd"></div></div>
 <div class="blk">${PI}${t('pay_h')}</div>
 <div class="opt sel"><div class="ic">${ic('card')}</div><div class="tx"><b>${t('pay_pi')}</b><span>${t('pay_pis')}</span></div><div class="rd"></div></div>
-<div class="calc"><div class="row"><span>${t('calc_price')}</span><span>${pz(p.p)}</span></div><div class="row"><span>${t('calc_fee')}</span><span>${pz(fee)}</span></div><div class="row"><span>${t('calc_delivery')}</span><span class="free">${t('calc_free')}</span></div><div class="row"><span>${t('calc_total')}</span><span>${pz(p.p+fee)}</span></div></div>
+<div class="calc"><div class="row"><span>${t('calc_price')}</span><span>${pz(p.p)}</span></div><div class="row"><span>${t('calc_fee')}</span><span>${pz(fee)}</span></div><div class="row"><span>${t('calc_delivery')}</span><span class="free">${t('calc_free')}</span></div><div class="row"><span>${t('calc_total')}</span><span>${pz(piAmount(p))}${testTag()}</span></div></div>
 <div class="safe">${ic('lock')}<div>${t('calc_safe')}</div></div>
 <div class="gap"></div></div>
-<div class="ctabar"><div class="tot"><span>${t('pay_now')}</span><b>${pz(p.p+fee)}</b></div><button class="btn g" style="flex:1" data-pi-pay="${p.id}">${ic('lock')}${t('pay_btn')}</button></div>`]},
+<div class="ctabar"><div class="tot"><span>${t('pay_now')}</span><b>${pz(piAmount(p))}</b>${piIsTest(p)?'<i style="display:block;font-size:11px;font-style:normal;color:#8a6d00;background:#fff7e0;border:1px solid #f0d99b;border-radius:6px;padding:1px 6px;margin-top:4px">'+esc(t('test_tag'))+'</i>':''}</div><button class="btn g" style="flex:1" data-pi-pay="${p.id}">${ic('lock')}${t('pay_btn')}</button></div>`]},
 
 '/done':()=>[`<div class="done"><div class="ring">${ic('check')}</div><h1>${t('done_h')}</h1>
 <p>${t('done_p')}</p>
@@ -2068,8 +2074,23 @@ function piPay(action,payload){
     headers:{'Content-Type':'application/json',apikey:ZOOX.SUPABASE_KEY,Authorization:'Bearer '+ZOOX.SUPABASE_KEY},
     body:JSON.stringify({p_action:action,p_payment_id:q.paymentId||null,p_txid:q.txid||null,
       p_meta:{listing_id:q.listing_id||'',listing_title:q.listing_title||'',seller_id:q.seller_id||'',
-              buyer_uid:q.buyer_uid||'',amount_pi:q.amount_pi||null,memo:q.memo||''}})
+              buyer_uid:q.buyer_uid||'',amount_pi:q.amount_pi||null,memo:q.memo||'',test:q.test||''}})
   }).then(function(r){return r.json().catch(function(){return {}})});
+}
+/* TEST MODE: the most the app can charge, in Pi. Set to 0 to charge the real price again. */
+var PI_TEST_MAX=1;
+function piAmount(p){ var real=p.p+Math.round(p.p*.05); return PI_TEST_MAX>0?Math.min(Math.round(PI_TEST_MAX*1000),real):real; }
+function piIsTest(p){ return piAmount(p)<(p.p+Math.round(p.p*.05)); }
+function testTag(){ return PI_TEST_MAX>0?' · '+t('test_tag'):''; }
+function payTestNote(){ return PAY_LAST.test?'<div style="margin:10px 0 0;font-size:12.5px;color:#8a6d00;background:#fff7e0;border:1px solid #f0d99b;border-radius:10px;padding:8px 10px;text-align:center">'+esc(t('test_note'))+'</div>':''; }
+function piServerReady(){
+  return fetch(ZOOX.SUPABASE_URL+'/rest/v1/rpc/pi_pay',{
+    method:'POST',
+    headers:{'Content-Type':'application/json',apikey:ZOOX.SUPABASE_KEY,Authorization:'Bearer '+ZOOX.SUPABASE_KEY},
+    body:JSON.stringify({p_action:'approve',p_payment_id:''})
+  }).then(function(r){return r.json().catch(function(){return null})})
+   .then(function(j){return !!(j&&j.error==='no payment id')})
+   .catch(function(){return false});
 }
 function piStatus(paymentId){
   return fetch(ZOOX.SUPABASE_URL+'/rest/v1/rpc/pi_status',{
@@ -2097,21 +2118,31 @@ function payWithPi(pid){
   var p=P[+pid-1]||P[0]; if(!p) return;
   if(!ZOOX.SIGNED_IN){ toast(t('pay_login')); openSheet('gate'); return; }
   if(!piInit()){ alert(t('pi_open_in_pi')); return; }
-  var fee=Math.round(p.p*.05), total=(p.p+fee)/1000;
+  var total=piAmount(p)/1000;
   var seller=(sellerOf(p.sel)||{}).dbid||'';
   var title=p.n[li()]||'ZOOX';
   var meta={listing_id:String(p.dbid||''),listing_title:title,seller_id:String(seller),
-            buyer_uid:(ZOOX.USER&&ZOOX.USER.uid)||'',kind:p.ad?'adoption':'sale',amount_pi:total};
-  PAY_LAST={ref:'',amount:p.p+fee,title:title};
+            buyer_uid:(ZOOX.USER&&ZOOX.USER.uid)||'',kind:p.ad?'adoption':'sale',amount_pi:total,test:piIsTest(p)?'1':''};
+  PAY_LAST={ref:'',amount:piAmount(p),title:title,test:piIsTest(p)};
   piUp().then(function(ok){
     if(!ok){ alert(t('pi_open_in_pi')); return; }
     return piEnsurePayScope().then(function(scoped){
     if(!scoped){ toast(t('pay_fail')); return; }
+    piServerReady().then(function(ready){
+    if(!ready){ toast(t('pay_server')); return; }
     try{
     window.Pi.createPayment({amount:total,memo:title.slice(0,28),metadata:meta},{
       onReadyForServerApproval:function(paymentId){
         PAY_LAST.ref=paymentId;
-        piPay('approve',Object.assign({paymentId:paymentId,memo:title.slice(0,28)},meta)).catch(function(){});
+        piPay('approve',Object.assign({paymentId:paymentId,memo:title.slice(0,28)},meta)).catch(function(){})
+          .then(function(r){
+            if(r&&r.ok===false){ toast(t('pay_server')+': '+(r.error||'')); return; }
+            setTimeout(function(){
+              piStatus(paymentId).then(function(s){
+                if(s&&s.pending===false&&s.ok===false) toast(t('pay_server')+': '+(s.pi_status||'')+' '+(s.body||''));
+              }).catch(function(){});
+            },1500);
+          });
       },
       onReadyForServerCompletion:function(paymentId,txid){
         PAY_LAST.ref=paymentId;
@@ -2123,6 +2154,7 @@ function payWithPi(pid){
       onError:function(err,payment){ toast(t('pay_fail')+((err&&err.message)?' · '+String(err.message).slice(0,70):'')); piPay('error',{paymentId:(payment&&payment.identifier)||'',message:String((err&&err.message)||err)}).catch(function(){}); }
     });
     }catch(e){ toast(t('pay_fail')+((e&&e.message)?' · '+String(e.message).slice(0,70):'')); }
+    }).catch(function(e){ toast(t('pay_fail')+((e&&e.message)?' · '+String(e.message).slice(0,70):'')); });
     });
   }).catch(function(e){ toast(t('pay_fail')+((e&&e.message)?' · '+String(e.message).slice(0,70):'')); });
 }
@@ -2140,7 +2172,7 @@ R['/done']=function(){
 <p>${t('done_p')}</p>
 <div class="sum"><div class="r"><span>${t('sum_animal')}</span><b>${title}</b></div>
 <div class="r"><span>${t('pay_ref')}</span><b>${PAY_LAST.ref||'—'}</b></div>
-<div class="r hi"><span>${t('sum_amount')}</span><b>${pz(PAY_LAST.amount||0)}</b></div></div>
+<div class="r hi"><span>${t('sum_amount')}</span><b>${pz(PAY_LAST.amount||0)}</b></div></div>${payTestNote()}
 <div class="next"><div class="r"><span class="n">${num(1)}</span><div><b>${t('next1t')}</b><span>${t('next1s')}</span></div></div><div class="r"><span class="n">${num(2)}</span><div><b>${t('next2t')}</b><span>${t('next2s')}</span></div></div><div class="r"><span class="n">${num(3)}</span><div><b>${t('next3t')}</b><span>${t('next3s')}</span></div></div></div>
 <a class="btn w" href="#/chat">${ic('chat')}${t('chat_seller')}</a><div style="height:9px"></div>
 <a class="btn w o" href="#/">${t('back_home')}</a></div><div class="gap"></div>`,'h'];
