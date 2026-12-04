@@ -1984,14 +1984,23 @@ function zSetUser(u){ZOOX.USER=u;ZOOX.SIGNED_IN=!!u;}
   }catch(e){}
 })();
 let piReady=false;
+let piInitP=null;
 function piInit(){
   if(piReady)return true;
   if(!window.Pi)return false;
-  try{window.Pi.init({version:'2.0'});piReady=true;return true}catch(e){return false}
+  try{piInitP=Promise.resolve(window.Pi.init({version:'2.0'}))}catch(e){piInitP=Promise.resolve(false)}
+  piReady=true;return true;
+}
+function piUp(){ if(!piInit())return Promise.resolve(false); return Promise.resolve(piInitP).then(function(){return true}).catch(function(){return false}) }
+let PI_SCOPE=false;
+/* Pi only lets an app create a payment if the user consented to the "payments" scope */
+function piEnsurePayScope(){
+  if(PI_SCOPE)return Promise.resolve(true);
+  return window.Pi.authenticate(['username','payments'],function(){}).then(function(){PI_SCOPE=true;return true}).catch(function(){return false});
 }
 function piLogin(){
   if(!piInit()){alert(t('pi_open_in_pi'));return Promise.resolve(false)}
-  return window.Pi.authenticate(['username'],function(){}).then(function(a){
+  return piUp().then(function(){ return window.Pi.authenticate(['username','payments'],function(){}).then(function(a){
     const u=(a&&a.user)||{};
     if(!u.uid)throw new Error('nouser');
     const row={uid:String(u.uid),username:String(u.username||u.uid)};
@@ -2003,7 +2012,7 @@ function piLogin(){
     if(sheetKind)closeSheet();
     try{go()}catch(e){}
     return true;
-  }).catch(function(){alert(t('pi_fail'));return false});
+  }).catch(function(){alert(t('pi_fail'));return false}); });
 }
 const SHEET1=sheetBody;
 sheetBody=function(){
@@ -2094,7 +2103,11 @@ function payWithPi(pid){
   var meta={listing_id:String(p.dbid||''),listing_title:title,seller_id:String(seller),
             buyer_uid:(ZOOX.USER&&ZOOX.USER.uid)||'',kind:p.ad?'adoption':'sale',amount_pi:total};
   PAY_LAST={ref:'',amount:p.p+fee,title:title};
-  try{
+  piUp().then(function(ok){
+    if(!ok){ alert(t('pi_open_in_pi')); return; }
+    return piEnsurePayScope().then(function(scoped){
+    if(!scoped){ toast(t('pay_fail')); return; }
+    try{
     window.Pi.createPayment({amount:total,memo:title.slice(0,28),metadata:meta},{
       onReadyForServerApproval:function(paymentId){
         PAY_LAST.ref=paymentId;
@@ -2107,9 +2120,11 @@ function payWithPi(pid){
         piPay('complete',cm).catch(function(){}).then(function(){ piConfirm(paymentId,cm,0,false) });
       },
       onCancel:function(paymentId){ piPay('cancel',{paymentId:paymentId}).catch(function(){}); toast(t('pay_cancel')); },
-      onError:function(err,payment){ toast(t('pay_fail')); piPay('error',{paymentId:(payment&&payment.identifier)||'',message:String((err&&err.message)||err)}).catch(function(){}); }
+      onError:function(err,payment){ toast(t('pay_fail')+((err&&err.message)?' · '+String(err.message).slice(0,70):'')); piPay('error',{paymentId:(payment&&payment.identifier)||'',message:String((err&&err.message)||err)}).catch(function(){}); }
     });
-  }catch(e){ alert(t('pay_fail')); }
+    }catch(e){ toast(t('pay_fail')+((e&&e.message)?' · '+String(e.message).slice(0,70):'')); }
+    });
+  }).catch(function(e){ toast(t('pay_fail')+((e&&e.message)?' · '+String(e.message).slice(0,70):'')); });
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-pi-pay]');
