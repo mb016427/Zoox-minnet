@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOOX A2U test</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px;text-align:center">
+<h2>ZOOX - Test Payment</h2>
+<p style="color:#666">Testnet only</p>
+<button id="b" style="font-size:20px;padding:14px 28px;border-radius:12px;border:0;background:#7b2ff7;color:#fff">Pay 0.01 Pi</button>
+<pre id="o" style="white-space:pre-wrap;text-align:left;font-size:13px;margin-top:20px"></pre>
+<script>
+Pi.init({version:"2.0", sandbox:true});
+var o=document.getElementById('o');
+document.getElementById('b').onclick=function(){
+  o.textContent='...';
+  Pi.authenticate(['username','payments'], function(auth){
+    fetch('https://zoox-minnet.vercel.app/api/a2u',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({accessToken:auth.accessToken})
+    }).then(function(r){return r.json()}).then(function(j){
+      o.textContent=JSON.stringify(j,null,2);
+    }).catch(function(e){o.textContent='ERR '+e.message});
+  }, function(err){
+    o.textContent='AUTH ERR '+JSON.stringify(err);
+  });
+};
+</script>
+</body></html>
