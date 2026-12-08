@@ -1725,7 +1725,7 @@ document.addEventListener('input',e=>{
  if(el.hasAttribute('data-q')){Q_=el.value;updateResults();return}
  if(el.hasAttribute('data-f-pmin')){F.pmin=el.value.replace(/[^0-9.]/g,'');return}
  if(el.hasAttribute('data-f-pmax')){F.pmax=el.value.replace(/[^0-9.]/g,'');return}
- if(el.hasAttribute('data-draft')){DRAFT[el.getAttribute('data-draft')]=el.value;return}
+ if(el.hasAttribute('data-draft')){DRAFT[el.getAttribute('data-draft')]=el.value;zDraftSave();return}
  if(el.hasAttribute('data-vphone')){VPHONE=el.value;return}
  if(el.hasAttribute('data-vcode')){VCODE=el.value.replace(/[^0-9]/g,'').slice(0,4);el.value=VCODE;const b=document.querySelectorAll('.codebox i');b.forEach((n,i)=>n.textContent=VCODE[i]||'');return}
 });
@@ -1790,7 +1790,7 @@ const ZOOX = {
 
 Object.assign(STR.ar,{
   gate_t:'سجل الدخول الأول',gate_cta:'تمام',
-  gate_b:'المفضلة والإعلانات والتنبيهات محتاجة حساب. تسجيل الدخول بيتم بـ Pi جوه Pi Browser، وده محتاج السيرفر اللي لسه مش منشور.',
+  gate_b:'المفضلة والإعلانات والتنبيهات محتاجة حساب. تسجيل الدخول بيتم بحساب Pi، وده شغال جوه Pi Browser بس.',
   gate_fav:'المفضلة بتحتاج حساب عشان تتحفظ معاك على أي موبايل.',
   gate_notifs:'التنبيهات بتحتاج حساب عشان توصلك.',
   gate_my:'إعلاناتك بتحتاج حساب عشان تظهر وتتعدل.',
@@ -1804,7 +1804,7 @@ Object.assign(STR.ar,{
 });
 Object.assign(STR.en,{
   gate_t:'Sign in first',gate_cta:'Got it',
-  gate_b:'Favorites, listings and alerts need an account. Signing in happens with Pi inside Pi Browser, and needs the server, which is not deployed yet.',
+  gate_b:'Favorites, listings and alerts need an account. Signing in happens with Pi, and only works inside Pi Browser.',
   gate_fav:'Favorites need an account so they follow you across devices.',
   gate_notifs:'Alerts need an account to reach you.',
   gate_my:'Your listings need an account to be created and edited.',
@@ -1818,7 +1818,7 @@ Object.assign(STR.en,{
 });
 Object.assign(STR.fr,{
   gate_t:'Connectez-vous d’abord',gate_cta:'Compris',
-  gate_b:'Les favoris, les annonces et les alertes nécessitent un compte. La connexion se fait avec Pi dans Pi Browser, et nécessite le serveur, pas encore déployé.',
+  gate_b:'Les favoris, les annonces et les alertes nécessitent un compte. La connexion se fait avec Pi, et fonctionne uniquement dans Pi Browser.',
   gate_fav:'Les favoris nécessitent un compte pour vous suivre.',
   gate_notifs:'Les alertes nécessitent un compte.',
   gate_my:'Vos annonces nécessitent un compte.',
@@ -1928,7 +1928,7 @@ function gateCard(msg){
   '<div class="b" style="color:var(--mut);font-size:12px">'+esc(t('gate_b'))+'</div>'+
   '<a class="btn w" href="#/">'+ic('home')+esc(t('back_home'))+'</a></div>';
 }
-const GATED={'/favorites':'gate_fav','/notifs':'gate_notifs','/my':'gate_my','/sell':'gate_sell','/verify':'gate_verify','/edit/':'gate_my'};
+const GATED={'/favorites':'gate_fav','/notifs':'gate_notifs','/my':'gate_my','/verify':'gate_verify','/edit/':'gate_my'};
 const GATED_TITLE={'/favorites':'fav_title','/notifs':'notif_title','/my':'my_listings','/sell':'sell_title','/verify':'verify_title','/edit/':'edit_listing'};
 const ORIG_R={};
 Object.keys(GATED).forEach(function(r){
@@ -2039,7 +2039,202 @@ addEventListener('load',function(){
   if(!ZOOX.SIGNED_IN&&/PiBrowser/i.test(navigator.userAgent))setTimeout(piLogin,600);
 });
 
+/* ================= v4: sell flow — no dead gate, real publish ================= */
+Object.assign(STR.ar,{
+  sell_as:'بتنشر كـ {u}',
+  sell_guest:'مش داخل بحساب Pi. تقدر تكتب إعلانك كله، والنشر بس هو اللي محتاج حساب.',
+  sell_need_t:'النشر محتاج حساب Pi',
+  sell_need_b:'تسجيل الدخول بـ Pi شغال جوه Pi Browser بس، وده شرط من Pi نفسه. إعلانك محفوظ زي ما هو: انسخ اللينك اللي تحت وافتحه من جوه Pi Browser، هتلاقي كل اللي كتبته موجود وتقدر تنشر.',
+  sell_copy_link:'انسخ لينك الإعلان',
+  sell_copied:'اتنسخ',
+  sell_publishing:'بيتنشر…',
+  sell_pub_ok:'إعلانك اتنشر',
+  sell_pub_fail_t:'مش قادر أنشر',
+  sell_pub_fail_b:'حصلت مشكلة في الحفظ. جرّب تاني بعد شوية، وإعلانك لسه محفوظ.',
+  sell_retry:'جرّب تاني',
+  sell_close:'تمام',
+  sell_edit_soon:'تعديل إعلان منشور لسه مش شغال.',
+  sell_tech:'التفاصيل'
+});
+Object.assign(STR.en,{
+  sell_as:'Posting as {u}',
+  sell_guest:'Not signed in with Pi. You can fill in the whole listing; only publishing needs an account.',
+  sell_need_t:'Publishing needs a Pi account',
+  sell_need_b:'Pi sign-in only works inside Pi Browser, which is Pi\'s own rule. Your listing is saved as it is: copy the link below and open it inside Pi Browser, and everything you wrote will be there, ready to publish.',
+  sell_copy_link:'Copy the listing link',
+  sell_copied:'Copied',
+  sell_publishing:'Publishing…',
+  sell_pub_ok:'Your listing is live',
+  sell_pub_fail_t:'Could not publish',
+  sell_pub_fail_b:'Something went wrong while saving. Try again shortly; your listing is still saved.',
+  sell_retry:'Try again',
+  sell_close:'OK',
+  sell_edit_soon:'Editing a published listing is not available yet.',
+  sell_tech:'Details'
+});
+Object.assign(STR.fr,{
+  sell_as:'Publication en tant que {u}',
+  sell_guest:'Non connecté avec Pi. Vous pouvez remplir toute l\'annonce ; seule la publication nécessite un compte.',
+  sell_need_t:'La publication nécessite un compte Pi',
+  sell_need_b:'La connexion Pi ne fonctionne que dans Pi Browser, c\'est une règle de Pi. Votre annonce est enregistrée : copiez le lien ci-dessous et ouvrez-le dans Pi Browser, tout ce que vous avez écrit sera là, prêt à publier.',
+  sell_copy_link:'Copier le lien de l\'annonce',
+  sell_copied:'Copié',
+  sell_publishing:'Publication…',
+  sell_pub_ok:'Votre annonce est en ligne',
+  sell_pub_fail_t:'Publication impossible',
+  sell_pub_fail_b:'Une erreur est survenue. Réessayez dans un instant ; votre annonce est toujours enregistrée.',
+  sell_retry:'Réessayer',
+  sell_close:'OK',
+  sell_edit_soon:'La modification d\'une annonce publiée n\'est pas encore disponible.',
+  sell_tech:'Détails'
+});
+
+const ZDRAFT='zoox_sell_draft';
+const ZDRAFT0={title:'',k:'cat',breed:'',sex:'m',price:'',ci:0,vax:1,vaxdoc:0,photos:[1],ageM:3};
+function zDraftSave(){try{localStorage.setItem(ZDRAFT,JSON.stringify(DRAFT))}catch(e){}}
+function zDraftLoad(){try{const d=JSON.parse(localStorage.getItem(ZDRAFT)||'null');if(d&&typeof d==='object')DRAFT=Object.assign({},ZDRAFT0,d,{ci:CITY})}catch(e){}}
+function zB64(o){try{return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ''}}
+function zUnb64(s){try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function zDraftLink(){return location.origin+location.pathname+'#/sell?d='+zB64(DRAFT)}
+function zDraftFromHash(){
+  const m=/^#\/sell\?d=([^&]+)/.exec(location.hash);
+  if(!m)return false;
+  const d=zUnb64(decodeURIComponent(m[1]));
+  if(d&&typeof d==='object'){DRAFT=Object.assign({},ZDRAFT0,d,{ci:CITY});zDraftSave()}
+  try{history.replaceState(null,'','#/sell')}catch(e){location.hash='#/sell'}
+  return true;
+}
+function zCopy(txt){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt);return true}}catch(e){}
+  try{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();return true}catch(e){}
+  return false;
+}
+function zIdentityStrip(){
+  const u=ZOOX.SIGNED_IN&&ZOOX.USER&&ZOOX.USER.username;
+  return '<div class="note" style="margin:0 0 4px;align-items:center">'+ic(u?'verified':'alert')+
+    '<div style="flex:1">'+esc(u?t('sell_as',{u:u}):t('sell_guest'))+'</div>'+
+    (u?'':'<button class="btn o" style="padding:6px 10px;font-size:11.5px;flex:none" data-pi-login>'+esc(t('pi_login'))+'</button>')+
+  '</div>';
+}
+const SELLFORM0=sellForm;
+sellForm=function(){
+  const h=SELLFORM0();
+  const a='<div class="wrap"><div style="height:16px"></div>';
+  return h.indexOf(a)>-1?h.replace(a,'<div class="wrap">'+zIdentityStrip()+'<div style="height:16px"></div>'):h;
+};
+
+/* Pi sign-in: say what is really happening instead of hanging silently */
+piLogin=function(){
+  const inPi=/PiBrowser/i.test(navigator.userAgent);
+  if(!window.Pi||!inPi){openSheet('needpi');return Promise.resolve(false)}
+  return piUp().then(function(){
+    return Promise.race([
+      window.Pi.authenticate(['username','payments'],function(){}),
+      new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},25000)})
+    ]).then(function(a){
+      const u=(a&&a.user)||{};
+      if(!u.uid)throw new Error('nouser');
+      const row={uid:String(u.uid),username:String(u.username||u.uid),token:String((a&&a.accessToken)||'')};
+      return fetch(ZOOX.SUPABASE_URL+'/rest/v1/pi_users?on_conflict=uid',{method:'POST',headers:{'Content-Type':'application/json',apikey:ZOOX.SUPABASE_KEY,Authorization:'Bearer '+ZOOX.SUPABASE_KEY,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)}).catch(function(){}).then(function(){return row});
+    }).then(function(row){
+      const s={uid:row.uid,username:row.username,token:row.token,exp:Math.floor(Date.now()/1000)+7*24*3600};
+      localStorage.setItem(ZSESS,JSON.stringify(s));
+      zSetUser(s);
+      if(sheetKind)closeSheet();
+      toast(t('sell_as',{u:s.username}));
+      try{go()}catch(e){}
+      return true;
+    });
+  }).catch(function(e){toast(t('pi_fail')+' · '+String((e&&e.message)||e));return false});
+};
+
+/* Publish: really write the listing, and never claim success that did not happen */
+publish=function(){
+  const title=(DRAFT.title||'').trim();
+  if(!title){toast(t('l_required'));return}
+  zDraftSave();
+  if(EDITID){toast(t('sell_edit_soon'));return}
+  if(!ZOOX.SIGNED_IN){openSheet('needpi');return}
+  const tok=String((ZOOX.USER&&ZOOX.USER.token)||'');
+  if(!tok){piLogin().then(function(ok){if(ok)publish()});return}
+  const body={
+    p_token:tok,
+    p_title:title,
+    p_kind:'sale',
+    p_animal_type:(DRAFT.k==='dog'?'dog':'cat'),
+    p_breed:DRAFT.breed||'',
+    p_city:cityName(),
+    p_country:'EG',
+    p_price:Math.max(0,Number(DRAFT.price)||0),
+    p_age_months:Number(DRAFT.ageM)||0,
+    p_gender:(DRAFT.sex==='f'?'female':'male'),
+    p_vaccinated:!!DRAFT.vaxdoc,
+    p_description:''
+  };
+  toast(t('sell_publishing'));
+  fetch(ZOOX.SUPABASE_URL+'/functions/v1/zoo-post-listing',{method:'POST',headers:{'Content-Type':'application/json',apikey:ZOOX.SUPABASE_KEY,Authorization:'Bearer '+ZOOX.SUPABASE_KEY},body:JSON.stringify(body)})
+    .then(function(r){return r.text().then(function(tx){
+      if(r.ok)return true;
+      let m='';try{const j=JSON.parse(tx);m=j.message||j.hint||j.details||''}catch(e){m=tx.slice(0,180)}
+      throw new Error(m||('HTTP '+r.status));
+    })})
+    .then(function(){
+      DRAFT=Object.assign({},ZDRAFT0,{ci:CITY});
+      try{localStorage.removeItem(ZDRAFT)}catch(e){}
+      toast(t('sell_pub_ok'));
+      return loadAll().then(function(){location.hash='#/browse'});
+    })
+    .catch(function(e){
+      const m=String((e&&e.message)||e);
+      window.Z_PUBERR=m;
+      if(/PI_TOKEN_INVALID|PI_TOKEN_REQUIRED|PI_VERIFY/i.test(m)){
+        try{localStorage.removeItem(ZSESS)}catch(_){}
+        zSetUser(null);
+        openSheet('needpi');
+        return;
+      }
+      openSheet('pubfail');
+    });
+};
+
+const SHEET2=sheetBody;
+sheetBody=function(){
+  if(sheetKind==='needpi'){
+    const link=zDraftLink();
+    return '<div class="sh-hd"><b>'+esc(t('sell_need_t'))+'</b><button class="x" data-close aria-label="'+esc(t('close'))+'">'+ic('x')+'</button></div>'+
+      '<div class="sh-bd"><p style="font-size:13px;color:var(--ink2);line-height:1.85">'+esc(t('sell_need_b'))+'</p>'+
+      '<div class="inp2" style="margin-top:10px"><input readonly value="'+esc(link)+'" onclick="this.select()"></div>'+
+      '<button class="btn w" style="margin-top:10px" data-copy-draft>'+ic('share')+esc(t('sell_copy_link'))+'</button>'+
+      '<button class="btn o w" style="margin-top:8px" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button>'+
+      '<button class="btn o w" style="margin-top:8px" data-close>'+esc(t('sell_close'))+'</button></div>';
+  }
+  if(sheetKind==='pubfail'){
+    return '<div class="sh-hd"><b>'+esc(t('sell_pub_fail_t'))+'</b><button class="x" data-close aria-label="'+esc(t('close'))+'">'+ic('x')+'</button></div>'+
+      '<div class="sh-bd"><p style="font-size:13px;color:var(--ink2);line-height:1.85">'+esc(t('sell_pub_fail_b'))+'</p>'+
+      '<p style="font-size:11px;color:var(--mut);margin-top:10px;word-break:break-word">'+esc(t('sell_tech')+': '+String(window.Z_PUBERR||''))+'</p>'+
+      '<button class="btn w" style="margin-top:12px" data-publish>'+ic('check')+esc(t('sell_retry'))+'</button>'+
+      '<button class="btn o w" style="margin-top:8px" data-close>'+esc(t('sell_close'))+'</button></div>';
+  }
+  return SHEET2();
+};
+
+const OPENSHEET0=openSheet;
+openSheet=function(kind,step){
+  try{if(kind==='gate'&&/^#\/sell/.test(location.hash)){zDraftSave();kind='needpi'}}catch(e){}
+  return OPENSHEET0(kind,step);
+};
+
+document.addEventListener('click',function(e){
+  const b=e.target.closest('[data-copy-draft]');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  if(zCopy(zDraftLink()))toast(t('sell_copied'));
+},true);
+addEventListener('hashchange',function(){if(zDraftFromHash()){try{go()}catch(e){}}});
+
+
 /* ---------- boot ---------- */
+zDraftLoad();zDraftFromHash();
 loadAll();
 addEventListener('hashchange',function(){if(!P.length&&!ZS.loading&&!ZS.error)loadAll()});
 </script>
