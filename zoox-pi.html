@@ -54,9 +54,6 @@
 <meta name="theme-color" content="#0B3A2C">
 <meta name="description" content="ZOOX — سوق الحيوانات الأليفة: قطط، كلاب، حمام وأسماك زينة من بائعين موثقين.">
 <title>ZOOX · سوق الحيوانات الأليفة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ZOOX — design system v5
@@ -469,11 +466,6 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .stchip.sold{background:var(--accent-soft);color:var(--accent2)}
 .stchip.hid{background:var(--line);color:var(--mut)}
 .pc .ph .ill{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(16,27,22,.55);color:#fff;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:8px;backdrop-filter:blur(6px);z-index:2}
-.dstrip{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));padding:9px 20px;font-size:11.5px;line-height:1.6;color:var(--ink2)}
-.dstrip .i{color:var(--accent);flex:none;width:15px;height:15px}
-.dstrip div{flex:1;min-width:0}
-.dstrip b{color:var(--ink);font-weight:700}
-.dstrip button{flex:none;font-size:11px;font-weight:700;color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:9px;padding:5px 9px}
 .skgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 20px 0}
 .sk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .sk .a{aspect-ratio:4/3;background:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--line) 55%,var(--card)) 40%,var(--line) 60%);background-size:220% 100%;animation:shim 1.15s linear infinite}
@@ -555,10 +547,16 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 [data-theme="dark"] .pill.gold{color:#D9B268}
 .divider{height:1px;background:var(--line);margin:20px 20px 0}
 .sticky-note{position:sticky;top:0;z-index:25}
+.dstrip{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));padding:9px 20px;font-size:11.5px;line-height:1.6;color:var(--ink2)}
+.dstrip .i{color:var(--accent);flex:none;width:15px;height:15px}
+.dstrip div{flex:1;min-width:0}
+.dstrip b{color:var(--ink);font-weight:700}
+.dstrip button{flex:none;font-size:11px;font-weight:700;color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:9px;padding:5px 9px}
 .demo-note{display:flex;align-items:center;gap:9px;margin:12px 20px 18px;background:var(--gold-soft);border:1px solid #EBDCB4;border-radius:13px;padding:9px 12px;font-size:11.5px;line-height:1.5;color:#6B5522}
 [data-theme="dark"] .demo-note{background:#20190C;border-color:#3A2F18;color:#D9B268}
 .demo-note .i{width:15px;height:15px;flex:none;stroke-width:2.2}
 .demo-note button{font-size:11px;font-weight:700;text-decoration:underline;flex:none}
+.phone-plain{margin-top:16px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px dashed var(--line,#DDD5C4);border-radius:13px}.phone-plain .pl{font-size:11px;color:var(--mut);font-weight:600}.phone-plain .pv{font-size:15px;font-weight:600;letter-spacing:.02em;text-align:left;-webkit-user-select:text;user-select:text}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -615,7 +613,6 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
    ============================================================ */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-
 /* ---------- storage ---------- */
 const LS=(()=>{try{const k='__zoox';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){
   const read=()=>{try{return JSON.parse(window.name||'{}')||{}}catch(_){return{}}};
@@ -623,7 +620,6 @@ const LS=(()=>{try{const k='__zoox';localStorage.setItem(k,'1');localStorage.rem
 const S_get=(k,d)=>{try{const v=LS.getItem('zoox.'+k);return v===null?d:v}catch(e){return d}};
 const S_set=(k,v)=>{try{LS.setItem('zoox.'+k,v)}catch(e){}};
 const Q=new URLSearchParams(location.search);
-
 /* ---------- language ---------- */
 const LANGS=['ar','en'];
 let LANG=Q.get('lang')||S_get('lang','ar');
@@ -633,7 +629,6 @@ const locale=()=>LANG==='ar'?'ar-EG':'en-US';
 const num=n=>Number(n||0).toLocaleString('en-US');
 const L=(a,e)=>LANG==='ar'?a:e;
 const t=(k,v)=>{let s=(STR[LANG]&&STR[LANG][k]!=null?STR[LANG][k]:(STR.en[k]!=null?STR.en[k]:k));if(v)for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s};
-
 /* ---------- theme ---------- */
 let THEME=Q.get('theme')||S_get('theme','auto');
 if(['light','dark','auto'].indexOf(THEME)<0)THEME='auto';
@@ -646,7 +641,6 @@ function applyTheme(){
   if(m)m.setAttribute('content',th==='dark'?'#0A1210':'#F7F3EB');
   document.documentElement.style.colorScheme=th;
 }
-
 /* ---------- copy ----------
    Written natively in Egyptian Arabic and English. Not translated word for word. */
 const STR={
@@ -702,7 +696,7 @@ ar:{
   del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',
   edit_t:'تعديل الإعلان',save:'احفظ التعديلات',save_ok:'التعديلات اتحفظت',saving:'بنحفظ…',
   price_zero:'السعر لازم يكون أكبر من صفر. لو بتبنّي، اختار تبنّي.',mine_err:'مش قادرين نجيب إعلاناتك دلوقتي.',my_loading:'بنجهز إعلاناتك…',
-  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',wa_cta:'واتساب',msgs_t:'الرسايل',boost_cta:'روّج الإعلان · 5 Pi',boost_on:'مروّج حتى {d}',boost_working:'بنجهز الدفع…',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
+  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',msgs_t:'الرسايل',boost_cta:'روّج الإعلان · 5 Pi',boost_on:'مروّج حتى {d}',boost_working:'بنجهز الدفع…',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',phone_l:'رقم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -720,10 +714,7 @@ ar:{
   me_t:'حسابي',
   set_t:'الإعدادات',set_lang:'اللغة',set_theme:'المظهر',set_city:'المدينة',set_country:'البلد',
   set_light:'نهار',set_dark:'ليل',set_auto:'تلقائي',
-  set_about:'عن ZOOX',set_terms:'الشروط والأحكام',set_privacy:'الخصوصية',set_preview:'بيانات المعاينة',
-  preview_on:'مفعّلة',preview_off:'مقفولة',
-  preview_note:'{n} إعلانات حقيقية، والباقي نماذج للعرض عشان تشوف الشكل الكامل.',
-  preview_hide:'اقفلها',
+  set_preview:'بيانات المعاينة',preview_on:'مفعّلة',preview_off:'مقفولة',preview_note:'{n} إعلانات حقيقية، والباقي نماذج للعرض عشان تشوف الشكل الكامل.',preview_hide:'اقفلها',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',set_about:'عن ZOOX',set_terms:'الشروط والأحكام',set_privacy:'الخصوصية',
   gate_t:'محتاج حساب',gate_b:'المحفوظات وإعلاناتك محتاجة حساب Pi عشان تتحفظ معاك.',
   load_t:'بيحمّل السوق…',err_t:'مش قادر أوصل للسوق',err_hint:'اتأكد من النت وجرّب تاني.',err_retry:'جرّب تاني',
   empty_market:'السوق فاضي دلوقتي',empty_market_s:'أول ما ينزل إعلان هيظهر هنا على طول.',
@@ -798,7 +789,7 @@ en:{
   del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',
   edit_t:'Edit listing',save:'Save changes',save_ok:'Changes saved',saving:'Saving…',
   price_zero:'A sale needs a price above zero. If it is free, choose adoption.',mine_err:'We could not load your listings.',my_loading:'Loading your listings…',
-  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',illus_short:'Illustrative',share_cta:'Share listing',wa_cta:'WhatsApp',msgs_t:'Messages',boost_cta:'Boost · 5 Pi',boost_on:'Boosted until {d}',boost_working:'Opening payment…',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
+  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',illus_short:'Illustrative',share_cta:'Share listing',msgs_t:'Messages',boost_cta:'Boost · 5 Pi',boost_on:'Boosted until {d}',boost_working:'Opening payment…',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',phone_l:'Seller number',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -816,10 +807,7 @@ en:{
   me_t:'Account',
   set_t:'Settings',set_lang:'Language',set_theme:'Appearance',set_city:'City',set_country:'Country',
   set_light:'Day',set_dark:'Night',set_auto:'Auto',
-  set_about:'About ZOOX',set_terms:'Terms',set_privacy:'Privacy',set_preview:'Preview data',
-  preview_on:'On',preview_off:'Off',
-  preview_note:'{n} real listings, the rest are samples so you can see the full design.',
-  preview_hide:'Hide',
+  set_preview:'Preview data',preview_on:'On',preview_off:'Off',preview_note:'{n} real listings, the rest are samples so you can see the full design.',preview_hide:'Hide',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',set_about:'About ZOOX',set_terms:'Terms',set_privacy:'Privacy',
   gate_t:'Account needed',gate_b:'Saved items and your listings need a Pi account so they follow you.',
   load_t:'Loading the market…',err_t:'Cannot reach the market',err_hint:'Check your connection and try again.',err_retry:'Try again',
   empty_market:'The market is empty',empty_market_s:'The first listing will appear here.',
@@ -1346,23 +1334,24 @@ function screenPet(id){
      '<span class="who"><b>'+esc(p.seller.name)+(p.seller.verified?ic('verified','v'):'')+'</b>'+
      '<span>'+esc(t('member_since',{y:String(p.seller.since)}))+(p.seller.rating?' · '+p.seller.rating.toFixed(1)+' ★ ('+num(p.seller.reviews)+')':'')+'</span></span>'+
      '<button class="btn o sm" data-go="#/seller/'+p.seller.id+'">'+esc(L('الملف','Profile'))+'</button></div>';
+  if(p.phone){
+    h+='<div class="phone-plain"><span class="pl">'+esc(t('phone_l'))+'</span><span class="pv" dir="ltr">'+esc(p.phone)+'</span></div>';
+  }
   if(others.length){
     h+='<div class="sec" style="padding:18px 0 0"><div><h2>'+esc(L('إعلانات تانية من نفس البائع','More from this seller'))+'</h2></div>'+
        '<button class="more" data-go="#/seller/'+p.seller.id+'">'+esc(L('الكل','All'))+ic('back','flip i xs')+'</button></div>';
     h+='<div class="rail" style="margin:12px -20px 0;padding:0 20px">'+others.map(x=>card(x)).join('')+'</div>';
   }
-  if(p.real)h+='<div style="padding:20px 0 0"><button class="btn w g" data-msg="'+esc(p.dbid)+'|'+esc(p.seller.id)+'">'+ic('chat')+esc(t('chat_cta'))+'</button></div>';
   h+='<div class="safety"><b>'+ic('shield')+esc(t('safe_t'))+'</b><ul>'+
      '<li>'+ic('check')+esc(t('safe_1'))+'</li>'+
      '<li>'+ic('check')+esc(t('safe_2'))+'</li>'+
      '<li>'+ic('check')+esc(t('safe_3'))+'</li></ul></div>';
   h+='<div style="height:6px"></div>';
   h+='</div>';
-  const wa=waHref(p);
   h+='<div class="ctabar"><button class="btn o" style="flex:none;width:54px" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
-     (wa?'<a class="btn g" href="'+esc(wa)+'" target="_blank" rel="noopener">'+ic('wa')+esc(t('wa_cta'))+'</a>'
+     (p.real?'<button class="btn g" data-msg="'+esc(p.dbid)+'|'+esc(p.seller.id)+'">'+ic('chat')+esc(t('chat_cta'))+'</button>'
         :'<button class="btn g" data-share="'+p.id+'">'+ic('share')+esc(t('share_cta'))+'</button>')+
-     (wa?'<button class="btn o" style="flex:none;width:54px" data-share="'+p.id+'" aria-label="'+esc(t('share'))+'">'+ic('share')+'</button>':'')+
+     (p.real?'<button class="btn o" style="flex:none;width:54px" data-share="'+p.id+'" aria-label="'+esc(t('share'))+'">'+ic('share')+'</button>':'')+
      '</div>';
   return [h,''];
 }
@@ -1370,14 +1359,6 @@ function screenPet(id){
 /* ============================================================
    SELLER
    ============================================================ */
-/* WhatsApp handoff: only when the seller left a number on the listing */
-function waHref(p){
-  const d=String((p&&p.phone)||'').replace(/[^\d]/g,'');
-  if(!d)return '';
-  const title=String((p&&p.title)||'');
-  const msg=L('أهلاً، بخصوص إعلانك على ZOOX: «'+title+'»','Hi, about your listing on ZOOX: "'+title+'"');
-  return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg);
-}
 function screenSeller(id){
   const items=ST.items.filter(p=>String(p.seller.id)===String(id)&&p.status!=='removed'&&p.status!=='sold');
   const s=items[0]?items[0].seller:{name:'—',verified:false,rating:0,reviews:0,since:2026};
@@ -2440,6 +2421,8 @@ document.addEventListener('click',e=>{
     const v=String(mBtn.getAttribute('data-msg')).split('|');
     MSG.conv=null;location.hash='#/chat/'+v[0]+'/'+v[1];return}
   if(tgt.closest('[data-msg-send]')){msgSendNow();return}
+  if(tgt.closest('[data-hide-preview]')){S_set('preview','0');toast(L('المعاينة اتقفلت','Preview off'));loadAll();return}
+  if(tgt.closest('[data-toggle-preview]')){S_set('preview',previewOn()?'0':'1');loadAll();return}
   const bBtn=tgt.closest('[data-boost]');
   if(bBtn){boostStart(bBtn.getAttribute('data-boost'));return}
   if(tgt.closest('[data-boost-retry]')){boostRetry();return}
@@ -2478,8 +2461,6 @@ document.addEventListener('click',e=>{
   if(fv){FILTER.vax=fv.getAttribute('data-f-vax');renderSheet();return}
   const cy=tgt.closest('[data-city]');
   if(cy){CITY=cy.getAttribute('data-city');S_set('city',CITY);DRAFT.city=CITY;closeSheet();go();return}
-  if(tgt.closest('[data-hide-preview]')){S_set('preview','0');toast(L('المعاينة اتقفلت','Preview off'));loadAll();return}
-  if(tgt.closest('[data-toggle-preview]')){S_set('preview',previewOn()?'0':'1');loadAll();return}
   if(tgt.closest('[data-search-go]')){
     const q=document.getElementById('q');FILTER.text=q?q.value.trim():'';FILTER.type='all';
     if(location.hash.indexOf('#/browse')===0)go();else location.hash='#/browse';
