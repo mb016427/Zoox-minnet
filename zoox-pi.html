@@ -1167,7 +1167,7 @@ function hd(){
     '<div class="sp"></div>'+
     '<button class="iconbtn" data-go="#/msgs" aria-label="'+esc(t('msgs_t'))+'">'+ic('chat')+'<span class="ubadge" data-unread style="display:none"></span></button>'+
     '<button class="iconbtn" data-go="#/browse" aria-label="search">'+ic('search')+'</button>'+
-    '<button class="iconbtn" data-go="#/notifs" aria-label="notifications">'+ic('bell')+'<span class="dot"></span></button>'+
+    '<button class="iconbtn" data-go="#/notifs" aria-label="'+esc(t('notif_t'))+'">'+ic('bell')+'<span class="ubadge" data-unread style="display:none"></span></button>'+
   '</div></div>';
 }
 function phead(hash,title,right){
@@ -1336,7 +1336,6 @@ function screenPet(id){
      '<div class="drow"><span>'+esc(t('sp_city'))+'</span><b>'+esc(cityAr(p.city))+'</b></div>'+
      '<div class="drow"><span>'+esc(t('country_l'))+'</span><b>'+esc(p.country==='EG'?L('مصر','Egypt'):p.country)+'</b></div>'+
      '<div class="drow"><span>'+esc(t('posted_l'))+'</span><b>'+esc(p.createdAt?mdate(p.createdAt):clk(p.days))+'</b></div>'+
-     '<div class="drow"><span>'+esc(t('views_l'))+'</span><b>'+esc(num(p.views||0))+'</b></div>'+
      '</div>';
   h+='<div class="sec" style="padding:22px 0 0"><div><h2>'+esc(t('seller'))+'</h2></div></div>';
   h+='<div class="seller"><span class="av">'+esc(String(p.seller.name||'Z').slice(0,1))+'</span>'+
@@ -1532,8 +1531,37 @@ function screenMy(){
 }
 function screenNotifs(){
   let h=phead('#/me',t('notif_t'));
-  h+=emptyState('bell',t('notif_empty'),t('notif_empty_s'),'');
-  return [h,''];
+  if(!CFG.SIGNED_IN){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+
+      ic('lock')+'<b style="font-size:14px">'+esc(t('gate_t'))+'</b><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('gate_b'))+'</div>'+
+      '<button class="btn w g" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button></div></div><div class="gap"></div>';
+    return [h,'m'];
+  }
+  if(MSG.threads==='idle'||MSG.threads==='err')msgLoadThreads();
+  const rows=(MSG.items||[]).filter(function(x){return Number(x.unread)>0})
+    .sort(function(a,b){return new Date(b.last_at||0)-new Date(a.last_at||0)});
+  if(MSG.threads==='loading'&&!MSG.items.length){
+    h+='<div style="padding:18px 20px 0">'+[0,1].map(function(){return '<div class="sk" style="margin-bottom:12px"><div style="height:74px"></div></div>'}).join('')+'</div>';
+  }else if(MSG.threads==='err'){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+ic('info')+
+      '<b style="font-size:14px">'+esc(t('msg_load_fail'))+'</b><div style="font-size:12.5px;color:var(--ink2)">'+esc(MSG.err)+'</div>'+
+      '<button class="btn o sm" data-msg-reload>'+esc(t('retry'))+'</button></div></div>';
+  }else if(!rows.length){
+    h+=emptyState('bell',t('notif_empty'),t('notif_empty_s'),'');
+  }else{
+    h+='<div style="padding-top:6px">'+rows.map(function(x){
+      const id=String(x.listing_id||''), oth=String(x.other_id||''), un=Number(x.unread)||0;
+      return '<div class="thr" data-open-chat="'+esc(id)+'|'+esc(oth)+'">'+
+        '<span class="av">'+esc(String(x.other_name||'Z').slice(0,1))+'</span>'+
+        '<span class="bd"><b>'+esc(x.other_name||'—')+'</b>'+
+        '<span class="lt">'+esc(x.listing_title||'')+'</span>'+
+        '<span class="lm">'+esc(x.last_message||'')+'</span></span>'+
+        (un?'<span class="un">'+(un>9?'9+':un)+'</span>':'')+
+        '</div>';
+    }).join('')+'</div>';
+  }
+  h+='<div class="gap"></div>';
+  return [h,'m'];
 }
 function screenMe(){
   const u=CFG.SIGNED_IN&&CFG.USER;
@@ -2031,7 +2059,7 @@ function clk2(iso){
   }catch(e){return ''}
 }
 function setUnread(n){
-  ST.unread=Number(n)||0;
+  ST.unread=CFG.SIGNED_IN?(Number(n)||0):0;
   const els=document.querySelectorAll('[data-unread]');
   for(let i=0;i<els.length;i++){
     const el=els[i];
@@ -2041,7 +2069,12 @@ function setUnread(n){
 }
 function pollUnread(){
   if(!CFG.SIGNED_IN||document.hidden)return;
-  zapi('msg-unread').then(function(j){setUnread(Number(j&&j.unread)||0)}).catch(function(){});
+  zapi('msg-unread').then(function(j){
+    const n=Number(j&&j.unread)||0, was=Number(ST.unread)||0;
+    setUnread(n);
+    /* the open activity list refreshes from this same poll, no second timer */
+    if(n!==was&&String(location.hash||'').indexOf('#/notifs')===0)go();
+  }).catch(function(){});
 }
 </script>
 <script>
@@ -2365,7 +2398,9 @@ function piLoginNow(){
     const u=(a&&a.user)||{};
     if(!u.uid)throw new Error('nouser');
     const row={uid:String(u.uid),username:String(u.username||u.uid),token:String((a&&a.accessToken)||'')};
-    return fetch(CFG.URL+'/rest/v1/pi_users?on_conflict=uid',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)}).catch(()=>{}).then(()=>row);
+    /* the Pi token stays in this device's session only; it is never written to a table */
+    const tbl={uid:row.uid,username:row.username};
+    return fetch(CFG.URL+'/rest/v1/pi_users?on_conflict=uid',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(tbl)}).catch(()=>{}).then(()=>row);
   }).then(row=>{
     const s={uid:row.uid,username:row.username,token:row.token,exp:Math.floor(Date.now()/1000)+7*24*3600};
     LS.setItem(ZSESS,JSON.stringify(s));
