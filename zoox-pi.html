@@ -303,6 +303,10 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .composer{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 16px calc(10px + var(--safe));background:var(--bg);border-top:1px solid var(--line);align-items:flex-end}
 .composer textarea{flex:1;min-height:44px;max-height:110px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:11px 13px;font:inherit;font-size:13.5px;line-height:1.5}
 .composer .snd{width:46px;height:46px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.bchip{display:inline-flex;align-items:center;gap:4px;background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));border-radius:9px;padding:2px 8px;font-size:10.5px;font-weight:700}
+.mrow .acts button.boost{background:var(--accent-soft);color:var(--accent2);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));font-weight:800}
+.mrow .acts button[disabled]{opacity:.65}
+.spin.sm{width:13px;height:13px;border-width:2px;display:inline-block}
 </style>
 
 <style>
@@ -579,7 +583,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.4 8.6h2.9l1.4-2h6.6l1.4 2h2.9a1.4 1.4 0 0 1 1.4 1.4v8a1.4 1.4 0 0 1-1.4 1.4H4.4A1.4 1.4 0 0 1 3 18V10a1.4 1.4 0 0 1 1.4-1.4z"/><circle cx="12" cy="14" r="3.2"/></symbol>
 <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20.4C9.6 18.5 3.6 14.2 3.6 9.5a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 4.7-6 9-8.4 10.9z"/><path d="M9.2 11h5.6M12 8.2v5.6"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.9 3.6 21.2 10.9l-7.1 2.9-2.9 7.1z"/><path d="m11.2 13.8 4.6-4.6"/></symbol>
-<symbol id="i-share" viewBox="0 0 24 24"><path d="M8.6 8.6H6.2a1.6 1.6 0 0 0-1.6 1.6v8.4a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-8.4a1.6 1.6 0 0 0-1.6-1.6h-2.4"/><path d="M12 15V3.4M8.4 7 12 3.4 15.6 7"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.6 11.6c0 4.2-3.9 7.6-8.6 7.6a10 10 0 0 1-2.8-.4L4.2 20.4l1.3-3.7a7.2 7.2 0 0 1-2.1-5.1c0-4.2 3.9-7.6 8.6-7.6s8.6 3.4 8.6 7.6z"/><path d="M9.3 9.2h1.1l.8 2-1 .7a5 5 0 0 0 2.8 2.8l.7-1 2 .8v1.1a1.3 1.3 0 0 1-1.4 1.3c-3.4-.3-6.2-3.1-6.5-6.5a1.3 1.3 0 0 1 1.5-1.2z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M8.6 8.6H6.2a1.6 1.6 0 0 0-1.6 1.6v8.4a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-8.4a1.6 1.6 0 0 0-1.6-1.6h-2.4"/><path d="M12 15V3.4M8.4 7 12 3.4 15.6 7"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.6 11.6c0 4.2-3.9 7.6-8.6 7.6a10 10 0 0 1-2.8-.4L4.2 20.4l1.3-3.7a7.2 7.2 0 0 1-2.1-5.1c0-4.2 3.9-7.6 8.6-7.6s8.6 3.4 8.6 7.6z"/><path d="M9.3 9.2h1.1l.8 2-1 .7a5 5 0 0 0 2.8 2.8l.7-1 2 .8v1.1a1.3 1.3 0 0 1-1.4 1.3c-3.4-.3-6.2-3.1-6.5-6.5a1.3 1.3 0 0 1 1.5-1.2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.4 5 13.6h5.1L9.4 21.6 18 10.2h-5.2l.4-7.8z"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18.2 9.4a6.2 6.2 0 1 0-12.4 0c0 4.8-2 6.2-2 6.2h16.4s-2-1.4-2-6.2z"/><path d="M10.3 19a2.1 2.1 0 0 0 3.4 0"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.4" y="10.2" width="15.2" height="10.4" rx="2.6"/><path d="M8.2 10.2V8a3.8 3.8 0 0 1 7.6 0v2.2"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.8"/><path d="M2.8 10h18.4M6.6 14.6h3.2"/></symbol>
@@ -698,7 +702,7 @@ ar:{
   del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',
   edit_t:'تعديل الإعلان',save:'احفظ التعديلات',save_ok:'التعديلات اتحفظت',saving:'بنحفظ…',
   price_zero:'السعر لازم يكون أكبر من صفر. لو بتبنّي، اختار تبنّي.',mine_err:'مش قادرين نجيب إعلاناتك دلوقتي.',my_loading:'بنجهز إعلاناتك…',
-  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',wa_cta:'واتساب',msgs_t:'الرسايل',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
+  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',wa_cta:'واتساب',msgs_t:'الرسايل',boost_cta:'روّج الإعلان · 5 Pi',boost_on:'مروّج حتى {d}',boost_working:'بنجهز الدفع…',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -794,7 +798,7 @@ en:{
   del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',
   edit_t:'Edit listing',save:'Save changes',save_ok:'Changes saved',saving:'Saving…',
   price_zero:'A sale needs a price above zero. If it is free, choose adoption.',mine_err:'We could not load your listings.',my_loading:'Loading your listings…',
-  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',illus_short:'Illustrative',share_cta:'Share listing',wa_cta:'WhatsApp',msgs_t:'Messages',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
+  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',illus_short:'Illustrative',share_cta:'Share listing',wa_cta:'WhatsApp',msgs_t:'Messages',boost_cta:'Boost · 5 Pi',boost_on:'Boosted until {d}',boost_working:'Opening payment…',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -1787,8 +1791,13 @@ function mrow(it){
     '<div class="bd"><b>'+esc(it.title||'—')+'</b>'+
       '<div class="mm">'+(it.kind==='adoption'?esc(t('adopt_badge')):pz(it.price_pi))+
         '<span>·</span><span>'+esc(it.city||'')+'</span><span>·</span><span>'+esc(mdate(it.created_at))+'</span></div>'+
-      '<div class="mm">'+stChip(it.status)+'</div>'+
+      '<div class="mm">'+stChip(it.status)+(isBoosted(it)?'<span class="bchip">'+ic('bolt','i xs')+esc(t('boost_on',{d:boostDate(it.boosted_until)}))+'</span>':'')+'</div>'+
       '<div class="acts">'+
+        ((it.status==='active'&&!isBoosted(it))
+          ? (String(BOOST.busy)===String(it.id)
+              ? '<button class="boost" disabled><span class="spin sm"></span>'+esc(t('boost_working'))+'</button>'
+              : '<button class="boost" data-boost="'+esc(it.id)+'">'+ic('bolt','i xs')+esc(t('boost_cta'))+'</button>')
+          : '')+
         '<button data-edit="'+esc(it.id)+'">'+ic('sliders','i xs')+esc(t('act_edit'))+'</button>'+
         (it.status==='active'?'<button data-sold="'+esc(it.id)+'">'+ic('check','i xs')+esc(t('act_sold'))+'</button>':'')+
         (it.status==='removed'?'':'<button class="dg" data-del="'+esc(it.id)+'">'+ic('x','i xs')+esc(t('act_del'))+'</button>')+
@@ -1815,6 +1824,11 @@ function screenMy(){
     h+=emptyState('paw',t('my_empty'),t('my_empty_s'),
       '<button class="btn g" data-go="#/sell">'+ic('plus')+esc(t('banner_btn'))+'</button>');
     return [h,'v'];
+  }
+  if(BOOST.err){
+    h+='<div class="wrap" style="padding-top:10px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:14px">'+ic('info')+
+      '<b style="font-size:13px;line-height:1.8">'+esc(BOOST.err)+'</b>'+
+      '<button class="btn o sm" data-boost-retry>'+esc(t('retry'))+'</button></div></div>';
   }
   h+='<div class="wrap" style="padding-top:10px">'+MY.items.map(mrow).join('')+'</div><div class="gap"></div>';
   return [h,'v'];
@@ -2079,6 +2093,157 @@ function pollUnread(){
 </script>
 <script>
 /* ============================================================
+   BOOST — 5 Pi, 7 days, one of the seller's own listings
+   createPayment -> boost-approve -> onReadyForServerCompletion -> boost-complete
+   Amount is a constant here. The server re-checks the live payment.
+   ============================================================ */
+const BOOST={busy:'',listingId:'',step:'',err:'',code:'',pid:'',txid:'',retry:'',timer:0};
+
+const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const EN_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function boostDate(iso){
+  try{
+    const d=new Date(iso);
+    if(isNaN(d.getTime()))return '';
+    return L(d.getDate()+' '+AR_MONTHS[d.getMonth()],d.getDate()+' '+EN_MONTHS[d.getMonth()]);
+  }catch(e){return ''}
+}
+function isBoosted(it){
+  if(!it||!it.boosted_until)return false;
+  const d=new Date(it.boosted_until);
+  return !isNaN(d.getTime())&&d.getTime()>Date.now();
+}
+
+function boostErrorLine(code){
+  const M={
+    PAYMENT_REQUIRED:'لم يتم إرسال رقم الدفعة.',
+    LISTING_REQUIRED:'لم يتم إرسال رقم الإعلان.',
+    AMOUNT_MISMATCH:'قيمة الدفعة غير مطابقة، الترويج بـ5 باي.',
+    METADATA_MISMATCH:'هذه الدفعة ليست لهذا الإعلان.',
+    TXID_REQUIRED:'لم يتم إرسال رقم العملية.',
+    NOT_YOUR_LISTING:'الترويج متاح لصاحب الإعلان فقط.',
+    NOT_YOUR_PAYMENT:'هذه الدفعة لمستخدم آخر.',
+    LISTING_NOT_FOUND:'هذا الإعلان غير موجود.',
+    PAYMENT_NOT_FOUND:'بي لا يعرف هذه الدفعة.',
+    LISTING_NOT_ACTIVE:'الإعلان غير مفعّل حالياً.',
+    PAYMENT_IN_USE:'هذه الدفعة مرتبطة بإعلان آخر.',
+    PAYMENT_CANCELLED:'تم إلغاء الدفعة.',
+    PAYMENT_STATE:'حالة الدفعة لا تسمح بالإكمال.',
+    PI_PAYMENT_BAD_RESPONSE:'رد غير متوقع من بي.',
+    PI_UNREACHABLE:'تعذر الوصول إلى بي، حاول بعد قليل.',
+    PI_APPROVE_FAILED:'رفض بي الموافقة على الدفعة.',
+    PI_COMPLETE_FAILED:'رفض بي إكمال الدفعة.',
+    SERVER_ERROR:'خطأ في الخادم، حاول مرة أخرى.'
+  };
+  if(code&&M[code])return M[code];
+  return L('حصلت مشكلة والترويج ماتفعّلش. جرّب تاني.','Something went wrong and the boost was not applied. Try again.');
+}
+
+function boostClearTimer(){ if(BOOST.timer){clearTimeout(BOOST.timer);BOOST.timer=0} }
+
+function boostFail(code,retry){
+  boostClearTimer();
+  BOOST.busy='';BOOST.step='';BOOST.code=code||'';
+  BOOST.retry=retry||'';
+  BOOST.err=boostErrorLine(code);
+  go();
+}
+
+/* step 1: the payment itself */
+function boostStart(id){
+  if(BOOST.busy)return;
+  const it=(MY.items||[]).find(x=>String(x.id)===String(id));
+  if(!it)return;
+  if(!(window.Pi&&window.Pi.createPayment)){openSheet('needpi');return}
+  BOOST.busy=id;BOOST.listingId=String(id);BOOST.step='create';
+  BOOST.err='';BOOST.code='';BOOST.pid='';BOOST.txid='';BOOST.retry='';
+  go();
+  BOOST.timer=setTimeout(function(){
+    if(BOOST.busy)boostFail('', 'start');
+  },120000);
+  let ok=true;
+  try{
+    window.Pi.createPayment({amount:5,memo:'Boost 7 days',metadata:{listing_id:String(id)}},{
+      onReadyForServerApproval:function(pid){ boostApprove(pid); },
+      onReadyForServerCompletion:function(pid,txid){ boostComplete(pid,txid); },
+      onCancel:function(){ boostCancel(); },
+      onError:function(err){ boostSdkError(err); }
+    });
+  }catch(e){ ok=false; }
+  if(!ok)boostFail('', 'start');
+}
+
+/* step 2: tell the server which payment, for which listing */
+function boostApprove(pid){
+  const p=String(pid||'');
+  if(!p){boostFail('PAYMENT_REQUIRED','start');return}
+  BOOST.pid=p;BOOST.step='approve';go();
+  zapi('boost-approve',{p_listing_id:BOOST.listingId,p_payment_id:p})
+    .then(function(j){
+      BOOST.step='approved';
+      if(j&&j.already)BOOST.step='approved';
+      go();
+    })
+    .catch(function(e){
+      const c=String((e&&e.code)||(e&&e.message)||'');
+      boostFail(c,'approve');
+    });
+}
+
+/* step 4: the SDK handed back a txid, finish it */
+function boostComplete(pid,txid){
+  const p=String(pid||BOOST.pid||'');
+  const x=String(txid||'');
+  if(!p){boostFail('PAYMENT_REQUIRED','start');return}
+  if(!x){boostFail('TXID_REQUIRED','complete');return}
+  BOOST.pid=p;BOOST.txid=x;BOOST.step='complete';go();
+  zapi('boost-complete',{p_payment_id:p,p_txid:x})
+    .then(function(j){
+      boostClearTimer();
+      const until=String((j&&j.boosted_until)||'');
+      const id=BOOST.listingId;
+      BOOST.busy='';BOOST.step='';BOOST.err='';BOOST.code='';BOOST.retry='';
+      if(until){
+        const it=(MY.items||[]).find(y=>String(y.id)===String(id));
+        if(it)it.boosted_until=until;
+        toast(L('الترويج شغال لحد '+boostDate(until),'The boost is live until '+boostDate(until)));
+      }
+      go();
+    })
+    .catch(function(e){
+      boostClearTimer();
+      BOOST.busy='';BOOST.step='';
+      BOOST.code=String((e&&e.code)||'');
+      BOOST.retry='complete';
+      BOOST.err=L('الدفع اتوافق بس الترويج ماتفعّلش. جرّب تكمّل من نفس الإعلان.',
+                  'The payment was approved but the boost was not applied. Try again to finish it.');
+      go();
+    });
+}
+
+function boostCancel(){
+  boostClearTimer();
+  BOOST.busy='';BOOST.step='';BOOST.err='';BOOST.code='';BOOST.retry='';
+  toast(L('مفيش حاجة اتخصمت.','Nothing was charged.'));
+  go();
+}
+
+function boostSdkError(err){
+  const c=String((err&&(err.code||err.message))||'');
+  boostFail(c,'start');
+}
+
+/* retry never starts a second payment unless no payment was ever created */
+function boostRetry(){
+  if(BOOST.retry==='approve'&&BOOST.pid){BOOST.err='';boostApprove(BOOST.pid);return}
+  if(BOOST.retry==='complete'&&BOOST.pid&&BOOST.txid){BOOST.err='';boostComplete(BOOST.pid,BOOST.txid);return}
+  const id=BOOST.listingId;
+  BOOST.err='';BOOST.retry='';
+  boostStart(id);
+}
+</script>
+<script>
+/* ============================================================
    SHEETS
    ============================================================ */
 let SHEET='',SSTEP='';
@@ -2275,6 +2440,9 @@ document.addEventListener('click',e=>{
     const v=String(mBtn.getAttribute('data-msg')).split('|');
     MSG.conv=null;location.hash='#/chat/'+v[0]+'/'+v[1];return}
   if(tgt.closest('[data-msg-send]')){msgSendNow();return}
+  const bBtn=tgt.closest('[data-boost]');
+  if(bBtn){boostStart(bBtn.getAttribute('data-boost'));return}
+  if(tgt.closest('[data-boost-retry]')){boostRetry();return}
   if(tgt.closest('[data-msg-more]')){if(MSG.conv&&MSG.conv.has_more){MSG.conv.state='ready';msgLoadConv(MSG.conv.listing,MSG.conv.other,MSG.conv.next_before)}return}
   if(tgt.closest('[data-msg-reload]')){MSG.threads='idle';MSG.conv=null;go();return}
   const edb=tgt.closest('[data-edit]');if(edb){startEdit(edb.getAttribute('data-edit'));return}
