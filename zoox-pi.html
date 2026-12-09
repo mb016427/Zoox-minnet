@@ -2081,7 +2081,7 @@ function screenReports(){
     h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+
       ic('lock')+'<b style="font-size:14px">'+esc(t('gate_t'))+'</b><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('gate_b'))+'</div>'+
       '<button class="btn w g" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button></div></div><div class="gap"></div>';
-    return [h,'v'];
+    return [h,'m'];
   }
   h+='<div class="wrap" style="padding-top:8px">';
   if(REPORTS_ERR==='NOT_OWNER'){
@@ -3105,6 +3105,16 @@ const ROUTES={
   '/about':screenAbout,'/terms':()=>screenLegal('terms'),'/privacy':()=>screenLegal('privacy'),
   '/sell':screenSell,'/msgs':screenMsgs,'/chat/':screenChat,'/pet/':screenPet,'/seller/':screenSeller,'/del/':screenDel,'/sold/':screenSold,'/feature/':screenFeature,'/settle/':screenSettle,'/account':screenAccount
 };
+/* the tab that owns a screen: null means no bottom bar at all,
+   '' means the bar shows with nothing highlighted */
+function tabFor(p){
+  if(p==='/')return 'h';
+  if(p==='/browse'||p==='/adopt')return 'b';
+  if(p==='/saved')return 'v';
+  if(/^\/(my|account|del|sold|feature|settle|notifs|me|settings|reports|about|terms|privacy)/.test(p))return 'm';
+  if(p==='/sell'||p.indexOf('/chat/')===0)return null;
+  return '';
+}
 function navHTML(active){
   const items=[['#/','home',t('nav_home'),'h'],['#/browse','compass',t('nav_browse'),'b'],
     ['#/sell','plus',t('nav_sell'),''],['#/saved','heart',t('nav_saved'),'v'],['#/me','user',t('nav_me'),'m']];
@@ -3137,10 +3147,8 @@ function go(){
   const sc=$('#screen');
   if(prev&&sc)SCROLL[prev]=sc.scrollTop;
   $('#screen').innerHTML=out[0];
-  var nk=out[1];
-  var pth=String(location.hash||'').replace(/^#/,'');
-  if(/^\/(my|account|del|sold|settle|feature|edit)/.test(pth))nk='m';
-  $('#navhost').innerHTML=nk?navHTML(nk):'';
+  var nk=tabFor(path);
+  $('#navhost').innerHTML=(nk===null)?'':navHTML(nk);
   $('#screen').scrollTop=SCROLL[path]||0;
   window._zpath=path;
   const names={'/':t('nav_home'),'/browse':t('browse_t'),'/sell':t('sell_t'),'/saved':t('saved_t'),'/me':t('me_t')};
