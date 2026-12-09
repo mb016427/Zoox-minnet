@@ -2065,6 +2065,7 @@ function reportSend(){
     .catch(function(){toast(t('report_fail'))});
 }
 function loadReports(){
+  if(!CFG.SIGNED_IN){REPORTS=[];REPORTS_ERR='GATE';return}
   REPORTS_ERR='';
   zapi('report-list',{p_status:'open'}).then(function(j){REPORTS=(j&&j.reports)||[];go()})
     .catch(function(e){REPORTS=[];REPORTS_ERR=String((e&&e.code)||'ERR');go()});
@@ -2076,6 +2077,12 @@ function reportAct(id,decision){
 }
 function screenReports(){
   let h=phead('#/me',t('reports_t'));
+  if(!CFG.SIGNED_IN){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+
+      ic('lock')+'<b style="font-size:14px">'+esc(t('gate_t'))+'</b><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('gate_b'))+'</div>'+
+      '<button class="btn w g" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button></div></div><div class="gap"></div>';
+    return [h,'v'];
+  }
   h+='<div class="wrap" style="padding-top:8px">';
   if(REPORTS_ERR==='NOT_OWNER'){
     h+=emptyState('shield',t('report_owner'),'','');
@@ -2436,6 +2443,7 @@ function msgLoadConv(listingId,otherId,before){
 /* ---- price offers ---- */
 let SELF={state:'idle',id:''};
 function selfLoad(){
+  if(!CFG.SIGNED_IN){SELF={state:'gate',id:''};return}
   if(SELF.state!=='idle')return;
   SELF.state='loading';
   zapi('profile').then(function(j){var pr=(j&&j.profile)||{};SELF={state:'ready',id:String(pr.id||'')};go()})
@@ -2443,6 +2451,7 @@ function selfLoad(){
 }
 let OFR={lid:'',state:'idle',items:[]};
 function ofrLoad(lid,force){
+  if(!CFG.SIGNED_IN){OFR={lid:lid,state:'gate',items:[]};return}
   if(!force&&(OFR.lid===lid&&(OFR.state==='ready'||OFR.state==='loading')))return;
   OFR={lid:lid,state:'loading',items:OFR.lid===lid?OFR.items:[]};
   zapi('offers-list',{p_listing_id:lid})
@@ -2472,6 +2481,7 @@ function ofrWithdraw(lid,oid){
 }
 function offerBlock(lid,lp){
   if(!lp||lp.kind==='adoption')return '';
+  if(!CFG.SIGNED_IN)return '';
   if(SELF.state==='idle'){selfLoad()}
   const isSeller=!!(SELF.id&&lp.seller&&String(lp.seller.id)===SELF.id);
   if(OFR.lid!==lid&&OFR.state!=='loading')ofrLoad(lid);
