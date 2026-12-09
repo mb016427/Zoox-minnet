@@ -33,7 +33,12 @@
     panel('حصلت مشكلة والصفحة مفتوحتش. جرّب تحدّثها.',d);
     return false;
   };
-  window.addEventListener('error',function(ev){window.onerror((ev&&ev.message)||'error',(ev&&ev.filename)||'',(ev&&ev.lineno)||0,(ev&&ev.colno)||0,ev&&ev.error);},true);
+  window.addEventListener('error',function(ev){
+    /* a failed <script>/<img> load is not a crash: the app boots without the Pi SDK */
+    if(!ev||ev.target&&ev.target!==window&&ev.target.tagName)return;
+    if(!ev.message)return;
+    window.onerror(ev.message,ev.filename||'',ev.lineno||0,ev.colno||0,ev.error);
+  },true);
   window.onunhandledrejection=function(e){
     var r=e&&e.reason;
     panel('حصلت مشكلة والصفحة مفتوحتش. جرّب تحدّثها.',String((r&&(r.stack||r.message))||r||''));
@@ -60,31 +65,20 @@
    warm paper · deep forest · persimmon accent · photography first
    ============================================================ */
 :root{
-  --bg:#F7F3EB; --bg2:#EFE9DC; --card:#FFFFFF; --card2:#FCFAF5;
-  --ink:#101B16; --ink2:#41544B; --mut:#8B978F;
-  --brand:#0B3A2C; --brand2:#165A43; --mint:#E4EFE7; --mint2:#CFE3D6;
-  --accent:#DE5F2B; --accent2:#C74E1D; --accent-soft:#FBEBE2;
-  --gold:#BE9440; --gold-soft:#F8F0DC;
-  --line:#E8E0D1; --line2:#D9CEB8;
-  --sh1:0 1px 2px rgba(16,27,22,.05),0 6px 18px rgba(16,27,22,.055);
-  --sh2:0 2px 8px rgba(16,27,22,.07),0 18px 40px rgba(16,27,22,.11);
-  --sh3:0 26px 60px rgba(16,27,22,.20);
-  --r:22px; --r2:28px; --r3:34px;
+  --bg:#F7F5EF; --bg2:#FBF9F4; --card:#FFFFFF; --card2:#FBF9F4;
+  --ink:#16211C; --ink2:#5A6A61; --mut:#8D978F;
+  --brand:#0F3B2D; --brand2:#16503C; --mint:#F1EEE3; --mint2:#E4DFD3;
+  --accent:#B4552F; --accent2:#A04826; --accent-soft:#F1EEE3;
+  --gold:#C08A2E; --gold-soft:#F8F0DC;
+  --line:#E4DFD3; --line2:#D3CCBA;
+  --wash:#F1EEE3; --mono:#EDEAE0; --photo:#E7E3D9; --onbrand:#A9C9BC;
+  --sh1:none; --sh2:none; --sh3:none;
+  --r:0; --r2:0; --r3:0;
   --safe:env(safe-area-inset-bottom,0px);
-  --font:"IBM Plex Sans Arabic",-apple-system,"SF Arabic","Geeza Pro","Segoe UI",system-ui,sans-serif;
-  --display:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font:"Noto Sans Arabic","Noto Naskh Arabic",system-ui,Roboto,sans-serif;
+  --display:"Noto Sans Arabic","Noto Naskh Arabic",system-ui,Roboto,sans-serif;
 }
-[data-theme="dark"]{
-  --bg:#0A1210; --bg2:#0E1814; --card:#121D18; --card2:#0F1915;
-  --ink:#EEF4F0; --ink2:#B4C3BA; --mut:#7C8A83;
-  --brand:#8FE0BE; --brand2:#A9EBD0; --mint:#16241E; --mint2:#1E3029;
-  --accent:#F0793F; --accent2:#FF8B55; --accent-soft:#2A1811;
-  --gold:#D9B268; --gold-soft:#231C10;
-  --line:#1D2A24; --line2:#27352E;
-  --sh1:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
-  --sh2:0 2px 8px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.5);
-  --sh3:0 26px 60px rgba(0,0,0,.6);
-}
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
@@ -93,7 +87,7 @@ body{
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   font-size:15px;line-height:1.5;
 }
-[data-theme="dark"] body{background:#060B09}
+
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,textarea,select{font:inherit;color:inherit}
@@ -110,7 +104,7 @@ img{display:block;max-width:100%}
     radial-gradient(700px 500px at 100% 100%,#EFE4D2 0%,transparent 55%),
     #E7E0D1}
   #app{border-radius:38px;box-shadow:0 40px 90px rgba(16,27,22,.22),0 2px 0 #fff inset;border:1px solid rgba(16,27,22,.08);height:calc(100vh - 48px);height:calc(100dvh - 48px);max-height:900px}
-  [data-theme="dark"] body{background:#060B09}
+  
 }
 .screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .screen::-webkit-scrollbar{display:none}
@@ -127,7 +121,7 @@ img{display:block;max-width:100%}
 
 /* ---------- top bar ---------- */
 .top{position:sticky;top:0;z-index:30;padding:14px 20px 10px;background:linear-gradient(var(--bg) 62%,rgba(247,243,235,0));transition:background .2s,box-shadow .2s}
-[data-theme="dark"] .top{background:linear-gradient(var(--bg) 62%,rgba(10,18,16,0))}
+
 .top.stuck{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
 .toprow{display:flex;align-items:center;gap:10px}
 .wordmark{
@@ -144,7 +138,7 @@ img{display:block;max-width:100%}
 .top .sp{flex:1}
 .iconbtn{width:42px;height:42px;border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:var(--sh1);position:relative;color:var(--ink);border:1px solid var(--line)}
 .iconbtn:active{transform:scale(.94)}
-.iconbtn .dot{position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px;border-radius:8px;background:var(--accent);border:2px solid var(--card)}
+.iconbtn .dot{position:absolute;top:9px;left:9px;width:8px;height:8px;border-radius:8px;background:var(--accent);border:2px solid var(--card)}
 .iconbtn.glass{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(16,27,22,.18);backdrop-filter:blur(14px) saturate(1.4);color:#101B16}
 .iconbtn.glass:active{transform:scale(.94)}
 
@@ -158,7 +152,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .sec h2{font-size:18.5px}
 .sec .sub{font-size:12.5px;margin-top:2px}
 .more{font-size:12.5px;color:var(--brand2);font-weight:700;display:flex;align-items:center;gap:3px;white-space:nowrap}
-[data-theme="dark"] .more{color:var(--brand2)}
+
 .more .i{width:15px;height:15px;stroke-width:2.2}
 
 /* ---------- search ---------- */
@@ -168,7 +162,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .search input{flex:1;border:0;outline:0;background:none;font-size:14px;min-width:0;color:var(--ink);padding:9px 0}
 .search input::placeholder{color:var(--mut)}
 .search .go{width:42px;height:42px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
-[data-theme="dark"] .search .go{color:#08120E}
+
 .search .go .i{color:inherit}
 
 /* ---------- category tiles ---------- */
@@ -183,10 +177,10 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .cat:active .ph{transform:scale(.95)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;margin:16px 20px 0;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh2);background:#1A2B24;aspect-ratio:4/4.15}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,18,14,.94) 0%,rgba(8,18,14,.72) 26%,rgba(8,18,14,.12) 60%,rgba(8,18,14,.22) 100%)}
-.hero .body{position:absolute;inset-inline:0;bottom:0;padding:20px 20px 18px;color:#fff}
+.hero{position:relative;margin:16px 20px 0;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh2);background:#1A2B24;height:230px}
+.hero img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.hero .scrim{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to top,rgba(8,18,14,.94) 0%,rgba(8,18,14,.72) 26%,rgba(8,18,14,.12) 60%,rgba(8,18,14,.22) 100%)}
+.hero .body{position:absolute;left:0;right:0;bottom:0;padding:20px 20px 18px;color:#fff}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);padding:6px 11px;border-radius:999px;color:#fff;margin-bottom:11px}
 .hero h2{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.35)}
 .hero p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.86);margin-top:7px;max-width:32ch}
@@ -199,7 +193,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .btn .i{width:19px;height:19px;stroke-width:2.1}
 .btn.w{display:flex;width:100%}
 .btn.g{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(11,58,44,.3),inset 0 1px 0 rgba(255,255,255,.14)}
-[data-theme="dark"] .btn.g{color:#08120E}
+
 .btn.o{background:var(--card);color:var(--ink);border:1.5px solid var(--line2);box-shadow:var(--sh1)}
 .btn.q{background:var(--card);color:var(--ink);box-shadow:var(--sh1);border:1px solid var(--line)}
 .btn.sm{padding:10px 15px;font-size:13px;border-radius:12px}
@@ -214,14 +208,14 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .pc{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh1);display:block;position:relative;border:1px solid var(--line);transition:transform .16s}
 .pc:active{transform:scale(.985)}
 .rail .pc{width:212px;flex:none}
-.pc .ph{position:relative;overflow:hidden;background:var(--mint);aspect-ratio:4/4.4}
+.pc .ph{position:relative;overflow:hidden;background:var(--mint);height:170px}
 .pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .pc:active .ph img{transform:scale(1.02)}
-.pc .ph .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,18,14,.42),rgba(8,18,14,0) 46%)}
-.pc .tag{position:absolute;top:10px;inset-inline-start:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);color:#101B16;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:9px;box-shadow:0 3px 10px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
+.pc .ph .scrim{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to top,rgba(8,18,14,.42),rgba(8,18,14,0) 46%)}
+.pc .tag{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);color:#101B16;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:9px;box-shadow:0 3px 10px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
 .pc .tag.dark{background:rgba(10,20,16,.62);color:#fff;border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px)}
 .pc .tag .i{width:11px;height:11px;stroke-width:2.4}
-.fav{position:absolute;top:9px;inset-inline-end:9px;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);display:grid;place-items:center;color:#101B16;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .15s}
+.fav{position:absolute;top:9px;left:9px;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);display:grid;place-items:center;color:#101B16;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .15s}
 .fav .i{width:17px;height:17px;stroke-width:1.9}
 .fav.on{color:#D8433A}
 .fav.on .i{fill:#D8433A;stroke:#D8433A}
@@ -229,6 +223,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .pc .cb{padding:11px 13px 13px}
 .pc h3{font-size:14.5px;font-weight:700;letter-spacing:-.15px;display:flex;align-items:center;gap:4px;line-height:1.35}
 .pc h3 .v{width:14px;height:14px;color:var(--brand2);flex:none}
+.pc h3 .tt{display:inline-flex;align-items:center;gap:4px;min-width:0}
 .pc .meta{color:var(--mut);font-size:11.5px;margin-top:3px;display:flex;align-items:center;gap:5px;font-weight:500;overflow:hidden}
 .pc .meta .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dotsep{width:3px;height:3px;border-radius:3px;background:var(--line2);flex:none}
@@ -236,9 +231,10 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .price{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.3px;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:3px}
 .price small{font-size:11px;font-weight:600;color:var(--mut)}
 .price.free{color:var(--brand2)}
+.price.none{color:var(--mut);font-size:12.5px;font-weight:600;letter-spacing:0}
 .rate{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink2);background:var(--gold-soft);padding:3px 7px;border-radius:8px;flex:none}
-.rate .i{width:11px;height:11px;fill:var(--gold);stroke:none}
-.illus{position:absolute;bottom:8px;inset-inline-start:9px;font-size:9.5px;font-weight:600;color:#fff;background:rgba(10,20,16,.5);backdrop-filter:blur(6px);padding:3px 7px;border-radius:7px;letter-spacing:.01em}
+.rate .i{width:11px;height:11px;fill:var(--gold);stroke:none} .vchip{display:inline-flex;align-items:center;gap:4px;margin-inline-start:7px;font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-soft,#E8F1EC);padding:2px 7px;border-radius:7px;vertical-align:middle} .vchip .i{width:11px;height:11px}
+.illus{position:absolute;bottom:8px;right:9px;font-size:9.5px;font-weight:600;color:#fff;background:rgba(10,20,16,.5);backdrop-filter:blur(6px);padding:3px 7px;border-radius:7px;letter-spacing:.01em}
 
 /* ---------- trust row ---------- */
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:22px 20px 0}
@@ -248,29 +244,29 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 
 /* ---------- banner ---------- */
 .banner{position:relative;margin:24px 20px 0;border-radius:var(--r2);overflow:hidden;background:var(--brand);color:#fff;display:flex;align-items:stretch;box-shadow:var(--sh2);min-height:168px}
-[data-theme="dark"] .banner{background:#0F3A2C}
+
 .banner .txt{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative;z-index:2}
 .banner .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#B9E6CF;text-transform:uppercase;display:flex;align-items:center;gap:5px}
 .banner h2{font-size:19px;line-height:1.3;color:#fff}
 .banner p{font-size:12px;line-height:1.6;color:rgba(255,255,255,.72);max-width:22ch}
 .banner .btn{margin-top:10px;align-self:flex-start;background:#fff;color:#101B16;box-shadow:0 10px 22px rgba(0,0,0,.22);padding:11px 15px;font-size:13px}
 .banner .ph{width:42%;position:relative;overflow:hidden;flex:none}
-.banner .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.banner .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(11,58,44,.92),rgba(11,58,44,0) 55%)}
+.banner .ph img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover}
+.banner .ph:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to right,rgba(11,58,44,.92),rgba(11,58,44,0) 55%)}
 [dir="ltr"] .banner .ph:after{background:linear-gradient(to left,rgba(11,58,44,.92),rgba(11,58,44,0) 55%)}
 
 /* ---------- note / callout ---------- */
 .note{display:flex;gap:9px;align-items:flex-start;background:var(--mint);border:1px solid var(--mint2);border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.6;color:var(--ink2)}
 .note .i{width:17px;height:17px;color:var(--brand2);flex:none;margin-top:1px}
 .note.gold{background:var(--gold-soft);border-color:#EBDCB4;color:#6B5522}
-[data-theme="dark"] .note.gold{color:#D9B268;border-color:#3A2F18}
+
 
 /* ---------- bottom nav ---------- */
 .nav{display:flex;align-items:flex-end;justify-content:space-around;padding:9px 6px calc(9px + var(--safe));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(20px) saturate(1.3);border-top:1px solid var(--line);flex:none;z-index:40}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--mut);flex:1;padding:4px 0;position:relative}
 .nav a .i{width:23px;height:23px;stroke-width:1.7}
 .nav a.on{color:var(--brand)}
-[data-theme="dark"] .nav a.on{color:var(--brand)}
+
 .nav a.on .i{stroke-width:2.1}
 .nav a.plus{flex:none;width:64px}
 .nav a.plus .fab{width:52px;height:52px;border-radius:18px;background:var(--accent);color:#fff;display:grid;place-items:center;margin-top:-24px;box-shadow:0 12px 26px rgba(222,95,43,.4),inset 0 1px 0 rgba(255,255,255,.3);border:3px solid var(--bg)}
@@ -283,7 +279,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .phead .ph{width:42px;flex:none}
 
 /* ---------- messages ---------- */
-.ubadge{position:absolute;top:5px;inset-inline-end:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid var(--card)}
+.ubadge{position:absolute;top:5px;left:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid var(--card)}
 .thr{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:flex-start}
 .thr:active{background:var(--card2)}
 .thr .av{width:44px;height:44px;border-radius:15px;background:var(--mint);color:var(--brand2);display:grid;place-items:center;font-weight:800;flex:none;font-size:16px}
@@ -308,7 +304,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 
 <style>
 /* older-WebView fallbacks: modern browsers ignore both blocks */
-@supports not (aspect-ratio:1/1){
+@supports not (height:110px/1){
   .hero{height:430px}
   .pc .ph{height:220px}
   .gal .shot{height:500px}
@@ -335,11 +331,11 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 <style>
 /* ---------- detail ---------- */
 .gal{position:relative;background:#0E1A15}
-.gal .shot{position:relative;aspect-ratio:4/4.5;overflow:hidden}
+.gal .shot{position:relative;height:330px;overflow:hidden}
 .gal .shot img{width:100%;height:100%;object-fit:cover}
-.gal .top{position:absolute;top:0;inset-inline:0;padding:14px 16px;display:flex;gap:9px;align-items:center;background:linear-gradient(to bottom,rgba(8,18,14,.5),transparent);z-index:5}
+.gal .top{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;gap:9px;align-items:center;background:linear-gradient(to bottom,rgba(8,18,14,.5),transparent);z-index:5}
 .gal .top .sp{flex:1}
-.gal .dots{position:absolute;bottom:38px;z-index:3;inset-inline:0;display:flex;gap:5px;justify-content:center;z-index:4}
+.gal .dots{position:absolute;bottom:38px;z-index:3;left:0;right:0;display:flex;gap:5px;justify-content:center;z-index:4}
 .gal .dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.45)}
 .gal .dots i.on{background:#fff;width:18px}
 .dsheet{position:relative;margin-top:-26px;border-radius:28px 28px 0 0;background:var(--bg);padding:22px 20px 0;z-index:6}
@@ -350,6 +346,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .pricetag{text-align:end;flex:none;direction:ltr}
 .pricetag b{display:inline-block;direction:ltr;font-size:22px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .pricetag small{font-size:12px;color:var(--mut);font-weight:600;display:inline-block;margin-inline-start:3px}
+.pricetag.none b{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .spec{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 13px;box-shadow:var(--sh1)}
 .spec span{display:block;font-size:10.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
@@ -376,7 +373,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--ink2);box-shadow:0 1px 2px rgba(16,27,22,.04);flex:none}
 .chip .i{width:16px;height:16px;stroke-width:1.9;color:var(--mut)}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(11,58,44,.24)}
-[data-theme="dark"] .chip.on{color:#08120E}
+
 .chip.on .i{color:currentColor}
 .chip .n{font-size:10.5px;opacity:.65;font-weight:600}
 .sortbar{display:flex;align-items:center;gap:8px;padding:14px 20px 10px}
@@ -414,14 +411,14 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .seg{display:flex;gap:6px;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:4px}
 .seg button{flex:1;padding:10px 6px;border-radius:11px;font-size:13px;font-weight:600;color:var(--ink2)}
 .seg button.on{background:var(--brand);color:#fff;box-shadow:0 6px 14px rgba(11,58,44,.22)}
-[data-theme="dark"] .seg button.on{color:#08120E}
+
 .seg.tone button.on{background:var(--accent);box-shadow:0 6px 14px rgba(222,95,43,.28)}
 .pickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pick{position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent;background:var(--mint);aspect-ratio:1;box-shadow:var(--sh1)}
+.pick{position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent;background:var(--mint);height:110px;box-shadow:var(--sh1)}
 .pick img{width:100%;height:100%;object-fit:cover}
-.pick b{position:absolute;inset-inline:0;bottom:0;padding:14px 6px 5px;font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(to top,rgba(8,18,14,.8),transparent);text-align:center}
+.pick b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(to top,rgba(8,18,14,.8),transparent);text-align:center}
 .pick.on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
-.pick .ck{position:absolute;top:6px;inset-inline-end:6px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:none;place-items:center}
+.pick .ck{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:none;place-items:center}
 .pick.on .ck{display:grid}
 .pick .ck .i{width:12px;height:12px;stroke-width:3}
 .steps{display:flex;gap:6px;padding:4px 20px 0}
@@ -434,7 +431,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .priceinp input{flex:1;border:0;outline:0;background:none;font-size:22px;font-weight:700;letter-spacing:-.5px;padding:8px 0;font-variant-numeric:tabular-nums;min-width:0}
 .priceinp span{font-size:13px;font-weight:700;color:var(--mut)}
 .review{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh1);margin-top:18px}
-.review .ph{aspect-ratio:16/9;overflow:hidden;background:var(--mint)}
+.review .ph{height:180px;overflow:hidden;background:var(--mint)}
 .review .ph img{width:100%;height:100%;object-fit:cover}
 .review .bd{padding:14px}
 .review .bd b{font-size:15px;font-weight:700}
@@ -465,10 +462,10 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .stchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9px;background:var(--mint);color:var(--ink)}
 .stchip.sold{background:var(--accent-soft);color:var(--accent2)}
 .stchip.hid{background:var(--line);color:var(--mut)}
-.pc .ph .ill{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(16,27,22,.55);color:#fff;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:8px;backdrop-filter:blur(6px);z-index:2}
+.pc .ph .ill{position:absolute;bottom:8px;right:8px;background:rgba(16,27,22,.55);color:#fff;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:8px;backdrop-filter:blur(6px);z-index:2}
 .skgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 20px 0}
 .sk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.sk .a{aspect-ratio:4/3;background:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--line) 55%,var(--card)) 40%,var(--line) 60%);background-size:220% 100%;animation:shim 1.15s linear infinite}
+.sk .a{height:290px;background:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--line) 55%,var(--card)) 40%,var(--line) 60%);background-size:220% 100%;animation:shim 1.15s linear infinite}
 .sk .b{padding:12px}
 .sk .l{height:11px;border-radius:6px;background:var(--line);margin-bottom:8px;animation:shim 1.15s linear infinite;background-image:linear-gradient(100deg,var(--line) 20%,color-mix(in srgb,var(--line) 55%,var(--card)) 40%,var(--line) 60%);background-size:220% 100%}
 .sk .l.s{width:55%}
@@ -476,11 +473,11 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gal .track::-webkit-scrollbar{display:none}
 .gal .slide{flex:0 0 100%;scroll-snap-align:center}
-.gal .slide img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.gal .dots{position:absolute;bottom:14px;inset-inline-start:0;inset-inline-end:0;display:flex;gap:5px;justify-content:center;pointer-events:none}
+.gal .slide img{width:100%;height:290px;object-fit:cover;display:block}
+.gal .dots{position:absolute;bottom:14px;right:0;left:0;display:flex;gap:5px;justify-content:center;pointer-events:none}
 .gal .dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:width .18s}
 .gal .dots i.on{background:#fff;width:18px}
-.gal .count{position:absolute;bottom:36px;z-index:3;inset-inline-end:14px;background:rgba(16,27,22,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:9px}
+.gal .count{position:absolute;bottom:36px;z-index:3;left:14px;background:rgba(16,27,22,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:9px}
 .fchips{display:flex;gap:7px;overflow-x:auto;padding:10px 20px 2px;scrollbar-width:none}
 .fchips::-webkit-scrollbar{display:none}
 .fchip{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;padding:7px 11px;border-radius:12px;background:var(--card);border:1px solid var(--line2);color:var(--ink2)}
@@ -494,20 +491,20 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 
 /* ---------- photo uploader ---------- */
 .ups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.up{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--mint);border:1px solid var(--line);box-shadow:var(--sh1)}
+.up{position:relative;height:110px;border-radius:16px;overflow:hidden;background:var(--mint);border:1px solid var(--line);box-shadow:var(--sh1)}
 .up img{width:100%;height:100%;object-fit:cover}
-.up .rm{position:absolute;top:5px;inset-inline-end:5px;width:24px;height:24px;border-radius:9px;background:rgba(10,20,16,.62);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.up .rm{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:9px;background:rgba(10,20,16,.62);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .up .rm .i{width:12px;height:12px;stroke-width:2.6}
-.up .cover{position:absolute;inset-inline:5px;bottom:5px;text-align:center;font-size:9.5px;font-weight:700;color:#fff;background:rgba(11,58,44,.72);border-radius:7px;padding:3px 0;backdrop-filter:blur(6px)}
+.up .cover{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;font-size:9.5px;font-weight:700;color:#fff;background:rgba(11,58,44,.72);border-radius:7px;padding:3px 0;backdrop-filter:blur(6px)}
 .up.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line2);background:var(--card);color:var(--ink2)}
 .up.add .i{width:22px;height:22px;color:var(--brand2)}
 .up.add b{font-size:10.5px;font-weight:700}
 
 /* ---------- sheets ---------- */
-#sheet{position:absolute;inset:0;z-index:90;display:none}
+#sheet{position:absolute;top:0;right:0;bottom:0;left:0;z-index:90;display:none}
 #sheet.open{display:block}
-#sheet .bg{position:absolute;inset:0;background:rgba(8,18,14,.42);backdrop-filter:blur(2px);animation:fade .2s ease}
-#sheet .panel{position:absolute;inset-inline:0;bottom:0;background:var(--bg);border-radius:26px 26px 0 0;max-height:88%;overflow-y:auto;box-shadow:0 -18px 50px rgba(8,18,14,.24);animation:up .26s cubic-bezier(.2,.9,.3,1);padding-bottom:calc(14px + var(--safe))}
+#sheet .bg{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(8,18,14,.42);backdrop-filter:blur(2px);animation:fade .2s ease}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:26px 26px 0 0;max-height:88%;overflow-y:auto;box-shadow:0 -18px 50px rgba(8,18,14,.24);animation:up .26s cubic-bezier(.2,.9,.3,1);padding-bottom:calc(14px + var(--safe))}
 @keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sh-hd{display:flex;align-items:center;gap:12px;padding:16px 18px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
@@ -524,7 +521,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .setrow .ft .val{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
 .setrow .go{width:15px;height:15px;color:var(--mut);stroke-width:2.4}
 .setrow.on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
-.setrow.on .ic{background:var(--brand);color:#fff}
+.setrow.on .ic{background:var(--mono);color:var(--brand)}
 .toggles{display:flex;gap:8px;flex-wrap:wrap}
 
 /* ---------- toast ---------- */
@@ -539,12 +536,12 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 @keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
 .spin{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line2);border-top-color:var(--brand);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.boot{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;z-index:200;gap:12px;text-align:center}
+.boot{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg);display:grid;place-items:center;z-index:200;gap:12px;text-align:center}
 .boot .in{display:grid;gap:12px;justify-items:center}
 .boot b{font-size:13px;color:var(--mut);font-weight:600}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 9px;border-radius:9px;background:var(--mint);color:var(--brand2)}
 .pill.gold{background:var(--gold-soft);color:#7A5E1E}
-[data-theme="dark"] .pill.gold{color:#D9B268}
+
 .divider{height:1px;background:var(--line);margin:20px 20px 0}
 .sticky-note{position:sticky;top:0;z-index:25}
 .dstrip{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));padding:9px 20px;font-size:11.5px;line-height:1.6;color:var(--ink2)}
@@ -553,10 +550,305 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .dstrip b{color:var(--ink);font-weight:700}
 .dstrip button{flex:none;font-size:11px;font-weight:700;color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:9px;padding:5px 9px}
 .demo-note{display:flex;align-items:center;gap:9px;margin:12px 20px 18px;background:var(--gold-soft);border:1px solid #EBDCB4;border-radius:13px;padding:9px 12px;font-size:11.5px;line-height:1.5;color:#6B5522}
-[data-theme="dark"] .demo-note{background:#20190C;border-color:#3A2F18;color:#D9B268}
+
 .demo-note .i{width:15px;height:15px;flex:none;stroke-width:2.2}
 .demo-note button{font-size:11px;font-weight:700;text-decoration:underline;flex:none}
 .phone-plain{margin-top:16px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px dashed var(--line,#DDD5C4);border-radius:13px}.phone-plain .pl{font-size:11px;color:var(--mut);font-weight:600}.phone-plain .pv{font-size:15px;font-weight:600;letter-spacing:.02em;text-align:left;-webkit-user-select:text;user-select:text}
+
+/* ============ direction A: هدوء ============ */
+body{background:var(--bg);font-family:var(--font);color:var(--ink)}
+.screen{background:var(--bg)}
+/* radii: surfaces square, pills 100px, circles 50% */
+.pc,.pc .ph,.review,.review .ph,.banner,.banner .ph,.note,.seller,.dsheet,.mrow,.bub,.btn,.seg,.seg button,
+.inp,.priceinp,.up,.up img,.up.add,.gal .slide,.gal .shot,.pick,.pick img,.specs,.spec,.trust,.trust>div,
+.thr,.thr .av,.iconbtn,.stchip,.fchip,.setrow,.sh-bd,.drow,.ups,.empty .big,.sk,.pc .tag,.pricetag,
+#sheet .panel,#toast,.composer,.chatwrap,.reqnote,.dstrip,.bchip,.pill,.sortbar,.sbtn,.bubble,.demo-note,
+.legal-foot,.sticky-note,.phone-plain,.sk .a,.sk .l,.row,.up .rm{border-radius:0}
+.chip,.btn.q,.btn.sm,.pill,.fchip,.bchip{border-radius:100px}
+.fav,.nav a.plus .fab,.gal .dots i,.av,.thr .av,.iconbtn.glass,.up .rm,.up .cover,.empty .big{border-radius:50%}
+/* one shadow only: gallery glass buttons */
+.iconbtn.glass{box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.pc,.review,.banner,.note,.seller,.dsheet,.mrow,.thr,.card,.seg,.setrow,#sheet .panel,#toast,.reqnote,.dstrip,.demo-note{box-shadow:none}
+/* bars: solid cream, hairline, no blur */
+.top,.top.stuck{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:none}
+.phead{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);padding:14px 20px 10px}
+.ctabar{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line);padding:12px 20px calc(20px + var(--safe))}
+.nav{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line);align-items:flex-start;padding:9px 6px calc(12px + var(--safe))}
+.nav a{color:var(--mut);font-size:10px;font-weight:600}
+.nav a .i{width:22px;height:22px}
+.nav a.on{color:var(--brand)}
+.nav a.on .i{color:var(--brand)}
+.nav a.on:after{content:"";display:block;width:22px;height:2px;background:var(--brand);margin:5px auto 0}
+.nav a.plus .fab{width:34px;height:34px;background:transparent;border:1.5px solid var(--brand);border-radius:50%;box-shadow:none;padding:0;display:flex;align-items:center;justify-content:center}
+.nav a.plus .fab .i{width:19px;height:19px;color:var(--brand)}
+/* search: bare field on the ground with a 1.5px underline */
+.search{background:transparent;border:0;border-bottom:1.5px solid var(--line2);border-radius:0;box-shadow:none;padding:8px 0}
+.search .i{color:var(--mut)}
+.search input{background:transparent;font-size:14px}
+.search .go{background:transparent;border:0;box-shadow:none;color:var(--mut);padding:0 4px}
+/* chips */
+.chip{background:transparent;border:1px solid var(--line2);color:var(--ink2);font-size:12.5px;font-weight:600;padding:7px 13px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:none}
+.chip.on .i,.chip.on .n{color:#fff}
+.chip .n{color:var(--mut)}
+.chip.on .n{color:var(--onbrand)}
+.fchip{background:transparent;border:1px solid var(--line2);color:var(--ink2);font-size:12px}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+/* buttons */
+.btn{border-radius:0;min-height:50px;font-size:14px;font-weight:700;box-shadow:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn .i{width:19px;height:19px}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.btn.q,.btn.sm{border-radius:100px;min-height:34px;padding:7px 13px;font-size:11px;font-weight:700;background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.btn[disabled]{background:#EDEAE0;color:var(--mut);border-color:#EDEAE0}
+.btn.w{width:100%}
+/* cards */
+.pc,.review,.thr,.mrow,.up,.pick,.banner,.seller,.dsheet,.seg{background:#fff;border:1px solid var(--line)}
+.pc:active,.thr:active{background:var(--bg2)}
+.pc .tag,.pc .cb{background:rgba(255,255,255,.95);color:var(--brand);border:0;border-radius:0;font-size:9px;font-weight:700;padding:3px 6px}
+.pc h3{font-size:12px;font-weight:700;line-height:1.5}
+.pc .meta{font-size:10px;color:var(--mut);font-weight:500}
+.pc .foot{border-top:1px solid var(--line)}
+.price{font-size:13px;font-weight:800;color:var(--brand)}
+.price small{font-size:.62em;font-weight:700}
+.rate{font-size:10px;color:var(--mut)}
+.rate .i{color:var(--gold)}
+/* hero: photo edge to edge, white caption plate overlapping 24px, ink text, text link */
+.hero{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:0}
+.hero img{display:block;width:100%;border-radius:0}
+.hero .scrim{display:none}
+.hero .body{position:relative;margin:-24px 20px 0;background:#fff;border:1px solid var(--line);border-radius:0;padding:14px 15px 13px;color:var(--ink)}
+.hero .eyebrow{color:var(--accent);font-size:10.5px;font-weight:700}
+.hero h2{color:var(--brand);font-size:22px;font-weight:800;line-height:1.25}
+.hero p{color:var(--ink2);font-size:12.5px;line-height:1.9}
+.hero .cta{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;border-bottom:1.5px solid var(--brand);border-radius:0;color:var(--brand);font-size:12px;font-weight:700;padding:2px 0;box-shadow:none}
+/* trust: one hairline strip of three cells */
+.trust{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.trust>div{border:0;background:transparent;border-radius:0;box-shadow:none}
+.trust>div+div{border-inline-start:1px solid var(--line)}
+.trust .i{color:var(--ink2)}
+.trust span{font-size:10.5px;font-weight:600;color:var(--ink2)}
+/* spec grid: hairlines only */
+.specs{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.spec{border:0;border-radius:0;background:transparent}
+.spec+.spec{border-inline-start:1px solid var(--line)}
+.spec span{font-size:10.5px;font-weight:600;color:var(--mut)}
+.spec b{font-size:13.5px;font-weight:700;color:var(--ink)}
+/* seller plate */
+.seller{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:none}
+.seller .who b{font-size:13px;font-weight:700}
+.seller .who span{font-size:10.5px;color:var(--mut)}
+.seller .btn.q,.seller .btn.sm{border-radius:100px}
+/* safety block: cream, 2px accent start border, no radius */
+.safety{background:var(--wash);border:0;border-inline-start:2px solid var(--accent);border-radius:0;box-shadow:none}
+.safety b{font-size:15px;font-weight:800;color:var(--ink)}
+.safety b .i{color:var(--accent)}
+.safety li{font-size:12.5px;line-height:1.9;color:var(--ink2)}
+/* reqnote: same treatment, no box */
+.reqnote{background:var(--wash);border:0;border-inline-start:2px solid var(--accent);border-radius:0;box-shadow:none}
+.reqnote b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.reqnote .i{color:var(--accent)}
+.note{background:var(--wash);border:0;border-inline-start:2px solid var(--accent);border-radius:0;box-shadow:none}
+.note .i{color:var(--accent)}
+/* rows: plain, hairline separated, 34px icon plate */
+.row{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.row .i.lead,.row .ic{width:34px;height:34px;border-radius:0;background:var(--mono);color:var(--brand)}
+.row .ft b{font-size:13px;font-weight:600;color:var(--ink)}
+.row .ft span,.row .val{font-size:11.5px;color:var(--mut)}
+.setrow{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.setrow.on{border:1.5px solid var(--brand);box-shadow:none}
+.setrow.on .ic{background:var(--mono);color:var(--brand)}
+.setrow .ic{width:34px;height:34px;border-radius:0;background:var(--mono);color:var(--brand)}
+/* inputs: underline only */
+.inp,.composer textarea{border:0;border-bottom:1.5px solid var(--line2);border-radius:0;background:transparent;font-size:15px;font-weight:500;color:var(--ink);padding:8px 0}
+.inp:focus{border-color:var(--brand);box-shadow:none}
+.field label,.sh-lbl{font-size:10.5px;font-weight:600;color:var(--mut)}
+.hint{font-size:10.5px;color:var(--mut)}
+.priceinp{border:0;border-bottom:1.5px solid var(--line2);border-radius:0;background:transparent}
+.priceinp input{font-size:15px;font-weight:500}
+.seg{border:1px solid var(--line);border-radius:0;background:#fff}
+.seg button{font-size:12px;font-weight:600;color:var(--ink2);border-radius:0}
+.seg button.on{background:var(--brand);color:#fff}
+/* chat */
+.chatwrap{background:var(--bg)}
+.bubbles{background:var(--bg)}
+.bub{background:#fff;border:1px solid var(--line);border-radius:0;color:var(--ink);font-size:12.5px;line-height:1.8}
+.bub.me{background:var(--brand);border-color:var(--brand);color:#fff}
+.bub .tm{font-size:9.5px;color:var(--mut)}
+.bub.me .tm{color:#A9C9BC}
+.composer{background:var(--bg2);border-top:1px solid var(--line);border-radius:0}
+.composer .snd{background:transparent;border:0;box-shadow:none;color:var(--brand);font-size:12px;font-weight:700;border-radius:0}
+.thr .av,.av{background:var(--mono);color:var(--brand);border-radius:50%;font-weight:700}
+.thr{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.thr .bd b{font-size:13px;font-weight:700}
+.thr .bd .lt{font-size:11.5px;color:var(--mut)}
+.thr .un{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+/* my listings */
+.mrow{border:1px solid var(--line);border-radius:0;background:#fff;box-shadow:none}
+.mrow .bd b{font-size:12.5px;font-weight:700;unicode-bidi:isolate}
+.mrow .mm{font-size:10.5px;color:var(--mut)}
+.mrow .acts button{font-size:11px;font-weight:700;border-radius:0;border:0;background:transparent;color:var(--ink2);box-shadow:none;padding:6px 0}
+.mrow .acts button.boost{background:transparent;color:var(--brand);border:0;font-weight:700}
+.mrow .acts button.dg{background:transparent;color:var(--accent);border:0}
+.stchip{background:transparent;border:0;border-radius:0;font-size:10.5px;font-weight:700;padding:0;color:var(--brand)}
+.stchip.sold,.stchip.hid{color:var(--mut)}
+.stchip.warn{color:var(--accent)}
+/* gallery */
+.gal{background:var(--photo)}
+.gal .top{background:linear-gradient(to bottom,rgba(12,20,16,.32),rgba(12,20,16,0));height:118px}
+.gal .dots i{background:rgba(255,255,255,.6);border-radius:50%}
+.gal .dots i.on{background:#fff}
+/* sheets */
+#sheet .bg{background:rgba(16,27,22,.34)}
+#sheet .panel{background:#fff;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.sh-hd{border-bottom:1px solid var(--line);padding:14px 20px}
+.sh-hd b{font-size:15px;font-weight:800}
+.sh-bd{padding:6px 20px 20px}
+/* payment screens */
+.dsheet h1{font-size:21px;font-weight:800;line-height:1.4;color:var(--ink)}
+.pricetag b{font-size:28px;font-weight:800;color:var(--brand);line-height:1}
+.pricetag small{font-size:.55em;font-weight:700}
+.drows,.drow{border:0;border-radius:0;background:transparent}
+.drow{border-top:1px solid var(--line)}
+.drow span{font-size:11px;color:var(--mut)}
+.drow b{font-size:13px;font-weight:700;color:var(--ink)}
+/* misc */
+.pill{font-size:10.5px;font-weight:700;padding:3px 8px;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+.pill.gold{background:#fff;border-color:var(--gold);color:var(--gold)}
+.divider{background:var(--line)}
+.mut,.sub{color:var(--mut)}
+.sec h2{font-size:15px;font-weight:800;color:var(--ink)}
+.sec .sub,.sec p{font-size:11px;color:var(--mut)}
+.more{font-size:11px;font-weight:700;color:var(--brand)}
+.prose{font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.banner{border:1px solid var(--line);border-radius:0;background:#fff}
+.banner .eyebrow{color:var(--accent);font-size:10.5px;font-weight:700}
+.banner h2{font-size:22px;font-weight:800;color:var(--brand)}
+.banner p{font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.empty b{font-size:15px;font-weight:800}
+.empty span{font-size:12px;color:var(--mut)}
+.empty .big{background:var(--mono);color:var(--brand);border-radius:50%}
+.cat{border-radius:0;background:transparent;border:0}
+.cat .ph{border-radius:0}
+.cat b{font-size:11px;font-weight:600}
+.sortbar b{font-size:15px;font-weight:800}
+.sbtn{border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:100px;font-size:11px;font-weight:700}
+.phead b{font-size:15px;font-weight:800}
+.ubadge{font-size:10.5px;font-weight:700}
+
+/* ---- A structure: hero, categories, header, tags ---- */
+.hero{position:relative;margin:14px 0 0;border-radius:0;overflow:visible;box-shadow:none;background:transparent;height:auto}
+.hero img{position:static;width:100%;height:230px;object-fit:cover;display:block}
+.hero .scrim{display:none}
+.hero .body{position:relative;right:auto;left:auto;bottom:auto;margin:-24px 20px 0;padding:14px 15px 13px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.hero .eyebrow{color:var(--accent);font-size:10.5px;font-weight:700}
+.hero h2{color:var(--brand);font-size:22px;font-weight:800;line-height:1.25;margin:6px 0 0}
+.hero p{color:var(--ink2);font-size:12.5px;line-height:1.9;margin:8px 0 0}
+.hero .cta{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;border-bottom:1.5px solid var(--brand);border-radius:0;color:var(--brand);font-size:12px;font-weight:700;padding:2px 0;margin-top:10px;box-shadow:none}
+/* categories: text chips, never photo tiles */
+.cats{display:flex;gap:8px;padding:14px 20px 4px;overflow-x:auto}
+.cat{width:auto;flex:none;display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:100px;padding:7px 13px;background:transparent;text-align:center}
+.cat .ph{display:none}
+.cat b{display:inline;font-size:12.5px;font-weight:600;margin:0;color:var(--ink2)}
+.cat.on{background:var(--brand);border-color:var(--brand)}
+.cat.on b{color:#fff}
+.cat.on .ph{box-shadow:none;border:0}
+/* header icon buttons: bare icons, no boxes */
+.top .iconbtn{background:transparent;border:0;box-shadow:none;width:38px;height:38px;border-radius:0;color:var(--ink)}
+.top .iconbtn .dot{background:var(--accent);width:6px;height:6px;border-radius:50%}
+.iconbtn.glass{background:rgba(255,255,255,.95);border:0;border-radius:50%;width:40px;height:40px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+/* tags on photos */
+.pc .tag,.pc .tag.dark{background:rgba(255,255,255,.95);color:var(--brand);border:0;border-radius:0;font-size:9px;font-weight:700;padding:3px 6px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;top:7px;right:7px}
+/* demo strip: plain hairline block */
+.demo-note{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;color:var(--ink2);font-size:11px;margin:12px 20px 18px;padding:9px 0}
+.demo-note button{color:var(--brand);border:0;background:transparent;font-weight:700;font-size:11px}
+/* listing sheet overlaps the gallery, square */
+.dsheet{margin-top:-26px;border-radius:0;background:var(--bg);padding:22px 20px 0}
+.gal{background:var(--photo)}
+.gal .slide img{height:300px}
+.gal .shot{height:330px}
+.gal .top{top:0;right:0;left:0;padding:14px 16px;height:118px;background:linear-gradient(to bottom,rgba(12,20,16,.32),rgba(12,20,16,0))}
+/* price: π is a small mark after the number */
+.pricetag b{font-size:28px;font-weight:800;color:var(--brand);line-height:1}
+.pricetag small{font-size:14px;font-weight:700}
+.dsheet h1{font-size:21px;font-weight:800;line-height:1.4;color:var(--ink)}
+.dsheet .loc{font-size:11.5px;color:var(--mut)}
+/* photo boxes inside plates keep their height, image fills */
+.pc .ph,.up,.review .ph,.pick{overflow:hidden}
+.pc .ph img,.up img,.review .ph img{width:100%;height:100%;object-fit:cover}
+/* primary action bar button */
+.ctabar .btn{min-height:50px}
+
+/* action bar: no shadow, outline pill for secondary, square icon button */
+.ctabar{box-shadow:none;background:var(--bg2)}
+.ctabar .btn.o{min-height:44px;border-radius:100px;font-size:11px;font-weight:700;padding:7px 13px;background:#fff;border:1px solid var(--line2);color:var(--ink)}
+.ctabar .btn.g{width:50px;height:50px;min-height:50px;padding:0;border-radius:0;background:#fff;border:1px solid var(--line2)}
+.ctabar .btn .i{width:18px;height:18px}
+.seller .btn.q{border-radius:100px}
+
+/* my listings: square thumb, bare back button */
+.mrow .th,.mrow .th img{border-radius:0;overflow:hidden}
+.mrow .th{width:96px;height:96px}
+.phead .ph{width:40px;height:40px;border:0;background:transparent;border-radius:0;box-shadow:none}
+.phead .ph .i{width:21px;height:21px}
+.mrow .acts{gap:10px;flex-wrap:nowrap;justify-content:flex-end;overflow:hidden}
+.mrow .acts button{white-space:nowrap;font-size:10.5px}
+
+.phead button,.phead .iconbtn{border:0;background:transparent;box-shadow:none;border-radius:0}
+
+.ph.empty,.th.empty{background:var(--photo)}
+.ph.empty .i,.th.empty .i{color:var(--mut)}
+
+.reqnote,.note,.safety{border:0;border-right:2px solid var(--accent)}
+.nav a.on:before{display:none}
+
+/* sell: type picker as white plates, slots at the start, primary next */
+.pickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{height:auto;min-height:64px;background:#fff;border:1px solid var(--line);border-radius:0;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:none}
+.pick img{display:none}
+.pick b{font-size:13px;font-weight:700;color:var(--ink)}
+.pick.on{border:1.5px solid var(--brand);box-shadow:none}
+.pick.on b{color:var(--brand)}
+.pick .ck{display:none;position:static;width:18px;height:18px;background:transparent;border-radius:0}
+.pick.on .ck{display:flex;align-items:center;justify-content:center;color:var(--brand)}
+.pick.on .ck .i{width:18px;height:18px}
+.ups{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px}
+.up{width:96px;height:96px}
+[data-stepnext]{background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:0}
+[data-stepnext] .i{color:#fff}
+
+.pick:before,.pick:after{display:none}
+.pick b{position:static;right:auto;left:auto;bottom:auto;font-size:13px;font-weight:700;color:var(--ink)}
+.btn[data-stepnext]{background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:0}
+.btn[data-stepnext] .i{color:#fff}
+
+.pick b{background:none;background-image:none;box-shadow:none;padding:0;text-shadow:none;border-radius:0;flex:1;text-align:right;line-height:1.3}
+.pick b:before,.pick b:after{display:none}
+
+/* one selection grammar: brand border, no fill */
+.pick{justify-content:flex-start;gap:9px}
+.pick b{flex:none}
+.pick .ck{display:none}
+.pick.on .ck{display:flex;margin-right:8px}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.seg.tone button.on{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+/* --- final pass: plates, selection, primary small button, card heights --- */
+.rows{border-radius:0;box-shadow:none}
+.btn.pri{background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:100px;min-height:34px;padding:7px 15px;font-size:11px;font-weight:700;width:auto}
+.pc{display:flex;flex-direction:column}
+.pc .cb{flex:1;display:flex;flex-direction:column}
+.pc .foot{margin-top:auto}
+.setrow.on .ft b{color:var(--brand)}
+.gal .slide{position:relative}
+.gal .noph{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--mut);pointer-events:none}
+.nophtile{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#EFE9DF;color:var(--brand)}
+.nophtile .g{display:grid;place-items:center;opacity:.45}
+.nophtile .g .i{width:24px;height:24px}
+.nophtile .c{font-size:11px;font-weight:600;color:var(--ink2);opacity:.72;letter-spacing:.01em}
+.gal .slide .nophtile{height:300px}
+.gal .slide .nophtile .g .i{width:30px;height:30px}
+.gal .slide .nophtile .c{font-size:12px}
+.setrow .ft b{display:inline-flex;align-items:center;gap:6px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -630,10 +922,10 @@ const num=n=>Number(n||0).toLocaleString('en-US');
 const L=(a,e)=>LANG==='ar'?a:e;
 const t=(k,v)=>{let s=(STR[LANG]&&STR[LANG][k]!=null?STR[LANG][k]:(STR.en[k]!=null?STR.en[k]:k));if(v)for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s};
 /* ---------- theme ---------- */
-let THEME=Q.get('theme')||S_get('theme','auto');
+let THEME='light';
 if(['light','dark','auto'].indexOf(THEME)<0)THEME='auto';
 const mq=matchMedia('(prefers-color-scheme: dark)');
-const resolvedTheme=()=>THEME==='auto'?(mq.matches?'dark':'light'):THEME;
+const resolvedTheme=()=>'light';
 function applyTheme(){
   const th=resolvedTheme();
   document.documentElement.dataset.theme=th;
@@ -659,7 +951,7 @@ ar:{
   sec_adopt:'بيدوّر على بيت',sec_adopt_s:'تبنّي مجاني من ملاجئ وأفراد',
   sec_new:'وصل حديثًا',sec_new_s:'آخر اللي نزل السوق',
   see_all:'شوف الكل',
-  trust_pay:'تبنّي مجاني',trust_seller:'بائع موثّق',trust_health:'حالة صحية موضحة',
+  trust_pay:'تبنّي مجاني',trust_seller:'بائع بحساب Pi موثّق',trust_health:'حالة صحية موضحة',
   banner_eyebrow:'للبائعين',
   banner_h:'عندك حيوان بيدوّر على بيت؟',
   banner_p:'انشر إعلانك في دقيقتين. الصور والتفاصيل الواضحة هي اللي بتبيع.',
@@ -674,10 +966,10 @@ ar:{
   pet_specs:'المواصفات',sp_age:'العمر',sp_sex:'الجنس',sp_vax:'التطعيم',sp_city:'المدينة',
   months:'{n} شهر',years:'{n} سنة',year:'سنة',
   about:'عن الحيوان',seller:'البائع',reviews:'التقييمات',no_reviews:'لسه مفيش تقييمات مكتوبة.',
-  verified:'موثّق',member_since:'عضو من {y}',listings_n:'{n} إعلان',
+  verified:'حساب Pi موثّق',member_since:'عضو من {y}',listings_n:'{n} إعلان',
   safe_t:'اقرا ده قبل ما تدفع',
   safe_1:'اتكلم مع البائع وشوف الحيوان بنفسك قبل أي دفع.',
-  safe_2:'اتفق على الدفع والاستلام مع البائع، ومتحوّلش فلوس قبل ما تشوف الحيوان.',
+  safe_2:'اتفق على السعر والاستلام مع البائع، ومتحوّلش قبل ما تشوف الحيوان.',
   safe_3:'اطلب كارنيه التطعيمات، وأكد الحالة الصحية قبل الاستلام.',
   cta_contact:'كلّم البائع',cta_buy:'اشتري بـ π',
   illus:'صورة توضيحية',
@@ -693,10 +985,10 @@ ar:{
   st_active:'نشط',st_sold:'تم البيع',st_hidden:'مخفي',st_removed:'محذوف',
   act_edit:'تعديل',act_sold:'تم البيع',act_del:'حذف',
   del_t:'حذف الإعلان',del_h:'هيحصل إيه',del_b:'هيتشال من البحث ومن صفحتك العامة، ومش هيبان لأي حد بيدوّر. هيفضل في حسابك متعلّم إنه محذوف، وتقدر تلاقيه هنا في إعلاناتي.',
-  del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',
+  del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',sale_t:'إتمام البيع',sale_price_l:'سعر البيع',sale_fee_l:'رسوم البيع 2%',sale_total_l:'المطلوب دفعه منك',sale_confirm:'أكّد البيع وادفع الرسوم',sale_state_l:'الحالة',sale_retry:'جرّب تاني',sale_step_create:'بنجهز الدفع…',sale_step_approve:'بنوافق على الدفعة…',sale_step_complete:'بنسجّل البيع…',sale_note_t:'قبل ما تدفع: ',sale_note_b:'الرسوم 2% من سعر البيع، بتتحصل منك مرة واحدة بعد ما تأكد البيع. لو لغيت الدفع، الإعلان هيفضل زي ما هو ومفيش حاجة هتتخصم.',sale_done_t:'تم البيع',sale_done_b:'الرسوم اتحصلت والإعلان اتعلّم إنه اتباع.',sale_half:'الدفع اتوافق بس البيع ماتسجّلش. جرّب تكمّل من هنا.',sale_cancel:'مفيش حاجة اتخصمت. الإعلان زي ما هو.',sale_fail:'الرسوم ماتحصّلتش والإعلان زي ما هو.',sale_quote_fail:'مش قادرين نحسب الرسوم دلوقتي.',sale_back_my:'ارجع لإعلاناتي',feat_t:'تمييز الإعلان',feat_cta:'ميّز · 5%',feat_price_l:'سعر الإعلان',feat_fee_l:'رسوم التمييز 5%',feat_total_l:'المطلوب دفعه منك',feat_days_l:'المدة',feat_days:'{n} يوم',feat_confirm:'أكّد التمييز وادفع الرسوم',feat_step_create:'بنجهز الدفع…',feat_step_approve:'بنوافق على الدفعة…',feat_step_complete:'بنفعّل التمييز…',feat_note_t:'قبل ما تدفع: ',feat_note_b:'الرسوم 5% من سعر الإعلان، بتتحصل منك مرة واحدة. الإعلان بيظهر مميز لمدة {n} يوم من لحظة إتمام الدفع. لو لغيت الدفع، الإعلان مش هيتغير ومفيش حاجة هتتخصم.',feat_done_t:'الإعلان بقى مميز',feat_done_b:'الرسوم اتحصلت والإعلان ظاهر مميز في السوق.',feat_half:'الدفع اتوافق بس التمييز ماتفعّلش. جرّب تكمّل من هنا.',feat_cancel:'مفيش حاجة اتخصمت. الإعلان زي ما هو.',feat_fail:'الرسوم ماتحصّلتش والإعلان زي ما هو.',feat_quote_fail:'مش قادرين نحسب رسوم التمييز دلوقتي.',feat_until_note:'مميز حالياً لحد {d}، والدفع الجديد هيمدّ المدة.',feat_back_my:'ارجع لإعلاناتي',feat_until:'مميز لحد {d}',boost_working:'بنجهز الدفع…',no_photo:'مفيش صور للحيوان ده',rate_t:'قيّم الطرف التاني',rate_b:'التقييم بيساعد الناس تعرف مين بيتعامل صح.',rate_send:'ابعت التقييم',rate_ok:'شكرًا، التقييم اتسجل.',srch_t:'بحوث محفوظة',srch_save:'احفظ البحث ده',srch_saved:'اتحفظ البحث، وهنبعتلك لما ينزل إعلان يطابقه.',srch_del:'اتشال البحث.',srch_none:'مفيش بحوث محفوظة.',srch_fail:'مش قادرين نحفظ البحث دلوقتي.',views_l:'{n} مشاهدة',offer_t:'عروض السعر',offer_cta:'اقترح سعر',offer_ph:'المبلغ بـ π',offer_send:'ابعت العرض',offer_wait:'عرضك مستني رد البائع',offer_wd:'اسحب العرض',offer_acc:'اقبل',offer_dec:'ارفض',offer_agreed:'السعر المتفق عليه',offer_mine:'عرضك',offer_from:'عرض من {n}',offer_sent:'العرض اتبعت.',offer_ok_toast:'تم قبول العرض على {a}.',offer_no_toast:'تم رفض العرض.',offer_wd_toast:'اتسحب العرض.',offer_fail:'مش قادرين نعمل ده دلوقتي.',offer_none:'مفيش عروض لسه.',settle_t:'سداد رسوم مستحقة',settle_price_l:'سعر البيع',settle_fee_l:'الرسوم المستحقة (2%)',settle_total_l:'المطلوب دفعه',settle_confirm:'ادفع الرسوم',settle_note_t:'قبل ما تدفع:',settle_note_b:'دي رسوم بيع اتسجلت عليك مستحقة. لما تدفعها، تقدر تنشر إعلان جديد وتستخدم التمييز تاني.',settle_done_t:'الرسوم اتسددت',settle_done_b:'مفيش رسوم مستحقة عليك دلوقتي.',settle_half:'الدفع ما كملش.',settle_cancel:'لغيت الدفع، فالرسوم لسه مستحقة.',settle_fail:'الدفع ما نجحش.',settle_quote_fail:'مش قادرين نجيب الرسوم المستحقة.',settle_back_my:'ارجع لإعلاناتي',settle_step_create:'بنجهز الرسوم…',settle_step_approve:'بنأكد الدفع…',settle_step_complete:'بنسجل الدفع…',settle_paid:'الرسوم اتسددت، شكرًا.',unpub_t:'ناقص صور',unpub_b:'الإعلان ظاهر في السوق من غير صورة. صورة واحدة بتخلي الناس تثق فيه أكتر.',unpub_cta:'زوّد صورة',owed_row_t:'رسوم مستحقة',owed_row_b:'مستحق على إعلان «{t}»:',owed_cta:'سدّد الرسوم',owe_note_t:'قبل ما تسجّل من غير دفع:',owe_note_b:'البيع هيتسجل، والرسوم 2% هتفضل مستحقة عليك على الإعلان ده لحد ما تسددها.',buyer_pick:'مين اللي اشترى؟ (اختياري)',buyer_none:'مفيش حد كلّمك على الإعلان ده لسه.',buyer_unnamed:'مستخدم ZOOX',buyer_skip:'سيبها من غير مشتري',owe_cta:'سجّل البيع من غير دفع',owed_done_t:'تم البيع، والرسوم مستحقة',owed_done_b:'الدفع مش متاح دلوقتي، فالرسوم اتسجلت عليك مستحقة. هتظهر في إعلاناتك، وتقدر تسددها لما الدفع يشتغل.',receipt_cta:'استلمت الحيوان',receipt_ok:'تمام، اتسجل إنك استلمت. دلوقتي تقدر تقيّم البائع.',receipt_fail:'مش قادرين نسجل ده دلوقتي.',report_t:'بلّغ عن الإعلان',report_cta:'بلّغ',report_why:'إيه المشكلة؟',r_fake:'إعلان وهمي أو صور مش حقيقية',r_welfare:'إساءة للحيوان',r_outside:'طلب فلوس بره التطبيق',r_harass:'تحرش أو إساءة',r_other:'حاجة تانية',report_note:'تفاصيل (اختياري)',report_send:'ابعت البلاغ',report_need:'اختار سبب البلاغ',report_ok:'وصلنا البلاغ، شكراً.',report_dup:'عندنا بلاغ منك على ده بالفعل.',report_fail:'البلاغ مابعتش. جرّب تاني.',reports_t:'البلاغات',reports_empty:'مفيش بلاغات مفتوحة',report_hide:'شيل الإعلان',report_done:'اتصرف',report_dismiss:'اتجاهل',report_owner:'الشاشة دي للمالك بس.',reports_open:'مفتوح',tk_listing:'إعلان',seller_unknown_s:'بيانات البائع مش متاحة دلوقتي.',price_unset:'السعر مش محدد',photo_fail:'الصورة ماترفعتش. جرّب ترفعها تاني قبل ما تنشر.',need_photo:'لازم صورة واحدة على الأقل قبل النشر.',no_photo_s:'مفيش صورة',rev_miss_1:'ناقص حاجة واحدة قبل النشر',rev_miss_2:'ناقص حاجتين قبل النشر',rev_miss_title:'العنوان لازم يكون مكتوب.',rev_miss_price:'السعر لازم يكون مكتوب.',tk_seller:'بائع',tk_thread:'محادثة',about_report:'الإعلانات بتتنشر على طول من غير مراجعة قبل النشر. لو شفت إعلان مخالف أو فيه إساءة، بلّغ عنه من صفحة الإعلان أو المحادثة وبنراجعه ونتصرف فيه.',needpay_t:'الدفع محتاج Pi Browser',needpay_b:'الدفع بـ Pi شغال جوه Pi Browser بس. افتح التطبيق من هناك وجرّب تاني. الإعلان زي ما هو ومفيش حاجة اتخصمت.',
   edit_t:'تعديل الإعلان',save:'احفظ التعديلات',save_ok:'التعديلات اتحفظت',saving:'بنحفظ…',
   price_zero:'السعر لازم يكون أكبر من صفر. لو بتبنّي، اختار تبنّي.',mine_err:'مش قادرين نجيب إعلاناتك دلوقتي.',my_loading:'بنجهز إعلاناتك…',
-  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',msgs_t:'الرسايل',boost_cta:'روّج الإعلان · 5 Pi',boost_on:'مروّج حتى {d}',boost_working:'بنجهز الدفع…',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',phone_l:'رقم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
+  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',msgs_t:'الرسايل',boost_cta:'روّج الإعلان · 5 Pi',boost_on:'مروّج حتى {d}',boost_working:'بنجهز الدفع…',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',phone_l:'رقم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم للتواصل',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، بيظهر كنص عادي على الإعلان والمشتري يقدر ينسخه. مفيش فتح واتساب من جوه التطبيق. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_t:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -714,7 +1006,7 @@ ar:{
   me_t:'حسابي',
   set_t:'الإعدادات',set_lang:'اللغة',set_theme:'المظهر',set_city:'المدينة',set_country:'البلد',
   set_light:'نهار',set_dark:'ليل',set_auto:'تلقائي',
-  set_preview:'بيانات المعاينة',preview_on:'مفعّلة',preview_off:'مقفولة',preview_note:'{n} إعلانات حقيقية، والباقي نماذج للعرض عشان تشوف الشكل الكامل.',preview_hide:'اقفلها',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',set_about:'عن ZOOX',set_terms:'الشروط والأحكام',set_privacy:'الخصوصية',
+  set_preview:'بيانات المعاينة',preview_on:'مفعّلة',preview_off:'مقفولة',preview_note:'{n} إعلانات حقيقية، والباقي نماذج للعرض عشان تشوف الشكل الكامل.',preview_hide:'اقفلها',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',set_about:'عن ZOOX',set_about_sec:'التطبيق',set_terms:'الشروط والأحكام',set_privacy:'الخصوصية',
   gate_t:'محتاج حساب',gate_b:'المحفوظات وإعلاناتك محتاجة حساب Pi عشان تتحفظ معاك.',
   load_t:'بيحمّل السوق…',err_t:'مش قادر أوصل للسوق',err_hint:'اتأكد من النت وجرّب تاني.',err_retry:'جرّب تاني',
   empty_market:'السوق فاضي دلوقتي',empty_market_s:'أول ما ينزل إعلان هيظهر هنا على طول.',
@@ -725,16 +1017,16 @@ ar:{
   new_badge:'جديد',adopt_badge:'تبنّي',boost_badge:'مميز',
   pi_only:'التطبيق ده شغال جوه Pi Browser.',
   ph_title:'صور الحيوان',ph_add:'ضيف صورة',ph_cover:'الغلاف',ph_max:'٦ صور كحد أقصى',
-  ph_note:'صورك بتترفع مع الإعلان. لو حصلت مشكلة في الرفع، الإعلان هينشر من غير صور وهنقولك على طول.',
+  ph_note:'لازم صورة حقيقية واحدة على الأقل للحيوان. الإعلان من غير صورة مش بيتنشر، ومفيش صور جاهزة بتتحط مكان صورك.',
   ph_remove:'شيل الصورة',en_text:'النص ده كتبه البائع بالإنجليزي',
   back_home:'ارجع للرئيسية',go_browse:'اتفرج على السوق',
   home_trust_t:'ليه الناس بتثق في ZOOX',
-  about_h:'عن التطبيق',about_b:'ZOOX سوق للحيوانات الأليفة جوه Pi: قطط، كلاب، حمام، أسماك زينة، أرانب وطيور. الإعلانات بتتكتب وتتراجع، والدفع بـ Pi، والاستلام بتتفق عليه مع البائع.',
+  about_h:'عن التطبيق',about_b:'ZOOX سوق للحيوانات الأليفة جوه Pi: قطط، كلاب، حمام، أسماك زينة، أرانب وطيور. الإعلانات بتتنشر على طول من غير مراجعة قبل النشر، ورسوم التطبيق بس هي اللي بتتدفع بـ Pi، والسعر والاستلام بيتفقوا بين البائع والمشتري.',
   contact_h:'تواصل مع البائع',contact_b:'البيانات دي من الإعلان. اتفق على المعاينة والاستلام قبل أي دفع.',
   phone_reveal:'اعرض رقم البائع',phone_hidden:'الرقم بيظهر بعد ما تسجل دخول.',
   guide_t:'قبل ما تشتري',guide_1_t:'شوف الحيوان بنفسك',guide_1_b:'صورة حلوة مش بديل عن معاينة. اتفرج على الحيوان في بيته.',
   guide_2_t:'اتأكد من التطعيمات',guide_2_b:'اطلب كارنيه التطعيمات وشهادة من دكتور بيطري.',
-  guide_3_t:'اتفق على الدفع قدام الناس',guide_3_b:'الدفع بينك وبين البائع. أي حد يطلب تحويل قبل ما تشوف الحيوان، ابعد.',
+  guide_3_t:'اتفق على الدفع قدام الناس',guide_3_b:'خلي الدفع بـ Pi، ومتحوّلش أي حاجة قبل ما تشوف الحيوان. أي حد يطلب تحويل بطريقة تانية، ابعد.',
   open_pi:'افتح من Pi Browser عشان تسجّل الدخول.'
 },
 en:{
@@ -752,7 +1044,7 @@ en:{
   sec_adopt:'Looking for a home',sec_adopt_s:'Free adoption from shelters and individuals',
   sec_new:'Just arrived',sec_new_s:'The newest listings on ZOOX',
   see_all:'See all',
-  trust_pay:'Free adoption',trust_seller:'Verified sellers',trust_health:'Health stated up front',
+  trust_pay:'Free adoption',trust_seller:'Sellers with a verified Pi account',trust_health:'Health stated up front',
   banner_eyebrow:'For sellers',
   banner_h:'Got an animal that needs a home?',
   banner_p:'Two minutes to list. Clear photos and honest details are what sell.',
@@ -767,10 +1059,10 @@ en:{
   pet_specs:'Details',sp_age:'Age',sp_sex:'Sex',sp_vax:'Vaccinated',sp_city:'City',
   months:'{n} months',years:'{n} years',year:'year',
   about:'About',seller:'Seller',reviews:'Reviews',no_reviews:'No written reviews yet.',
-  verified:'Verified',member_since:'Member since {y}',listings_n:'{n} listings',
+  verified:'Pi account verified',member_since:'Member since {y}',listings_n:'{n} listings',
   safe_t:'Read this before you pay',
   safe_1:'Talk to the seller and meet the animal before any payment.',
-  safe_2:'Agree payment and pickup with the seller, and never send money before you meet the animal.',
+  safe_2:'Agree the price and pickup with the seller, and never send anything before you meet the animal.',
   safe_3:'Ask for the vaccination card and confirm health before pickup.',
   cta_contact:'Message the seller',cta_buy:'Buy with π',
   illus:'Illustrative photo',
@@ -786,10 +1078,10 @@ en:{
   st_active:'Active',st_sold:'Sold',st_hidden:'Hidden',st_removed:'Removed',
   act_edit:'Edit',act_sold:'Mark sold',act_del:'Delete',
   del_t:'Delete listing',del_h:'What happens',del_b:'It comes out of search and off your public page, so buyers cannot find it. It stays in your account marked as removed, and you will still find it here in My listings.',
-  del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',
+  del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',sale_t:'Complete the sale',sale_price_l:'Sale price',sale_fee_l:'Sale fee 2%',sale_total_l:'You pay',sale_confirm:'Confirm the sale and pay the fee',sale_state_l:'Status',sale_retry:'Try again',sale_step_create:'Preparing the payment…',sale_step_approve:'Approving the payment…',sale_step_complete:'Recording the sale…',sale_note_t:'Before you pay: ',sale_note_b:'The fee is 2% of the sale price, charged once after you confirm the sale. If you cancel the payment, the listing stays as it is and nothing is charged.',sale_done_t:'Sold',sale_done_b:'The fee was collected and the listing is marked sold.',sale_half:'The payment was approved but the sale was not recorded. Try again to finish it.',sale_cancel:'Nothing was charged. The listing is unchanged.',sale_fail:'The fee was not collected and the listing is unchanged.',sale_quote_fail:'We could not work out the fee right now.',sale_back_my:'Back to my listings',feat_t:'Feature this listing',feat_cta:'Feature · 5%',feat_price_l:'Listing price',feat_fee_l:'Feature fee 5%',feat_total_l:'You pay',feat_days_l:'Placement',feat_days:'{n} days',feat_confirm:'Confirm and pay the fee',feat_step_create:'Preparing the payment…',feat_step_approve:'Approving the payment…',feat_step_complete:'Turning the placement on…',feat_note_t:'Before you pay: ',feat_note_b:'The fee is 5% of the listing price, charged once. The listing shows as featured for {n} days from the moment the payment completes. If you cancel the payment, the listing is unchanged and nothing is charged.',feat_done_t:'Your listing is featured',feat_done_b:'The fee was collected and the listing shows as featured in the market.',feat_half:'The payment was approved but the placement was not turned on. Try again to finish it.',feat_cancel:'Nothing was charged. The listing is unchanged.',feat_fail:'The fee was not collected and the listing is unchanged.',feat_quote_fail:'We could not work out the feature fee right now.',feat_until_note:'Featured now until {d}. Paying again extends it.',feat_back_my:'Back to my listings',feat_until:'Featured until {d}',boost_working:'Preparing the payment…',no_photo:'No photos for this animal',rate_t:'Rate the other side',rate_b:'Ratings help people see who deals straight.',rate_send:'Send rating',rate_ok:'Thanks, your rating is saved.',srch_t:'Saved searches',srch_save:'Save this search',srch_saved:'Saved. We will tell you when a matching listing goes up.',srch_del:'Saved search removed.',srch_none:'No saved searches yet.',srch_fail:'We could not save that search.',views_l:'{n} views',offer_t:'Price offers',offer_cta:'Offer a price',offer_ph:'Amount in π',offer_send:'Send offer',offer_wait:'Your offer is waiting for the seller',offer_wd:'Withdraw',offer_acc:'Accept',offer_dec:'Decline',offer_agreed:'Agreed price',offer_mine:'Your offer',offer_from:'Offer from {n}',offer_sent:'Offer sent.',offer_ok_toast:'Offer accepted at {a}.',offer_no_toast:'Offer declined.',offer_wd_toast:'Offer withdrawn.',offer_fail:'We could not do that right now.',offer_none:'No offers yet.',settle_t:'Settle an owed fee',settle_price_l:'Sale price',settle_fee_l:'Fee owed (2%)',settle_total_l:'You pay',settle_confirm:'Pay the fee',settle_note_t:'Before you pay:',settle_note_b:'This is a sale fee recorded as owed. Paying it clears the block on publishing a new listing and on featuring.',settle_done_t:'Fee paid',settle_done_b:'You have no owed fees now.',settle_half:'The payment did not finish.',settle_cancel:'You cancelled, so the fee is still owed.',settle_fail:'The payment did not go through.',settle_quote_fail:'We could not load the owed fee.',settle_back_my:'Back to my listings',settle_step_create:'Preparing the fee…',settle_step_approve:'Approving the payment…',settle_step_complete:'Recording the payment…',settle_paid:'Fee paid, thank you.',unpub_t:'Missing photos',unpub_b:'This listing is showing in the market without a photo. One photo makes buyers trust it more.',unpub_cta:'Add a photo',owed_row_t:'Fee owed',owed_row_b:'Owed on "{t}":',owed_cta:'Settle the fee',owe_note_t:'Before you record without paying:',owe_note_b:'The sale is recorded, and the 2% fee stays owed on this listing until you settle it.',buyer_pick:'Who bought it? (optional)',buyer_none:'Nobody has messaged you about this listing yet.',buyer_unnamed:'ZOOX user',buyer_skip:'Leave it with no buyer',owe_cta:'Record the sale without paying',owed_done_t:'Sold, and the fee is owed',owed_done_b:'Payment is not available right now, so the fee is recorded as owed. It shows on your listings and you can settle it when payments work.',receipt_cta:'I received the animal',receipt_ok:'Recorded. You can rate the seller now.',receipt_fail:'We could not record that right now.',report_t:'Report this listing',report_cta:'Report',report_why:'What is wrong?',r_fake:'Fake listing or photos that are not real',r_welfare:'Animal welfare',r_outside:'Asked for money outside the app',r_harass:'Harassment or abuse',r_other:'Something else',report_note:'Details (optional)',report_send:'Send the report',report_need:'Pick a reason first',report_ok:'We have your report. Thank you.',report_dup:'You already have an open report on this.',report_fail:'That report did not send. Try again.',reports_t:'Reports',reports_empty:'No open reports',report_hide:'Hide the listing',report_done:'Act on it',report_dismiss:'Dismiss',report_owner:'This screen is for the app owner only.',reports_open:'open',tk_listing:'Listing',seller_unknown_s:'The seller details are not available right now.',price_unset:'Price not set',photo_fail:'The photo did not upload. Try adding it again before you publish.',need_photo:'A photo is required before you publish.',no_photo_s:'No photo',rev_miss_1:'One thing missing',rev_miss_2:'Two things missing',rev_miss_title:'The title has to be written.',rev_miss_price:'The price has to be written.',tk_seller:'Seller',tk_thread:'Conversation',about_report:'Listings publish immediately, with no review before they go live. If a listing breaks the rules or harms an animal, report it from the listing or the conversation and we look at it and act.',needpay_t:'Paying needs Pi Browser',needpay_b:'Pi payments only work inside Pi Browser. Open the app there and try again. The listing is unchanged and nothing was charged.',
   edit_t:'Edit listing',save:'Save changes',save_ok:'Changes saved',saving:'Saving…',
   price_zero:'A sale needs a price above zero. If it is free, choose adoption.',mine_err:'We could not load your listings.',my_loading:'Loading your listings…',
-  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',illus_short:'Illustrative',share_cta:'Share listing',msgs_t:'Messages',boost_cta:'Boost · 5 Pi',boost_on:'Boosted until {d}',boost_working:'Opening payment…',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',phone_l:'Seller number',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
+  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',illus_short:'Illustrative',share_cta:'Share listing',msgs_t:'Messages',boost_cta:'Boost · 5 Pi',boost_on:'Boosted until {d}',boost_working:'Opening payment…',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',phone_l:'Seller number',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'Contact number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, it shows as plain text on the listing and the buyer can copy it. Nothing opens WhatsApp from inside the app. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_t:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -807,7 +1099,7 @@ en:{
   me_t:'Account',
   set_t:'Settings',set_lang:'Language',set_theme:'Appearance',set_city:'City',set_country:'Country',
   set_light:'Day',set_dark:'Night',set_auto:'Auto',
-  set_preview:'Preview data',preview_on:'On',preview_off:'Off',preview_note:'{n} real listings, the rest are samples so you can see the full design.',preview_hide:'Hide',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',set_about:'About ZOOX',set_terms:'Terms',set_privacy:'Privacy',
+  set_preview:'Preview data',preview_on:'On',preview_off:'Off',preview_note:'{n} real listings, the rest are samples so you can see the full design.',preview_hide:'Hide',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',set_about:'About ZOOX',set_about_sec:'App',set_terms:'Terms',set_privacy:'Privacy',
   gate_t:'Account needed',gate_b:'Saved items and your listings need a Pi account so they follow you.',
   load_t:'Loading the market…',err_t:'Cannot reach the market',err_hint:'Check your connection and try again.',err_retry:'Try again',
   empty_market:'The market is empty',empty_market_s:'The first listing will appear here.',
@@ -818,16 +1110,16 @@ en:{
   new_badge:'New',adopt_badge:'Adopt',boost_badge:'Featured',
   pi_only:'This app runs inside Pi Browser.',
   ph_title:'Photos of the animal',ph_add:'Add a photo',ph_cover:'Cover',ph_max:'Up to 6 photos',
-  ph_note:'Your photos upload with the listing. If an upload fails, the listing still publishes without them and we say so straight away.',
+  ph_note:'At least one real photo of the animal is required. A listing without a photo is not published, and no stock photo is used in place of yours.',
   ph_remove:'Remove photo',en_text:'Written in English by the seller',
   back_home:'Back home',go_browse:'Browse the market',
   home_trust_t:'Why people trust ZOOX',
-  about_h:'About',about_b:'ZOOX is a pet marketplace inside Pi: cats, dogs, pigeons, ornamental fish, rabbits and birds. Listings are written and reviewed, payment is in Pi, and pickup is agreed with the seller.',
+  about_h:'About',about_b:'ZOOX is a pet marketplace inside Pi: cats, dogs, pigeons, ornamental fish, rabbits and birds. Listings publish immediately with no review before publishing. Only the app fees are paid in Pi; the price and the pickup are agreed between the buyer and the seller.',
   contact_h:'Contact the seller',contact_b:'These details come from the listing. Agree on a viewing and pickup before paying.',
   phone_reveal:'Show seller number',phone_hidden:'The number appears after you sign in.',
   guide_t:'Before you buy',guide_1_t:'Meet the animal',guide_1_b:'A good photo is not a viewing. See the animal where it lives.',
   guide_2_t:'Check vaccinations',guide_2_b:'Ask for the vaccination card and a vet note.',
-  guide_3_t:'Agree payment in person',guide_3_b:'Payment is between you and the seller. Anyone asking for a transfer before a viewing is a red flag.',
+  guide_3_t:'Agree payment in person',guide_3_b:'Keep payment in Pi, and send nothing before you have seen the animal. Anyone asking for a transfer some other way is a red flag.',
   open_pi:'Open inside Pi Browser to sign in.'
 }};
 </script>
@@ -887,7 +1179,7 @@ function zGet(path,params){
     .then(r=>{if(r.ok)return r.json();return r.text().then(tx=>{let m='';try{m=JSON.parse(tx).message||''}catch(e){m=tx.slice(0,140)}
       throw new Error(r.status+' '+r.statusText+(m?' · '+m:''))})});
 }
-const imgUrl=p=>!p?'':(/^https?:/.test(p)?p:CFG.URL+'/storage/v1/object/public/'+CFG.BUCKET+'/'+p);
+const imgUrl=p=>!p?'':(/^(https?:|data:|blob:)/.test(p)?p:CFG.URL+'/storage/v1/object/public/'+CFG.BUCKET+'/'+p);
 const daysAgo=iso=>{const d=(Date.now()-new Date(iso).getTime())/86400000;return isFinite(d)?Math.max(0,d):999};
 
 /* ---------- helpers ---------- */
@@ -895,6 +1187,15 @@ const isLatin=s=>!!s&&!/[\u0600-\u06FF]/.test(s)&&/[A-Za-z]/.test(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,cls)=>'<svg class="i '+(cls||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const pz=n=>'<bdi dir="ltr">'+num(Math.round(Number(n)||0))+' π</bdi>';
+/* a for-sale listing with no price must never wear the adoption label */
+function priceSlot(p){
+  if(p.kind==='adopt')return '<span class="price free">'+esc(t('adopt_badge'))+'</span>';
+  return Number(p.price)>0?'<span class="price">'+pz(p.price)+'</span>':'<span class="price none">'+esc(t('price_unset'))+'</span>';
+}
+function priceTag(p){
+  if(p.kind==='adopt')return '<div class="pricetag"><b>'+esc(t('adopt_badge'))+'</b></div>';
+  return Number(p.price)>0?'<div class="pricetag"><b>'+num(p.price)+'</b><small>π</small></div>':'<div class="pricetag none"><b>'+esc(t('price_unset'))+'</b></div>';
+}
 const nm=v=>LANG==='ar'?v.ar:v.en;
 function ageTxt(m){
   m=Number(m)||0;
@@ -939,9 +1240,33 @@ const PHOTORULES=[
   [/budgie|بادجي|canary|كناري|طير/,'bird']
 ];
 const KINDPHOTO={dogs:'dog',cats:'cat',pigeons:'pigeon',fish:'fish',rabbits:'rabbit',birds:'bird',other:'dog'};
+const NO_PHOTO='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#EFE9DF"/><circle cx="200" cy="132" r="26" fill="#D8D0C2"/><rect x="150" y="170" width="100" height="10" rx="5" fill="#D8D0C2"/><rect x="168" y="190" width="64" height="8" rx="4" fill="#E2DACD"/></svg>');
+function nListings(n){
+  n=Number(n)||0;
+  if(LANG!=='ar')return n===0?'No listings':(n===1?'1 listing':num(n)+' listings');
+  if(n===0)return 'مفيش إعلانات';
+  if(n===1)return 'إعلان واحد';
+  if(n===2)return 'إعلانين';
+  if(n<=10)return num(n)+' إعلانات';
+  return num(n)+' إعلان';
+}
+function nViews(n){
+  n=Number(n)||0;
+  if(LANG!=='ar')return n===0?'No views':(n===1?'1 view':num(n)+' views');
+  if(n===0)return '0 مشاهدة';
+  if(n===1)return 'مشاهدة واحدة';
+  if(n===2)return 'مشاهدتين';
+  if(n<=10)return num(n)+' مشاهدات';
+  return num(n)+' مشاهدة';
+}
+const sellerNameHTML=s=>s.nameIsHandle?'<bdi dir="ltr">'+esc(s.name)+'</bdi>':esc(s.name);
+function nophTile(){
+  return '<div class="nophtile"><span class="g">'+ic('camera')+'</span><span class="c">'+esc(t('no_photo_s'))+'</span></div>';
+}
 function photoOf(r){
   const own=(r.images&&r.images[0])||'';
   if(own)return {src:imgUrl(own),own:true};
+  if(!r.demo)return {src:NO_PHOTO,own:false,missing:true};
   const s=((r.title||'')+' '+(r.breed||'')).toLowerCase();
   for(const [re,k] of PHOTORULES)if(re.test(s)&&PH[k])return {src:PH[k],own:false};
   const k=KINDPHOTO[kindOf(r)]||'dog';
@@ -951,8 +1276,11 @@ function photoOf(r){
 /* ---------- sellers ---------- */
 function sellerOf(r){
   const p=ST.sellers[r.seller_id];
-  if(!p)return {id:r.seller_id,name:L('بائع ZOOX','ZOOX seller'),rating:0,reviews:0,verified:false,since:2026,org:false};
-  return {id:r.seller_id,name:p.display_name||p.username||'—',rating:Number(p.rating)||0,
+  if(!p)return {id:r.seller_id,name:'',unknown:true,rating:0,reviews:0,verified:false,since:0,org:false};
+  const handle=String(p.username||'').trim(),dn=String(p.display_name||'').trim();
+  const nameIsHandle=!dn||dn===handle;
+  return {id:r.seller_id,name:nameIsHandle?(handle?'@'+handle:''):dn,handle:handle,nameIsHandle:nameIsHandle,
+    rating:Number(p.rating)||0,
     reviews:Number(p.reviews_count)||0,verified:!!p.verified,org:!!p.is_org,
     since:new Date(p.created_at||Date.now()).getFullYear(),city:p.city||''};
 }
@@ -968,6 +1296,7 @@ function norm(r){
     desc:r.description||'',phone:String(r.contact_phone==null?'':r.contact_phone).trim(),
     seller:sellerOf(r),photo:photoOf(r),
     images:(Array.isArray(r.images)?r.images:[]).map(imgUrl).filter(Boolean),
+    noPhoto:!(Array.isArray(r.images)&&r.images.filter(Boolean).length),
     status:r.status||'active',createdAt:r.created_at||'',
     days:daysAgo(r.created_at),boosted:!!(r.boosted_until&&new Date(r.boosted_until)>new Date()),
     views:Number(r.views)||0
@@ -1021,7 +1350,7 @@ function demoItem(d,i){
   return {id:'dm-'+i,demo:true,real:false,kind:d.kind,type:d.type,
     title:nm({ar:d.t[0],en:d.t[1]}),breed:nm({ar:d.br,en:d.brEn}),city:nm({ar:d.city[0],en:d.city[1]}),
     country:'EG',price:d.price,ageM:d.ageM,sex:d.sex,vax:!!d.vax,desc:nm({ar:d.d[0],en:d.d[1]}),
-    seller:{id:'s-'+i,name:nm({ar:d.s[0],en:d.s[1]}),rating:d.r,reviews:d.rv,verified:true,org:!!d.org,since:2026},
+    seller:{id:'s-'+i,name:nm({ar:d.s[0],en:d.s[1]}),rating:d.r,reviews:d.rv,verified:false,org:!!d.org,since:2026},
     photo:{src:PH[pk]||PH.dog,own:false},days:d.days,boosted:false,views:0};
 }
 
@@ -1038,7 +1367,7 @@ async function loadAll(){
     const real=(listings||[]).map(norm);
     ST.real=real.length;
     ST.items=real.slice();
-    if(previewOn()&&real.length<8)ST.items=real.concat(DEMO.map(demoItem));
+    if(previewOn()&&ST.real<8)ST.items=real.concat(DEMO.map(demoItem));
   }catch(e){ST.error=(e&&e.message)||String(e)}
   ST.loading=false;paintBoot();
   try{go()}catch(e){}
@@ -1137,15 +1466,15 @@ function card(p,extra){
   const c=catOf(p.type);
   const label=p.kind==='adopt'?t('adopt_badge'):(p.boosted?t('boost_badge'):(p.days<2?t('new_badge'):''));
   return '<div class="pc '+(extra||'')+'" data-go="#/pet/'+p.id+'">'+
-    '<div class="ph"><img src="'+p.photo.src+'" alt="'+esc(p.title)+'" loading="lazy">'+
-      '<div class="scrim"></div>'+
+    '<div class="ph">'+(p.photo.missing?nophTile():'<img src="'+p.photo.src+'" alt="'+esc(p.title)+'" loading="lazy">')+
+      (p.photo.missing?'':'<div class="scrim"></div>')+
       (label?'<span class="tag '+(p.kind==='adopt'||p.days<2?'dark':'')+'">'+ic(p.kind==='adopt'?'heart':(p.boosted?'sparkle':'sparkle'),'i xs')+esc(label)+'</span>':'')+
-      (!p.photo.own?'<span class="ill">'+esc(t('illus_short'))+'</span>':'')+
+      (!p.photo.own&&!p.photo.missing?'<span class="ill">'+esc(t('illus_short'))+'</span>':'')+
       '<button class="fav '+(isFav(p.id)?'on':'')+'" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
     '</div>'+
-    '<div class="cb"><h3>'+esc(p.title)+(p.seller.verified?ic('verified','v'):'')+'</h3>'+
+    '<div class="cb"><h3><span class="tt">'+esc(p.title)+(p.seller.verified?ic('verified','v'):'')+'</span></h3>'+
       '<div class="meta"><span class="ell">'+esc(p.breed||(LANG==='ar'?c.ar:c.en))+'</span><i class="dotsep"></i><span>'+esc(cityAr(p.city))+'</span></div>'+
-      '<div class="foot"><span class="price '+(p.price?'':'free')+'">'+(p.price?pz(p.price):t('adopt_badge'))+'</span>'+
+      '<div class="foot">'+priceSlot(p)+
         (p.seller.rating?'<span class="rate">'+ic('star')+p.seller.rating.toFixed(1)+'</span>':'')+
       '</div></div></div>';
 }
@@ -1175,7 +1504,8 @@ function searchbar(ph,val){
 function catsRail(active){
   return '<div class="cats">'+CATS.map(c=>{
     const ph=c.ph?(PH[c.ph]||PH.cat):PH.cat;
-    const n=c.k==='all'?ST.items.length:ST.items.filter(p=>p.type===c.k).length;
+    const vis=ST.items;
+    const n=c.k==='all'?vis.length:vis.filter(p=>p.type===c.k).length;
     return '<button class="cat '+(active===c.k?'on':'')+'" data-cat="'+c.k+'">'+
       '<span class="ph">'+(c.ph?'<img src="'+ph+'" alt="" loading="lazy">':'<span style="display:grid;place-items:center;height:100%;color:var(--brand2)">'+ic('grid','i l')+'</span>')+'</span>'+
       '<b>'+esc(LANG==='ar'?c.ar:c.en)+(n?' <span style="opacity:.55">'+num(n)+'</span>':'')+'</b></button>';
@@ -1189,7 +1519,7 @@ function emptyState(icon,title,body,cta){
    HOME
    ============================================================ */
 function screenHome(){
-  const all=ST.items;
+  const all=ST.items.slice();
   const curated=all.filter(p=>p.seller.rating>=4.5).slice(0,6);
   const adopt=all.filter(p=>p.kind==='adopt');
   const fresh=all.slice(0,8);
@@ -1289,27 +1619,62 @@ function screenAdopt(){
 /* ============================================================
    LISTING DETAIL
    ============================================================ */
+
+/* ---- rating after a sale ---- */
+let RATE={lid:'',stars:0};
+function rateCard(p){
+  if(!p||!p.dbid||p.status!=='sold')return '';
+  if(RATE.lid!==p.dbid)RATE={lid:p.dbid,stars:0};
+  let h='<div class="field" style="margin-top:14px"><label>'+esc(t('rate_t'))+'</label>'+
+    '<div class="hint" style="margin-bottom:6px">'+esc(t('rate_b'))+'</div><div style="display:flex;gap:6px;direction:ltr">';
+  for(let i=1;i<=5;i++)h+='<button data-rate-star="'+i+'" aria-label="'+i+'" style="border:0;background:transparent;padding:4px;color:'+(RATE.stars>=i?'var(--gold)':'var(--line2)')+'">'+ic('star')+'</button>';
+  h+='</div><div style="padding-top:8px"><button class="btn sm" data-rate-send="'+esc(p.dbid)+'"'+(RATE.stars?'':' disabled')+'>'+esc(t('rate_send'))+'</button></div></div>';
+  return h;
+}
+function rateSend(lid){
+  if(!RATE.stars)return;
+  zapi('review-create',{p_listing_id:lid,p_rating:RATE.stars})
+    .then(function(){toast(t('rate_ok'));RATE={lid:lid,stars:0};go()})
+    .catch(function(e){toast(payLine(String((e&&e.code)||''))||t('rate_ok'))});
+}
+let VIEWS={};
+function viewPing(lid){
+  if(!lid||VIEWS[lid])return;
+  const k='zv_'+lid+'_'+new Date().toISOString().slice(0,10);
+  let done=false;try{done=localStorage.getItem(k)==='1'}catch(e){}
+  if(done)return;
+  try{localStorage.setItem(k,'1')}catch(e){}
+  zapi('view-count',{p_listing_id:lid})
+    .then(function(j){if(j&&typeof j.views==='number'){VIEWS[lid]=j.views;go()}})
+    .catch(function(){});
+}
 function screenPet(id){
   const p=byId(id);
   if(!p)return [emptyState('paw',t('empty_market'),t('empty_market_s'),
     '<button class="btn g" data-go="#/browse">'+esc(t('go_browse'))+'</button>'),'b'];
-  const shots=(p.images&&p.images.length)?p.images:[p.photo.src];
-  const real=(p.images&&p.images.length)||p.photo.own;
-  const others=ST.items.filter(x=>String(x.seller.id)===String(p.seller.id)&&x.id!==p.id).slice(0,8);
+  const shots=(p.images&&p.images.length)?p.images:(p.demo?[p.photo.src]:[]);
+  const real=(p.images&&p.images.length)||(p.demo&&p.photo.own);
+  const others=ST.items.filter(function(x){return String(x.seller.id)===String(p.seller.id)&&x.id!==p.id}).slice(0,8);
   let h='<div class="gal"><div class="track" data-gal onscroll="zGal(this)">'+
-    shots.map(function(src,i){return '<div class="slide"><img src="'+src+'" alt="'+esc(p.title)+'" loading="'+(i?'lazy':'eager')+'"></div>'}).join('')+
+    (shots.length?shots.map(function(src,i){return '<div class="slide"><img src="'+src+'" alt="'+esc(p.title)+'" loading="'+(i?'lazy':'eager')+'"></div>'}).join(''):'<div class="slide">'+nophTile()+'</div>')+
     '</div><div class="top">'+
       '<button class="iconbtn glass" data-back aria-label="'+esc(t('back'))+'">'+ic('back')+'</button><span class="sp"></span>'+
       '<button class="iconbtn glass" data-share="'+p.id+'" aria-label="share">'+ic('share')+'</button>'+
+      '<button class="iconbtn glass" data-report="listing|'+esc(p.id)+'" aria-label="report">'+ic('info')+'</button>'+
       '<button class="iconbtn glass '+(isFav(p.id)?'on':'')+'" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
     '</div>'+
     (shots.length>1?'<div class="count" data-count>1/'+shots.length+'</div>':'')+
-    (!real?'<span class="illus">'+esc(t('illus'))+'</span>':'')+
+    (p.demo&&!real?'<span class="illus">'+esc(t('illus'))+'</span>':'')+
   '</div>';
+  if(p.real&&p.dbid&&CFG.SIGNED_IN)viewPing(p.dbid);
+  const soldBlock=(p.status==='sold'&&CFG.SIGNED_IN)
+    ? '<div class="wrap" style="padding-top:10px"><button class="btn w o" data-receipt="'+esc(p.id)+'">'+ic('check')+esc(t('receipt_cta'))+'</button></div>'+rateCard(p)
+    : '';
   h+='<div class="dsheet">';
   h+='<div class="titlerow"><div style="flex:1"><h1 dir="auto">'+esc(p.title)+'</h1>'+
-     '<div class="loc">'+ic('pin')+esc(cityAr(p.city))+(p.breed?' · '+esc(p.breed):'')+'</div></div>'+
-     '<div class="pricetag"><b>'+(p.price?num(p.price):t('adopt_badge'))+'</b><small>'+(p.price?'π':'')+'</small></div></div>';
+     '<div class="loc">'+ic('pin')+esc(cityAr(p.city))+(p.breed?' · '+esc(p.breed):'')+
+       (p.real?' · <span class="mut">'+esc(nViews(VIEWS[p.id]!==undefined?VIEWS[p.id]:(p.views||0)))+'</span>':'')+'</div></div>'+
+     priceTag(p)+'</div>';
   h+='<div class="specs">'+
      '<div class="spec"><span>'+esc(t('sp_age'))+'</span><b>'+esc(ageTxt(p.ageM))+'</b></div>'+
      '<div class="spec"><span>'+esc(t('sp_sex'))+'</span><b>'+(p.sex==='female'?t('female'):p.sex==='male'?t('male'):t('any'))+'</b></div>'+
@@ -1319,7 +1684,7 @@ function screenPet(id){
   if(p.desc&&LANG==='ar'&&isLatin(p.desc)){
     h+='<div class="pill" style="margin-top:8px">'+ic('globe','i xs')+esc(t('en_text'))+'</div><p class="prose" dir="ltr" style="text-align:left;color:var(--ink2)">'+esc(p.desc)+'</p>';
   }else{
-    h+='<p class="prose" dir="auto">'+esc(p.desc||L('البائع م كتبش وصف. اسأله عن الطبع والتطعيمات قبل أي اتفاق.','The seller did not write a description. Ask about temperament and vaccinations before agreeing.'))+'</p>';
+    h+='<p class="prose" dir="auto">'+esc(p.desc||L('البائع مكتبش وصف. اسأله عن الطبع والتطعيمات قبل أي اتفاق.','The seller did not write a description. Ask about temperament and vaccinations before agreeing.'))+'</p>';
   }
   h+='<div class="drows">'+
      '<div class="drow"><span>'+esc(t('f_type'))+'</span><b>'+esc(LANG==='ar'?catOf(p.type).ar:catOf(p.type).en)+'</b></div>'+
@@ -1330,10 +1695,14 @@ function screenPet(id){
      '<div class="drow"><span>'+esc(t('posted_l'))+'</span><b>'+esc(p.createdAt?mdate(p.createdAt):clk(p.days))+'</b></div>'+
      '</div>';
   h+='<div class="sec" style="padding:22px 0 0"><div><h2>'+esc(t('seller'))+'</h2></div></div>';
-  h+='<div class="seller"><span class="av">'+esc(String(p.seller.name||'Z').slice(0,1))+'</span>'+
-     '<span class="who"><b>'+esc(p.seller.name)+(p.seller.verified?ic('verified','v'):'')+'</b>'+
+  if(p.seller.unknown){
+    h+='<div class="seller"><span class="who"><b>'+esc(t('seller'))+'</b><span>'+esc(t('seller_unknown_s'))+'</span></span></div>';
+  }else{
+  h+='<div class="seller">'+(p.seller.nameIsHandle?'<span class="av">'+ic('user')+'</span>':'<span class="av">'+esc(String(p.seller.name||'Z').slice(0,1))+'</span>')+
+     '<span class="who"><b>'+sellerNameHTML(p.seller)+(p.seller.verified?ic('verified','v'):'')+'</b>'+
      '<span>'+esc(t('member_since',{y:String(p.seller.since)}))+(p.seller.rating?' · '+p.seller.rating.toFixed(1)+' ★ ('+num(p.seller.reviews)+')':'')+'</span></span>'+
      '<button class="btn o sm" data-go="#/seller/'+p.seller.id+'">'+esc(L('الملف','Profile'))+'</button></div>';
+  }
   if(p.phone){
     h+='<div class="phone-plain"><span class="pl">'+esc(t('phone_l'))+'</span><span class="pv" dir="ltr">'+esc(p.phone)+'</span></div>';
   }
@@ -1348,10 +1717,12 @@ function screenPet(id){
      '<li>'+ic('check')+esc(t('safe_3'))+'</li></ul></div>';
   h+='<div style="height:6px"></div>';
   h+='</div>';
-  h+='<div class="ctabar"><button class="btn o" style="flex:none;width:54px" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
-     (p.real?'<button class="btn g" data-msg="'+esc(p.dbid)+'|'+esc(p.seller.id)+'">'+ic('chat')+esc(t('chat_cta'))+'</button>'
-        :'<button class="btn g" data-share="'+p.id+'">'+ic('share')+esc(t('share_cta'))+'</button>')+
-     (p.real?'<button class="btn o" style="flex:none;width:54px" data-share="'+p.id+'" aria-label="'+esc(t('share'))+'">'+ic('share')+'</button>':'')+
+  h+=soldBlock;
+  h+='<div class="ctabar">'+
+     (p.real?'<button class="btn" data-msg="'+esc(p.dbid)+'|'+esc(p.seller.id)+'">'+ic('chat')+esc(t('cta_contact'))+'</button>'
+        :'<button class="btn" data-demo-cta="1">'+ic('chat')+esc(t('cta_contact'))+'</button>')+
+     '<button class="btn g" data-share="'+p.id+'" aria-label="'+esc(t('share'))+'">'+ic('share')+'</button>'+
+     '<button class="btn g" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
      '</div>';
   return [h,''];
 }
@@ -1361,13 +1732,14 @@ function screenPet(id){
    ============================================================ */
 function screenSeller(id){
   const items=ST.items.filter(p=>String(p.seller.id)===String(id)&&p.status!=='removed'&&p.status!=='sold');
-  const s=items[0]?items[0].seller:{name:'—',verified:false,rating:0,reviews:0,since:2026};
+  const s=items[0]?items[0].seller:{name:'—',verified:false,rating:0,reviews:0,since:2026,nameIsHandle:false};
   let h=phead('#/browse',t('seller'));
   h+='<div class="wrap" style="padding-top:8px"><div class="seller" style="margin-top:0">'+
-     '<span class="av" style="width:54px;height:54px;border-radius:18px;font-size:20px">'+esc(s.name.slice(0,1))+'</span>'+
-     '<span class="who"><b style="font-size:16px">'+esc(s.name)+(s.verified?ic('verified','v'):'')+'</b>'+
-     '<span>'+esc(t('member_since',{y:String(s.since)}))+' · '+esc(t('listings_n',{n:num(items.length)}))+'</span></span></div>';
+     '<span class="av" style="width:54px;height:54px;border-radius:18px;font-size:20px">'+(s.nameIsHandle?ic('user'):esc(s.name.slice(0,1)))+'</span>'+
+     '<span class="who"><b style="font-size:16px">'+sellerNameHTML(s)+((s.verified&&!(items[0]&&items[0].demo))?'<span class="vchip">'+ic('verified','v')+esc(t('verified'))+'</span>':'')+'</b>'+
+     '<span>'+esc(t('member_since',{y:String(s.since)}))+' · '+esc(nListings(items.length))+'</span></span></div>';
   if(s.rating)h+='<div class="note" style="margin-top:12px">'+ic('star')+'<div>'+s.rating.toFixed(1)+' ★ · '+esc(t('reviews'))+' ('+num(s.reviews)+')</div></div>';
+  h+='<button class="setrow" style="margin-top:10px" data-report="seller|'+esc(id)+'"><span class="ic">'+ic('info')+'</span><span class="ft"><b>'+esc(t('report_cta'))+'</b></span>'+ic('back','i go')+'</button>';
   h+='</div>';
   h+=items.length?('<div style="height:14px"></div>'+grid(items)):emptyState('paw',L('البائع ده مفيش عنده إعلانات متاحة دلوقتي','This seller has no active listings right now'),L('شوف إعلانات تانية في السوق.','Have a look at other listings.'),'<button class="btn g" data-go="#/browse">'+esc(t('go_browse'))+'</button>');
   h+='<div class="gap"></div>';
@@ -1382,6 +1754,8 @@ const DRAFT0={type:'cats',kind:'sale',title:'',breed:'',ageM:'',sex:'male',vax:1
 let DRAFT=Object.assign({},DRAFT0);
 let STEP=1;
 let TRIED=0;
+let PHOTOFAIL=0;
+let PHOTONEED=0;
 let PHOTOS=(()=>{try{return JSON.parse(LS.getItem('zoox.photos')||'[]')||[]}catch(e){return[]}})();
 function photosSave(){try{LS.setItem('zoox.photos',JSON.stringify(PHOTOS))}catch(e){}}
 function addPhotos(files){
@@ -1394,13 +1768,37 @@ function addPhotos(files){
       const cv=document.createElement('canvas');cv.width=w;cv.height=h;
       cv.getContext('2d').drawImage(im,0,0,w,h);
       try{PHOTOS.push(cv.toDataURL('image/jpeg',0.72))}catch(e){}
-      URL.revokeObjectURL(url);photosSave();if(STEP===1)go();
+      URL.revokeObjectURL(url);PHOTOFAIL=0;PHOTONEED=0;photosSave();if(STEP===1)go();
     };
     im.onerror=function(){URL.revokeObjectURL(url)};
     im.src=url;
   });
 }
 function draftSave(){try{LS.setItem('zoox.draft',JSON.stringify(DRAFT))}catch(e){}}
+const dHas=v=>String(v==null?'':v).trim()!=='';
+function reviewMissing(){
+  const out=[];
+  if(!dHas(DRAFT.title))out.push(t('rev_miss_title'));
+  if(DRAFT.kind!=='adopt'&&!dHas(DRAFT.price))out.push(t('rev_miss_price'));
+  return out;
+}
+function reviewBanner(){
+  const m=reviewMissing();
+  if(!m.length)return dHas(DRAFT.desc)?'':'<div class="hint" style="margin-top:14px">'+esc(t('rev_desc_tip'))+'</div>';
+  return '<div class="reqnote">'+ic('info')+'<div><b>'+esc(m.length>1?t('rev_miss_2'):t('rev_miss_1'))+'</b>'+esc(m.join(' '))+'</div></div>';
+}
+/* the review summary has to follow the price field as it is typed, not only on the next click */
+function syncReview(){
+  const miss=DRAFT.kind!=='adopt'&&!dHas(DRAFT.price);
+  const row=document.getElementById('rv-price');
+  if(row){row.className=miss?'miss':'';row.innerHTML=miss?esc(t('rev_req')):'<bdi dir="ltr">'+num(DRAFT.price)+' \u03c0</bdi>'}
+  const lb=document.getElementById('rv-reqlbl');
+  if(lb){lb.className='lbl-req'+(((TRIED||EDITNEEDPRICE)&&miss)?' on':'');lb.style.display=miss?'':'none'}
+  const pin=document.getElementById('rv-priceinp');
+  if(pin)pin.className='priceinp'+(((TRIED||EDITNEEDPRICE)&&miss)?' bad':'');
+  const bn=document.getElementById('rv-banner');
+  if(bn)bn.innerHTML=reviewBanner();
+}
 function draftLoad(){try{const d=JSON.parse(LS.getItem('zoox.draft')||'null');if(d&&typeof d==='object')DRAFT=Object.assign({},DRAFT0,d)}catch(e){}}
 const b64=o=>{try{return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ''}};
 const unb64=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}};
@@ -1416,6 +1814,7 @@ function screenSell(){
   let h=phead('#/',EDITID?t('edit_t'):t('sell_t'));
   h+='<div class="steps">'+[1,2,3].map(i=>'<i class="'+(STEP>=i?'on':'')+'"></i>').join('')+'</div>'+
      '<div class="steps-lbl">'+[t('step1'),t('step2'),t('step3')].map((x,i)=>STEP===i+1?'<b>'+esc(x)+'</b>':'<span>'+esc(x)+'</span>').join('')+'</div>';
+  if(PHOTOFAIL||PHOTONEED)h+='<div class="wrap" style="padding-top:12px"><div class="reqnote" style="margin-top:0">'+ic('camera')+'<div><b>'+esc(t(PHOTOFAIL?'photo_fail':'need_photo'))+'</b></div></div></div>';
   if(EDITID)h+='<div class="wrap" style="padding-top:6px"><button class="btn q sm" data-cancel-edit style="width:auto">'+esc(L('إلغاء التعديل','Cancel edit'))+'</button></div>';
   if(EDITID&&EDITNEEDPRICE)h+='<div class="wrap" style="padding-top:10px"><div class="reqnote" style="margin-top:0">'+ic('info')+'<div><b>'+esc(L('الإعلان ده سعره صفر','This listing has no price'))+'</b>'+esc(t('price_zero'))+'</div></div></div>';
   if(STEP===1){
@@ -1464,21 +1863,19 @@ function screenSell(){
     rows.push([t('f_price'),
       DRAFT.kind==='adopt'?esc(t('adopt_badge'))
         :(has(DRAFT.price)?('<bdi dir="ltr">'+num(DRAFT.price)+' π</bdi>'):esc(t('rev_req'))),
-      (DRAFT.kind!=='adopt'&&!has(DRAFT.price))?1:0]);
+      (DRAFT.kind!=='adopt'&&!has(DRAFT.price))?1:0,'price']);
     h+='<div class="form">'+
-      '<div class="field"><label>'+esc(t('f_price'))+(DRAFT.kind!=='adopt'?'<span class="lbl-req'+(((TRIED||EDITNEEDPRICE)&&needPrice)?' on':'')+'">'+esc(t('rev_req'))+'</span>':'')+'</label>'+
-      '<div class="priceinp'+(((TRIED||EDITNEEDPRICE)&&needPrice)?' bad':'')+'"><input id="d-price" type="number" inputmode="numeric" min="0" placeholder="" value="'+esc(DRAFT.price)+'" '+(DRAFT.kind==='adopt'?'disabled':'')+'><span>π</span></div>'+
+      '<div class="field"><label>'+esc(t('f_price'))+(DRAFT.kind!=='adopt'&&needPrice?'<span class="lbl-req'+(((TRIED||EDITNEEDPRICE)&&needPrice)?' on':'')+'" id="rv-reqlbl">'+esc(t('rev_req'))+'</span>':'')+'</label>'+
+      '<div class="priceinp'+(((TRIED||EDITNEEDPRICE)&&needPrice)?' bad':'')+'" id="rv-priceinp"><input id="d-price" type="number" inputmode="numeric" min="0" placeholder="" value="'+esc(DRAFT.price)+'" '+(DRAFT.kind==='adopt'?'disabled':'')+'><span>π</span></div>'+
       '<div class="hint">'+esc(DRAFT.kind==='adopt'?t('adopt_note'):t('f_price_h'))+'</div></div>'+
       '<div class="review"><div class="ph'+(cover?'':' empty')+'">'+
         (cover?'<img src="'+cover+'" alt="">':'<span>'+ic('camera')+'</span><span>'+esc(t('rev_no_photo'))+'</span>')+
       '</div><div class="bd">'+
         '<b class="'+(needTitle?'miss':'')+'">'+esc(needTitle?t('rev_no_title'):DRAFT.title)+'</b>'+
-        rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><b class="'+(r[2]?'miss':'')+'">'+r[1]+'</b></div>'}).join('')+
+        rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><b'+(r[3]?' id="rv-'+r[3]+'"':'')+' class="'+(r[2]?'miss':'')+'">'+r[1]+'</b></div>'}).join('')+
         (has(DRAFT.desc)?'<div class="kv" style="display:block;padding-top:9px"><span>'+esc(t('f_desc'))+'</span><div dir="auto" style="font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:3px">'+esc(DRAFT.desc)+'</div></div>':'')+
       '</div></div>'+
-      ((needTitle||needPrice)
-        ? '<div class="reqnote">'+ic('info')+'<div><b>'+esc(t('rev_miss_h'))+'</b>'+esc(t('rev_miss_b'))+'</div></div>'
-        : (has(DRAFT.desc)?'':'<div class="hint" style="margin-top:14px">'+esc(t('rev_desc_tip'))+'</div>'))+
+      '<div id="rv-banner">'+reviewBanner()+'</div>'+
       '<div class="note" style="margin-top:14px">'+ic(u?'verified':'lock')+'<div style="flex:1">'+esc(u?t('sell_as',{u:u}):t('sell_guest'))+'</div></div>'+
     '</div>';
   }
@@ -1548,12 +1945,17 @@ function screenNotifs(){
   h+='<div class="gap"></div>';
   return [h,'m'];
 }
+function meVerified(){
+  const u=CFG.USER;if(!u)return false;
+  const p=(ACC.p&&String(ACC.p.id||'')===String(u.uid||''))?ACC.p:ST.sellers[u.uid||''];
+  return !!(p&&p.verified);
+}
 function screenMe(){
   const u=CFG.SIGNED_IN&&CFG.USER;
   let h=phead('#/',t('me_t'));
   h+='<div class="wrap" style="padding-top:8px"><div class="seller" style="margin-top:0">'+
      '<span class="av" style="width:52px;height:52px;border-radius:17px">'+esc(u?String(u.username||'P').slice(0,1):'Z')+'</span>'+
-     '<span class="who"><b style="font-size:15px">'+esc(u?u.username:L('زائر','Guest'))+(u?ic('verified','v'):'')+'</b>'+
+     '<span class="who"><b style="font-size:15px">'+esc(u?u.username:L('زائر','Guest'))+((u&&meVerified())?ic('verified','v'):'')+'</b>'+
      '<span>'+esc(u?L('داخل بحساب Pi','Signed in with Pi'):t('open_pi'))+'</span></span>'+
      (u?'':'<button class="btn o sm" data-pi-login>'+esc(t('pi_login'))+'</button>')+'</div></div>';
   h+='<div class="rows">'+
@@ -1649,22 +2051,70 @@ function accSave(){
     toast(String((e&&(e.hint||e.message))||t('acc_fail')));
   });
 }
+/* ---------- reports: listing, seller, thread ---------- */
+let REPORT_T=null,REPORT_REASON='',REPORT_NOTE='',REPORTS=null,REPORTS_ERR='';
+const REPORT_REASONS=[['fake','r_fake'],['welfare','r_welfare'],['outside_payment','r_outside'],['harassment','r_harass'],['other','r_other']];
+function zRepNote(v){REPORT_NOTE=String(v||'').slice(0,500)}
+function openReport(kind,id,listingId){REPORT_T={kind:kind,id:id,listingId:listingId||''};REPORT_REASON='';REPORT_NOTE='';openSheet('report')}
+function reportSend(){
+  if(!REPORT_T)return;
+  if(!REPORT_REASON){toast(t('report_need'));return}
+  const T=REPORT_T;
+  zapi('report-create',{p_target_kind:T.kind,p_target_id:T.id,p_listing_id:T.listingId,p_reason:REPORT_REASON,p_note:REPORT_NOTE})
+    .then(function(j){closeSheet();toast(j&&j.already?t('report_dup'):t('report_ok'))})
+    .catch(function(){toast(t('report_fail'))});
+}
+function loadReports(){
+  REPORTS_ERR='';
+  zapi('report-list',{p_status:'open'}).then(function(j){REPORTS=(j&&j.reports)||[];go()})
+    .catch(function(e){REPORTS=[];REPORTS_ERR=String((e&&e.code)||'ERR');go()});
+}
+function reportAct(id,decision){
+  zapi('report-action',{p_report_id:id,p_decision:decision,p_hide:decision==='actioned'})
+    .then(function(){REPORTS=null;loadReports()})
+    .catch(function(){toast(t('report_fail'))});
+}
+function screenReports(){
+  let h=phead('#/me',t('reports_t'));
+  h+='<div class="wrap" style="padding-top:8px">';
+  if(REPORTS_ERR==='NOT_OWNER'){
+    h+=emptyState('shield',t('report_owner'),'','');
+  }else if(REPORTS===null){
+    if(!REPORTS_ERR)loadReports();
+    h+='<div class="sub">'+esc(t('working'))+'</div>';
+  }else if(!REPORTS.length){
+    h+=emptyState('shield',t('reports_empty'),'','');
+  }else{
+    h+='<div class="rows" style="margin:0">'+REPORTS.map(function(r){
+      const rm=REPORT_REASONS.filter(function(x){return x[0]===r.reason})[0];
+      const lbl=rm?t(rm[1]):String(r.reason||'');
+      const what=r.listing_title||(r.target_kind==='seller'?t('tk_seller'):(r.target_kind==='thread'||r.target_kind==='message')?t('tk_thread'):t('tk_listing'));
+      return '<div class="row" style="align-items:flex-start"><span class="ft"><b>'+esc(lbl)+'</b>'+
+        '<span style="font-size:11.5px;color:var(--mut);display:block">'+esc(what+' · '+clk2(r.created_at)+' · '+t('reports_open'))+'</span>'+
+        (r.note?'<span style="font-size:12px;color:var(--ink2);display:block;margin-top:4px">'+esc(r.note)+'</span>':'')+
+        '<span style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" data-report-act="'+esc(r.id)+'" data-decision="actioned">'+esc(t('report_done'))+'</button>'+
+        '<button class="btn q sm" style="width:auto" data-report-act="'+esc(r.id)+'" data-decision="dismissed">'+esc(t('report_dismiss'))+'</button></span></span></div>';
+    }).join('')+'</div>';
+  }
+  h+='</div>'+legalFoot()+'<div class="gap"></div>';
+  return [h,'m'];
+}
 function screenSettings(){
   let h=phead('#/me',t('set_t'));
   h+='<div class="wrap" style="padding-top:6px">';
   h+='<div class="sh-lbl">'+esc(t('set_lang'))+'</div><div class="seg">'+
      '<button class="'+(LANG==='ar'?'on':'')+'" data-lang="ar">العربية</button>'+
      '<button class="'+(LANG==='en'?'on':'')+'" data-lang="en">English</button></div>';
-  h+='<div class="sh-lbl">'+esc(t('set_theme'))+'</div><div class="seg">'+
-     '<button class="'+(THEME==='light'?'on':'')+'" data-theme-btn="light">'+esc(t('set_light'))+'</button>'+
-     '<button class="'+(THEME==='dark'?'on':'')+'" data-theme-btn="dark">'+esc(t('set_dark'))+'</button>'+
-     '<button class="'+(THEME==='auto'?'on':'')+'" data-theme-btn="auto">'+esc(t('set_auto'))+'</button></div>';
   h+='<div class="sh-lbl">'+esc(t('set_city'))+'</div>'+
      '<button class="setrow" data-sheet="loc"><span class="ic">'+ic('pin')+'</span><span class="ft"><b>'+esc(t('set_city'))+'</b><span class="val">'+esc(cityName())+'</span></span>'+ic('back','i go')+'</button>';
   h+='<div class="sh-lbl">'+esc(t('set_preview'))+'</div>'+
-     '<button class="setrow '+(previewOn()?'on':'')+'" data-toggle-preview><span class="ic">'+ic('sparkle')+'</span>'+
+     '<button class="setrow" data-toggle-preview><span class="ic">'+ic('sparkle')+'</span>'+
      '<span class="ft"><b>'+esc(t('set_preview'))+'</b><span class="val">'+esc(previewOn()?t('preview_on'):t('preview_off'))+'</span></span></button>';
-  h+='<div class="sh-lbl">'+esc(t('set_about'))+'</div>'+
+  if(String((CFG.USER&&CFG.USER.username)||'').toLowerCase()==='mb016427'){
+    h+='<div class="sh-lbl">'+esc(t('reports_t'))+'</div>'+
+       '<button class="setrow" data-go="#/reports"><span class="ic">'+ic('shield')+'</span><span class="ft"><b>'+esc(t('reports_t'))+'</b></span>'+ic('back','i go')+'</button>';
+  }
+  h+='<div class="sh-lbl">'+esc(t('set_about_sec'))+'</div>'+
      '<button class="setrow" data-go="#/about"><span class="ic">'+ic('info')+'</span><span class="ft"><b>'+esc(t('set_about'))+'</b></span>'+ic('back','i go')+'</button>'+
      '<button class="setrow" data-go="#/terms"><span class="ic">'+ic('doc')+'</span><span class="ft"><b>'+esc(t('set_terms'))+'</b></span>'+ic('back','i go')+'</button>'+
      '<button class="setrow" data-go="#/privacy"><span class="ic">'+ic('shield')+'</span><span class="ft"><b>'+esc(t('set_privacy'))+'</b></span>'+ic('back','i go')+'</button>';
@@ -1675,7 +2125,8 @@ function screenAbout(){
   let h=phead('#/me',t('about_h'));
   h+='<div class="wrap" style="padding-top:8px">'+wmHTML('font-size:44px;margin-bottom:12px')+
      '<p class="prose" style="margin-top:0">'+esc(t('about_b'))+'</p>'+
-     '<div class="note" style="margin-top:16px">'+ic('shield')+'<div>'+esc(t('safe_2'))+'</div></div></div>'+
+     '<div class="note" style="margin-top:16px">'+ic('shield')+'<div>'+esc(t('safe_2'))+'</div></div>'+
+     '<div class="note" style="margin-top:10px">'+ic('info')+'<div>'+esc(t('about_report'))+'</div></div></div>'+
      legalFoot()+'<div class="gap"></div>';
   return [h,'m'];
 }
@@ -1683,8 +2134,10 @@ function screenLegal(kind){
   const isT=kind==='terms';
   const body=isT?[
     L('إعلانات الحيوانات مسؤولية البائع، ولازم تكون صور وبيانات صحيحة.','Animal listings are the seller responsibility and must be accurate.'),
-    L('الدفع بيتم بـ Pi جوه التطبيق. أي اتفاق بره التطبيق مش من مسؤوليتنا.','Payment happens in Pi inside the app. Deals outside the app are not ours.'),
-    L('بنشيل أي إعلان مخالف أو فيه إساءة للحيوان.','We remove listings that break the rules or harm an animal.'),
+    L('رسوم التطبيق بتتدفع بـ Pi جوه التطبيق. السعر نفسه بيتفق عليه البائع والمشتري، والتطبيق مش طرف في الاتفاق.','App fees are paid in Pi inside the app. The price itself is agreed between the buyer and the seller, and the app is not a party to that agreement.'),
+    L('البيع عليه رسوم 2% من سعر البيع، بتتحصل من البائع بعد إتمام الصفقة. لو الدفع اتلغى أو فشل، الإعلان بيفضل زي ما هو ومفيش حاجة بتتخصم.','A sale carries a 2% fee on the sale price, charged to the seller once the deal is complete. If the payment is cancelled or fails, the listing stays as it is and nothing is charged.'),
+    L('تمييز الإعلان عليه رسوم 5% من سعر الإعلان، بتتحصل من البائع مرة واحدة، والإعلان بيظهر مميز 30 يوم. لو الدفع اتلغى أو فشل، الإعلان مش بيتغير ومفيش حاجة بتتخصم.','Featuring a listing costs 5% of the listing price, charged once to the seller, and the listing shows as featured for 30 days. If the payment is cancelled or fails, the listing is unchanged and nothing is charged.'),
+    L('الإعلانات بتتنشر على طول من غير مراجعة قبل النشر. أي إعلان مخالف أو فيه إساءة للحيوان بنتصرف فيه لما يتبلغ لنا، وممكن يتشال.','Listings publish immediately, with no review before they go live. When a listing breaks the rules or harms an animal and it is reported to us, we act on it and it can be removed.'),
     L('التبنّي مجاني دايمًا. أي حد بيطلب فلوس على تبنّي، بلّغنا عنه.','Adoption is always free. Report anyone charging for it.')
   ]:[
     L('بنجمع أقل بيانات ممكنة: حساب Pi، المدينة، والمحفوظات على جهازك.','We collect as little as possible: your Pi account, your city, and saved items on your device.'),
@@ -1734,7 +2187,7 @@ function mineLoad(force){
   if(MY.state==='loading')return;
   MY.state='loading';if(force)MY.items=[];
   zapi('mine')
-    .then(j=>{MY.state='ready';MY.err='';MY.items=(j&&j.listings)||[];go()})
+    .then(j=>{MY.state='ready';MY.err='';MY.items=(j&&j.listings)||[];MY.owed=(j&&j.owed)||[];MY.soldCount=Number((j&&j.sold_count)||0);go()})
     .catch(e=>{MY.state='err';MY.err=String((e&&e.message)||e);go()});
 }
 
@@ -1760,6 +2213,7 @@ function mdate(s){
 }
 function mrow(it){
   const own=(it.images&&it.images[0])?imgUrl(it.images[0]):'';
+  const noPho=!(it.images&&it.images.length);
   const busy=(BUSY===it.id);
   if(busy){
     return '<div class="mrow" style="opacity:.6">'+
@@ -1770,15 +2224,16 @@ function mrow(it){
   return '<div class="mrow">'+
     '<div class="th">'+(own?'<img src="'+own+'" alt="">':ic('camera'))+'</div>'+
     '<div class="bd"><b>'+esc(it.title||'—')+'</b>'+
-      '<div class="mm">'+(it.kind==='adoption'?esc(t('adopt_badge')):pz(it.price_pi))+
-        '<span>·</span><span>'+esc(it.city||'')+'</span><span>·</span><span>'+esc(mdate(it.created_at))+'</span></div>'+
-      '<div class="mm">'+stChip(it.status)+(isBoosted(it)?'<span class="bchip">'+ic('bolt','i xs')+esc(t('boost_on',{d:boostDate(it.boosted_until)}))+'</span>':'')+'</div>'+
+      '<div class="mm">'+(it.kind==='adoption'?esc(t('adopt_badge')):(Number(it.price_pi)>0?pz(it.price_pi):'<span class="mut">'+esc(t('price_unset'))+'</span>'))+
+        '<span>·</span><span>'+esc(it.city||'')+'</span><span>·</span><span>'+esc(mdate(it.created_at))+'</span><span>&#183;</span><span>'+esc(nViews(it.views))+'</span></div>'+
+      '<div class="mm">'+(noPho?'<span class="stchip warn">'+esc(t('unpub_t'))+'</span>':stChip(it.status))+(!noPho&&isFeatured(it)?'<span class="bchip">'+ic('bolt','i xs')+esc(t('feat_until',{d:featDate(it.boosted_until)}))+'</span>':'')+'</div>'+
+      (noPho?'<div class="mm" style="color:var(--mut);white-space:normal;line-height:1.6">'+esc(t('unpub_b'))+'</div>':'')+
       '<div class="acts">'+
-        ((it.status==='active'&&!isBoosted(it))
-          ? (String(BOOST.busy)===String(it.id)
-              ? '<button class="boost" disabled><span class="spin sm"></span>'+esc(t('boost_working'))+'</button>'
-              : '<button class="boost" data-boost="'+esc(it.id)+'">'+ic('bolt','i xs')+esc(t('boost_cta'))+'</button>')
-          : '')+
+        (noPho
+          ? '<button class="boost" data-edit="'+esc(it.id)+'">'+ic('camera','i xs')+esc(t('unpub_cta'))+'</button>'
+          : (it.status==='active'
+              ? '<button class="boost" data-feature="'+esc(it.id)+'">'+ic('bolt','i xs')+esc(t('feat_cta'))+'</button>'
+              : ''))+
         '<button data-edit="'+esc(it.id)+'">'+ic('sliders','i xs')+esc(t('act_edit'))+'</button>'+
         (it.status==='active'?'<button data-sold="'+esc(it.id)+'">'+ic('check','i xs')+esc(t('act_sold'))+'</button>':'')+
         (it.status==='removed'?'':'<button class="dg" data-del="'+esc(it.id)+'">'+ic('x','i xs')+esc(t('act_del'))+'</button>')+
@@ -1806,10 +2261,12 @@ function screenMy(){
       '<button class="btn g" data-go="#/sell">'+ic('plus')+esc(t('banner_btn'))+'</button>');
     return [h,'v'];
   }
-  if(BOOST.err){
-    h+='<div class="wrap" style="padding-top:10px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:14px">'+ic('info')+
-      '<b style="font-size:13px;line-height:1.8">'+esc(BOOST.err)+'</b>'+
-      '<button class="btn o sm" data-boost-retry>'+esc(t('retry'))+'</button></div></div>';
+  if(MY.owed&&MY.owed.length){
+    const o0=MY.owed[0];
+    const ol=(MY.items||[]).find(function(x){return String(x.id)===String(o0.listing_id)});
+    h+='<div class="wrap" style="padding-top:12px"><div class="reqnote" style="margin-top:0">'+ic('info')+
+      '<div><b>'+esc(t('owed_row_t'))+'</b>'+esc(t('owed_row_b',{t:(ol&&ol.title)||'—'}))+' '+pz(o0.fee_pi)+
+      '<div style="padding-top:10px"><button class="btn g sm" style="width:auto" data-go="#/settle/'+esc(o0.listing_id)+'">'+esc(t('owed_cta'))+'</button></div></div></div></div>';
   }
   h+='<div class="wrap" style="padding-top:10px">'+MY.items.map(mrow).join('')+'</div><div class="gap"></div>';
   return [h,'v'];
@@ -1827,7 +2284,7 @@ function screenDel(id){
     '<div class="review" style="margin-top:0"><div class="ph'+(own?'':' empty')+'">'+
       (own?'<img src="'+own+'" alt="">':'<span>'+ic('camera')+'</span><span>'+esc(t('rev_no_photo'))+'</span>')+
     '</div><div class="bd"><b>'+esc(it.title||'—')+'</b>'+
-      '<div class="kv"><span>'+esc(t('f_price'))+'</span><b>'+(it.kind==='adoption'?esc(t('adopt_badge')):pz(it.price_pi))+'</b></div>'+
+      '<div class="kv"><span>'+esc(t('f_price'))+'</span><b>'+(it.kind==='adoption'?esc(t('adopt_badge')):(Number(it.price_pi)>0?pz(it.price_pi):esc(t('price_unset'))))+'</b></div>'+
       '<div class="kv"><span>'+esc(t('sp_city'))+'</span><b>'+esc(it.city||'')+'</b></div>'+
       '<div class="kv"><span>'+esc(t('rev_kind'))+'</span><b>'+stChip(it.status)+'</b></div>'+
     '</div></div>'+
@@ -1879,13 +2336,6 @@ function goneMsg(e){
   if(/NOT_FOUND|LISTING_REQUIRED/i.test(m)){toast(t('gone_toast'));return true}
   toast(String((e&&(e.hint||e.message))||e));
   return false;
-}
-function doSold(id){
-  if(BUSY)return;
-  BUSY=id;go();
-  zapi('update',{p_id:id,p_status:'sold'})
-    .then(()=>{BUSY=null;toast(t('sold_ok'));mineLoad(true)})
-    .catch(e=>{BUSY=null;goneMsg(e);mineLoad(true)});
 }
 function doRemove(id){
   if(BUSY)return;
@@ -1982,6 +2432,79 @@ function msgLoadConv(listingId,otherId,before){
     });
 }
 
+
+/* ---- price offers ---- */
+let SELF={state:'idle',id:''};
+function selfLoad(){
+  if(SELF.state!=='idle')return;
+  SELF.state='loading';
+  zapi('profile').then(function(j){var pr=(j&&j.profile)||{};SELF={state:'ready',id:String(pr.id||'')};go()})
+    .catch(function(){SELF={state:'err',id:''}});
+}
+let OFR={lid:'',state:'idle',items:[]};
+function ofrLoad(lid,force){
+  if(!force&&(OFR.lid===lid&&(OFR.state==='ready'||OFR.state==='loading')))return;
+  OFR={lid:lid,state:'loading',items:OFR.lid===lid?OFR.items:[]};
+  zapi('offers-list',{p_listing_id:lid})
+    .then(function(j){OFR={lid:lid,state:'ready',items:(j&&j.offers)||[]};go()})
+    .catch(function(){OFR={lid:lid,state:'err',items:[]};go()});
+}
+function ofrSend(lid){
+  const el=$('#offer-amt');
+  const v=el?String(el.value||'').trim():'';
+  if(!v){toast(t('offer_fail'));return}
+  zapi('offer-create',{p_listing_id:lid,p_amount:v})
+    .then(function(){toast(t('offer_sent'));ofrLoad(lid,true)})
+    .catch(function(e){toast(payLine(String((e&&e.code)||''))||t('offer_fail'))});
+}
+function ofrRespond(lid,oid,dec){
+  zapi('offer-respond',{p_listing_id:lid,p_offer_id:oid,p_decision:dec})
+    .then(function(j){
+      toast(dec==='accepted'?t('offer_ok_toast',{a:pz((j&&j.amount_pi)||0)}):t('offer_no_toast'));
+      ofrLoad(lid,true);mineLoad(true);
+    })
+    .catch(function(e){toast(payLine(String((e&&e.code)||''))||t('offer_fail'))});
+}
+function ofrWithdraw(lid,oid){
+  zapi('offer-withdraw',{p_offer_id:oid})
+    .then(function(){toast(t('offer_wd_toast'));ofrLoad(lid,true)})
+    .catch(function(e){toast(payLine(String((e&&e.code)||''))||t('offer_fail'))});
+}
+function offerBlock(lid,lp){
+  if(!lp||lp.kind==='adoption')return '';
+  if(SELF.state==='idle'){selfLoad()}
+  const isSeller=!!(SELF.id&&lp.seller&&String(lp.seller.id)===SELF.id);
+  if(OFR.lid!==lid&&OFR.state!=='loading')ofrLoad(lid);
+  const items=(OFR.lid===lid)?OFR.items:[];
+  const acc=items.filter(function(o){return o.status==='accepted'})[0];
+  const pend=items.filter(function(o){return o.status==='pending'});
+  let h='<div class="field" style="margin-top:6px"><label>'+esc(t('offer_t'))+'</label>';
+  if(acc){
+    h+='<div class="row" style="border-top:0"><span class="ft"><b>'+esc(t('offer_agreed'))+'</b><span>'+esc(acc.buyer_name||'')+'</span></span><span class="val" style="color:var(--brand);font-weight:800">'+pz(acc.amount_pi)+'</span></div>';
+  }
+  if(isSeller){
+    if(!items.length)h+='<div class="hint">'+esc(t('offer_none'))+'</div>';
+    h+=pend.map(function(o){
+      return '<div class="row"><span class="ft"><b>'+esc(t('offer_from',{n:o.buyer_name||'—'}))+'</b><span>'+esc(clk2(o.created_at))+'</span></span>'+
+        '<span class="val" style="color:var(--brand);font-weight:800">'+pz(o.amount_pi)+'</span></div>'+
+        '<div style="display:flex;gap:8px;padding:2px 0 10px;justify-content:flex-start">'+
+        '<button class="btn sm" style="background:var(--brand);color:#fff;border-color:var(--brand)" data-offer-resp="'+esc(lid)+'|'+esc(o.id)+'|accepted">'+esc(t('offer_acc'))+'</button>'+
+        '<button class="btn sm" data-offer-resp="'+esc(lid)+'|'+esc(o.id)+'|declined">'+esc(t('offer_dec'))+'</button></div>';
+    }).join('');
+  }else{
+    const mineO=pend[0];
+    if(mineO){
+      h+='<div class="row"><span class="ft"><b>'+esc(t('offer_mine'))+'</b><span>'+esc(t('offer_wait'))+'</span></span><span class="val" style="color:var(--brand);font-weight:800">'+pz(mineO.amount_pi)+'</span></div>'+
+         '<div style="padding:2px 0 10px;text-align:right"><button class="btn sm" data-offer-wd="'+esc(lid)+'|'+esc(mineO.id)+'">'+esc(t('offer_wd'))+'</button></div>';
+    }else if(!acc){
+      h+='<div style="display:flex;align-items:flex-end;gap:10px;padding:4px 0 10px">'+
+         '<div class="priceinp" style="flex:1"><input id="offer-amt" type="number" inputmode="decimal" min="0" placeholder="'+esc(t('offer_ph'))+'"><span>π</span></div>'+
+         '<button class="btn sm" style="background:var(--brand);color:#fff;border-color:var(--brand)" data-offer-send="'+esc(lid)+'">'+esc(t('offer_send'))+'</button></div>';
+    }
+  }
+  h+='</div>';
+  return h;
+}
 function screenChat(path){
   const parts=String(path||'').split('/');
   const listingId=parts[0]||'', otherId=parts[1]||'';
@@ -1996,7 +2519,18 @@ function screenChat(path){
   const c=MSG.conv||{state:'loading',messages:[]};
   const thr=(MSG.items||[]).filter(function(x){return String(x.listing_id)===String(listingId)&&String(x.other_id)===String(otherId)})[0]||{};
   let h=phead('#/msgs',thr.other_name||t('chat_t'));
-  if(thr.listing_title)h+='<div class="wrap" style="padding:0 20px 8px;margin-top:-6px"><div class="loc">'+ic('paw','i xs')+esc(thr.listing_title)+'</div></div>';
+  const lpTop=byId(listingId)||(thr.listing_id?{id:thr.listing_id,title:thr.listing_title||'',price:thr.listing_price||0,seller:{id:thr.seller_id||''}}:null);
+  if(lpTop){
+    const thT=(lpTop.images&&lpTop.images[0])?imgUrl(lpTop.images[0]):'';
+    h+='<div class="wrap" style="padding:2px 20px 8px"><a href="#/pet/'+esc(lpTop.id)+'" style="display:flex;align-items:center;gap:11px;text-decoration:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0">'+
+      '<span style="width:44px;height:44px;flex:none;overflow:hidden;background:var(--mono);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--brand)">'+(thT?'<img src="'+thT+'" alt="" style="width:100%;height:100%;object-fit:cover">':esc(String(lpTop.title||'Z').slice(0,1)))+'</span>'+
+      '<span class="ft" style="flex:1;min-width:0"><b style="display:block;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(lpTop.title||'')+'</b>'+
+      '<span style="display:block;font-size:11px;color:var(--mut)">'+(lpTop.kind==='adopt'?esc(t('adopt_badge')):(Number(lpTop.price)>0?pz(lpTop.price):esc(t('price_unset'))))+'</span></span>'+
+      ic('back','i go')+'</a></div>';
+  }
+  h+='<div class="wrap" style="padding:0 20px 6px"><button class="btn q sm" style="width:auto" data-report="thread|'+esc(listingId)+'|'+esc(listingId)+'">'+ic('info','i xs')+esc(t('report_cta'))+'</button></div>';
+  const lp=byId(listingId)||(thr.listing_id?{id:thr.listing_id,kind:thr.listing_kind||'sale',seller:{id:thr.seller_id||''}}:null);
+  h+='<div class="wrap" style="padding:0 20px 8px">'+offerBlock(listingId,lp)+'</div>';
   h+='<div class="chatwrap">';
   if(c.state==='err'){
     h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+ic('info')+
@@ -2074,155 +2608,331 @@ function pollUnread(){
 </script>
 <script>
 /* ============================================================
-   BOOST — 5 Pi, 7 days, one of the seller's own listings
-   createPayment -> boost-approve -> onReadyForServerCompletion -> boost-complete
-   Amount is a constant here. The server re-checks the live payment.
+   PAY — the two fees, both paid by the seller in Pi to the app wallet
+     sale    2% of the sale price, when the seller confirms the sale
+     feature 5% of the listing price, for a 30-day featured placement
+   quote -> Pi.createPayment -> approve -> complete
+   The amount always comes from the server, computed from the listing row.
+   This screen only shows what the server returned and passes it back; the
+   server re-reads the live payment and checks the amount and metadata
+   before it approves, and again before it completes and records the fee.
    ============================================================ */
-const BOOST={busy:'',listingId:'',step:'',err:'',code:'',pid:'',txid:'',retry:'',timer:0};
-
+const PAY={kind:'',id:'',state:'idle',q:null,err:'',code:'',pid:'',txid:'',step:'',timer:0,doneFee:0,doneUntil:''};
 const AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const EN_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function boostDate(iso){
+
+function payPz(v){
+  const x=Math.round((Number(v)||0)*100)/100;
+  const s=x.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+  return '<bdi dir="ltr">'+num(s)+' π</bdi>';
+}
+function payPlain(v){
+  const x=Math.round((Number(v)||0)*100)/100;
+  return x.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+}
+function featDate(iso){
   try{
     const d=new Date(iso);
     if(isNaN(d.getTime()))return '';
     return L(d.getDate()+' '+AR_MONTHS[d.getMonth()],d.getDate()+' '+EN_MONTHS[d.getMonth()]);
   }catch(e){return ''}
 }
-function isBoosted(it){
+function isFeatured(it){
   if(!it||!it.boosted_until)return false;
   const d=new Date(it.boosted_until);
   return !isNaN(d.getTime())&&d.getTime()>Date.now();
 }
-
-function boostErrorLine(code){
+function payClearTimer(){if(PAY.timer){clearTimeout(PAY.timer);PAY.timer=0}}
+function payReset(kind,id){
+  payClearTimer();
+  PAY.kind=(kind==='feature'||kind==='settle')?kind:'sale';
+  PAY.id=String(id||'');PAY.state='idle';PAY.q=null;PAY.err='';PAY.code='';
+  PAY.pid='';PAY.txid='';PAY.step='';PAY.doneFee=0;PAY.doneUntil='';PAY.buyer='';PAY.buyers=null;PAY.owed=false;
+}
+function payCopy(){
+  if(PAY.kind==='settle')return{
+    title:t('settle_t'),feeLbl:t('settle_fee_l'),priceLbl:t('settle_price_l'),totalLbl:t('settle_total_l'),
+    confirm:t('settle_confirm'),noteT:t('settle_note_t'),noteB:t('settle_note_b'),
+    doneT:t('settle_done_t'),doneB:t('settle_done_b'),half:t('settle_half'),cancel:t('settle_cancel'),
+    fail:t('settle_fail'),quoteFail:t('settle_quote_fail'),back:t('settle_back_my'),
+    stepCreate:t('settle_step_create'),stepApprove:t('settle_step_approve'),stepComplete:t('settle_step_complete'),
+    days:false
+  };
+  if(PAY.kind==='feature')return{
+    title:t('feat_t'),feeLbl:t('feat_fee_l'),priceLbl:t('feat_price_l'),totalLbl:t('feat_total_l'),
+    confirm:t('feat_confirm'),noteT:t('feat_note_t'),noteB:t('feat_note_b',{n:String((PAY.q&&PAY.q.days)||30)}),
+    doneT:t('feat_done_t'),doneB:t('feat_done_b'),half:t('feat_half'),cancel:t('feat_cancel'),
+    fail:t('feat_fail'),quoteFail:t('feat_quote_fail'),back:t('feat_back_my'),
+    stepCreate:t('feat_step_create'),stepApprove:t('feat_step_approve'),stepComplete:t('feat_step_complete'),
+    days:true
+  };
+  return{
+    title:t('sale_t'),feeLbl:t('sale_fee_l'),priceLbl:t('sale_price_l'),totalLbl:t('sale_total_l'),
+    confirm:t('sale_confirm'),noteT:t('sale_note_t'),noteB:t('sale_note_b'),
+    doneT:t('sale_done_t'),doneB:t('sale_done_b'),half:t('sale_half'),cancel:t('sale_cancel'),
+    fail:t('sale_fail'),quoteFail:t('sale_quote_fail'),back:t('sale_back_my'),
+    stepCreate:t('sale_step_create'),stepApprove:t('sale_step_approve'),stepComplete:t('sale_step_complete'),
+    days:false
+  };
+}
+function payLine(code){
   const M={
-    PAYMENT_REQUIRED:'لم يتم إرسال رقم الدفعة.',
     LISTING_REQUIRED:'لم يتم إرسال رقم الإعلان.',
-    AMOUNT_MISMATCH:'قيمة الدفعة غير مطابقة، الترويج بـ5 باي.',
-    METADATA_MISMATCH:'هذه الدفعة ليست لهذا الإعلان.',
-    TXID_REQUIRED:'لم يتم إرسال رقم العملية.',
-    NOT_YOUR_LISTING:'الترويج متاح لصاحب الإعلان فقط.',
-    NOT_YOUR_PAYMENT:'هذه الدفعة لمستخدم آخر.',
     LISTING_NOT_FOUND:'هذا الإعلان غير موجود.',
-    PAYMENT_NOT_FOUND:'بي لا يعرف هذه الدفعة.',
-    LISTING_NOT_ACTIVE:'الإعلان غير مفعّل حالياً.',
-    PAYMENT_IN_USE:'هذه الدفعة مرتبطة بإعلان آخر.',
-    PAYMENT_CANCELLED:'تم إلغاء الدفعة.',
-    PAYMENT_STATE:'حالة الدفعة لا تسمح بالإكمال.',
-    PI_PAYMENT_BAD_RESPONSE:'رد غير متوقع من بي.',
-    PI_UNREACHABLE:'تعذر الوصول إلى بي، حاول بعد قليل.',
-    PI_APPROVE_FAILED:'رفض بي الموافقة على الدفعة.',
-    PI_COMPLETE_FAILED:'رفض بي إكمال الدفعة.',
-    SERVER_ERROR:'خطأ في الخادم، حاول مرة أخرى.'
+    NOT_YOUR_LISTING:'العملية دي متاحة لصاحب الإعلان فقط.',
+    NOT_A_SALE:'التبنّي مجاني ومفيش عليه رسوم.',
+    PRICE_REQUIRED:'السعر لازم يكون أكبر من صفر.',
+    LISTING_NOT_ACTIVE:'الإعلان مش نشط، مش هينفع دلوقتي.',
+    ALREADY_SOLD:'الإعلان ده اتباع خلاص.',
+    PAYMENT_REQUIRED:'لم يتم إرسال رقم الدفعة.',
+    AMOUNT_MISMATCH:'قيمة الدفعة مش مطابقة للرسوم.',
+    METADATA_MISMATCH:'الدفعة دي مش للعملية دي.',
+    NOT_YOUR_PAYMENT:'الدفعة دي لمستخدم آخر.',
+    PAYMENT_NOT_FOUND:'بي مايعرفش الدفعة دي.',
+    PAYMENT_CANCELLED:'الدفعة اتلغت.',
+    PAYMENT_STATE:'حالة الدفعة مش بتسمح بالإكمال.',
+    PAYMENT_IN_USE:'الدفعة دي مرتبطة بإعلان آخر.',
+    PI_APPROVE_FAILED:'بي رفض الموافقة على الدفعة.',
+    PI_COMPLETE_FAILED:'بي رفض إكمال الدفعة.',
+    PI_UNREACHABLE:'تعذر الوصول إلى بي، حاول بعد شوية.',
+    PI_TOKEN_INVALID:'سجّل الدخول بـ Pi من جديد.',
+    PI_TOKEN_REQUIRED:'سجّل الدخول بـ Pi من جديد.',
+    TOO_FAST:'استنى لحظة وجرّب تاني.'
   };
   if(code&&M[code])return M[code];
-  return L('حصلت مشكلة والترويج ماتفعّلش. جرّب تاني.','Something went wrong and the boost was not applied. Try again.');
+  return L('حصلت مشكلة والرسوم ماتحصّلتش. الإعلان زي ما هو.','Something went wrong and the fee was not collected. The listing is unchanged.');
+}
+function payStepText(){
+  const c=payCopy();
+  if(PAY.step==='approve')return c.stepApprove;
+  if(PAY.step==='complete')return c.stepComplete;
+  return c.stepCreate;
 }
 
-function boostClearTimer(){ if(BOOST.timer){clearTimeout(BOOST.timer);BOOST.timer=0} }
-
-function boostFail(code,retry){
-  boostClearTimer();
-  BOOST.busy='';BOOST.step='';BOOST.code=code||'';
-  BOOST.retry=retry||'';
-  BOOST.err=boostErrorLine(code);
-  go();
+/* step 1: what the server says this costs */
+function loadBuyers(id){
+  zapi('sale-buyers',{p_listing_id:id})
+    .then(function(j){PAY.buyers=(j&&j.buyers)||[];go()})
+    .catch(function(){PAY.buyers=[];go()});
+}
+function payOwe(){
+  PAY.state='owe';PAY.err='';go();
+  zapi('update',{p_id:PAY.id,p_status:'sold',p_buyer_id:PAY.buyer||''})
+    .then(function(j){PAY.owed=true;PAY.doneFee=(j&&j.fee_pi)||0;PAY.state='done';mineLoad(true);go()})
+    .catch(function(e){PAY.state='ready';PAY.err=payLine(String((e&&e.code)||''));go()});
+}
+function payAct(suf){return (PAY.kind==='settle'?'fee-settle':PAY.kind)+'-'+suf}
+function payQuote(){
+  zapi(payAct('quote'),{p_listing_id:PAY.id})
+    .then(function(j){PAY.q=j||null;if(PAY.q&&!PAY.q.price_pi&&PAY.q.sale_price_pi)PAY.q.price_pi=PAY.q.sale_price_pi;PAY.state='ready';PAY.err='';PAY.code='';go()})
+    .catch(function(e){PAY.state='err';PAY.code=String((e&&e.code)||'');PAY.err=payLine(PAY.code);go()});
 }
 
-/* step 1: the payment itself */
-function boostStart(id){
-  if(BOOST.busy)return;
-  const it=(MY.items||[]).find(x=>String(x.id)===String(id));
-  if(!it)return;
-  if(!(window.Pi&&window.Pi.createPayment)){openSheet('needpi');return}
-  BOOST.busy=id;BOOST.listingId=String(id);BOOST.step='create';
-  BOOST.err='';BOOST.code='';BOOST.pid='';BOOST.txid='';BOOST.retry='';
-  go();
-  BOOST.timer=setTimeout(function(){
-    if(BOOST.busy)boostFail('', 'start');
+/* step 2: open the payment sheet with the server's number */
+function payConfirm(){
+  if(PAY.state!=='ready')return;
+  const q=PAY.q;
+  if(!q||!(Number(q.fee_pi)>0)){PAY.state='err';PAY.err=payLine('AMOUNT_MISMATCH');go();return}
+  if(!(window.Pi&&window.Pi.createPayment)){openSheet('needpay');return}
+  PAY.state='creating';PAY.step='create';PAY.err='';PAY.code='';PAY.pid='';PAY.txid='';go();
+  PAY.timer=setTimeout(function(){
+    if(PAY.state==='creating'||PAY.state==='approve'||PAY.state==='complete')payFail('','start');
   },120000);
   let ok=true;
   try{
-    window.Pi.createPayment({amount:5,memo:'Boost 7 days',metadata:{listing_id:String(id)}},{
-      onReadyForServerApproval:function(pid){ boostApprove(pid); },
-      onReadyForServerCompletion:function(pid,txid){ boostComplete(pid,txid); },
-      onCancel:function(){ boostCancel(); },
-      onError:function(err){ boostSdkError(err); }
+    window.Pi.createPayment({
+      amount:Number(q.fee_pi),
+      memo:String(q.memo||'ZOOX fee'),
+      metadata:{kind:(PAY.kind==='feature'?'feature':'sale_fee'),listing_id:String(q.listing_id),fee_pct:Number(q.fee_pct)||0}
+    },{
+      onReadyForServerApproval:function(pid){payApprove(pid)},
+      onReadyForServerCompletion:function(pid,txid){payComplete(pid,txid)},
+      onCancel:function(){payCancel()},
+      onError:function(err){paySdkError(err)}
     });
-  }catch(e){ ok=false; }
-  if(!ok)boostFail('', 'start');
+  }catch(e){ok=false}
+  if(!ok)payFail('','start');
 }
 
-/* step 2: tell the server which payment, for which listing */
-function boostApprove(pid){
+/* step 3: the server checks the live payment, then approves it */
+function payApprove(pid){
   const p=String(pid||'');
-  if(!p){boostFail('PAYMENT_REQUIRED','start');return}
-  BOOST.pid=p;BOOST.step='approve';go();
-  zapi('boost-approve',{p_listing_id:BOOST.listingId,p_payment_id:p})
-    .then(function(j){
-      BOOST.step='approved';
-      if(j&&j.already)BOOST.step='approved';
-      go();
-    })
-    .catch(function(e){
-      const c=String((e&&e.code)||(e&&e.message)||'');
-      boostFail(c,'approve');
-    });
+  if(!p){payFail('PAYMENT_REQUIRED','start');return}
+  PAY.pid=p;PAY.step='approve';PAY.state='approve';go();
+  zapi(payAct('approve'),PAY.kind==='sale'?{p_listing_id:PAY.id,p_payment_id:p,p_buyer_id:PAY.buyer||''}:{p_listing_id:PAY.id,p_payment_id:p})
+    .then(function(){PAY.step='approve';go()})
+    .catch(function(e){payFail(String((e&&e.code)||''),'approve')});
 }
 
-/* step 4: the SDK handed back a txid, finish it */
-function boostComplete(pid,txid){
-  const p=String(pid||BOOST.pid||'');
+/* step 4: the seller signed, the server completes and records the fee */
+function payComplete(pid,txid){
+  const p=String(pid||PAY.pid||'');
   const x=String(txid||'');
-  if(!p){boostFail('PAYMENT_REQUIRED','start');return}
-  if(!x){boostFail('TXID_REQUIRED','complete');return}
-  BOOST.pid=p;BOOST.txid=x;BOOST.step='complete';go();
-  zapi('boost-complete',{p_payment_id:p,p_txid:x})
+  if(!p){payFail('PAYMENT_REQUIRED','start');return}
+  if(!x){payFail('TXID_REQUIRED','complete');return}
+  PAY.pid=p;PAY.txid=x;PAY.step='complete';PAY.state='complete';go();
+  zapi(payAct('complete'),{p_listing_id:PAY.id,p_payment_id:p,p_txid:x})
     .then(function(j){
-      boostClearTimer();
-      const until=String((j&&j.boosted_until)||'');
-      const id=BOOST.listingId;
-      BOOST.busy='';BOOST.step='';BOOST.err='';BOOST.code='';BOOST.retry='';
-      if(until){
-        const it=(MY.items||[]).find(y=>String(y.id)===String(id));
-        if(it)it.boosted_until=until;
-        toast(L('الترويج شغال لحد '+boostDate(until),'The boost is live until '+boostDate(until)));
+      payClearTimer();
+      PAY.state='done';PAY.step='';PAY.err='';PAY.code='';
+      PAY.doneFee=(j&&j.fee_pi)||(PAY.q&&PAY.q.fee_pi)||0;
+      PAY.doneUntil=(j&&j.featured_until)||'';
+      if(PAY.kind==='feature'){
+        const it=(MY.items||[]).find(function(y){return String(y.id)===PAY.id});
+        if(it&&PAY.doneUntil)it.boosted_until=PAY.doneUntil;
+        toast(L('الإعلان بقى مميز لحد '+featDate(PAY.doneUntil),'The listing is featured until '+featDate(PAY.doneUntil)));
+      }else if(PAY.kind==='settle'){
+        toast(t('settle_paid'));
+      }else{
+        toast(L('اتعلّم إنه اتباع، والرسوم '+payPlain(PAY.doneFee)+' باي اتحصلت.',
+                'Marked as sold, and the '+payPlain(PAY.doneFee)+' Pi fee was collected.'));
       }
-      go();
+      mineLoad(true);go();
     })
     .catch(function(e){
-      boostClearTimer();
-      BOOST.busy='';BOOST.step='';
-      BOOST.code=String((e&&e.code)||'');
-      BOOST.retry='complete';
-      BOOST.err=L('الدفع اتوافق بس الترويج ماتفعّلش. جرّب تكمّل من نفس الإعلان.',
-                  'The payment was approved but the boost was not applied. Try again to finish it.');
+      payClearTimer();
+      PAY.state='half';PAY.step='';
+      PAY.code=String((e&&e.code)||'');
+      PAY.err=payLine(PAY.code);
       go();
     });
 }
 
-function boostCancel(){
-  boostClearTimer();
-  BOOST.busy='';BOOST.step='';BOOST.err='';BOOST.code='';BOOST.retry='';
-  toast(L('مفيش حاجة اتخصمت.','Nothing was charged.'));
+/* the seller closed the payment sheet: nothing was charged */
+function payCancel(){
+  payClearTimer();
+  const pid=PAY.pid;
+  const c=payCopy();
+  PAY.state='ready';PAY.step='';PAY.err='';PAY.code='';PAY.pid='';PAY.txid='';
+  toast(c.cancel);
+  go();
+  if(pid&&PAY.kind!=='settle')zapi(PAY.kind+'-abandon',{p_payment_id:pid}).catch(function(){});
+}
+function paySdkError(err){
+  payFail(String((err&&(err.code||err.message))||''),'start');
+}
+function payFail(code,retry){
+  payClearTimer();
+  PAY.state='ready';PAY.step='';
+  PAY.code=code||'';
+  PAY.err=payLine(PAY.code);
+  PAY.retry=retry||'';
   go();
 }
-
-function boostSdkError(err){
-  const c=String((err&&(err.code||err.message))||'');
-  boostFail(c,'start');
+/* a retry never starts a second payment once one was created */
+function payRetry(){
+  const c=payCopy();
+  if(PAY.state==='half'&&PAY.pid&&PAY.txid){
+    PAY.state='complete';PAY.err='';go();
+    payComplete(PAY.pid,PAY.txid);
+    return;
+  }
+  if(PAY.state==='err'){PAY.state='quote';PAY.err='';go();return}
+  PAY.err='';PAY.code='';
+  if(PAY.pid&&PAY.retry==='approve'){payApprove(PAY.pid);return}
+  if(PAY.pid&&PAY.txid&&PAY.retry==='complete'){payComplete(PAY.pid,PAY.txid);return}
+  PAY.pid='';PAY.txid='';PAY.retry='';
+  payConfirm();
 }
 
-/* retry never starts a second payment unless no payment was ever created */
-function boostRetry(){
-  if(BOOST.retry==='approve'&&BOOST.pid){BOOST.err='';boostApprove(BOOST.pid);return}
-  if(BOOST.retry==='complete'&&BOOST.pid&&BOOST.txid){BOOST.err='';boostComplete(BOOST.pid,BOOST.txid);return}
-  const id=BOOST.listingId;
-  BOOST.err='';BOOST.retry='';
-  boostStart(id);
+function payFeeCard(q,c){
+  const feeS=payPz(q&&q.fee_pi),priceS=payPz(q&&q.price_pi);
+  let rows='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;font-size:11px;color:var(--mut)"><span>'+esc(c.priceLbl)+'</span><b style="color:var(--ink);font-size:14px">'+priceS+'</b></div>';
+  rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:11px;color:var(--mut)"><span>'+esc(c.feeLbl)+'</span><b style="color:var(--accent);font-size:15px">'+feeS+'</b></div>';
+  if(c.days)rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)"><span>'+esc(t('feat_days_l'))+'</span><b style="color:var(--ink)">'+esc(t('feat_days',{n:String((q&&q.days)||30)}))+'</b></div>';
+  rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;border-top:1.5px solid var(--line2);background:transparent;font-size:13px;color:var(--ink)"><b style="font-weight:600">'+esc(c.totalLbl)+'</b><b style="color:var(--brand);font-size:21px;font-weight:800">'+feeS+'</b></div>';
+  return '<div style="margin-top:14px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;background:transparent;box-shadow:none">'+rows+'</div>';
 }
+
+function payScreen(kind,id){
+  const c=payCopy();
+  const sid=String(id||'');
+  const it=(MY.items||[]).find(x=>String(x.id)===sid);
+  let h=phead('#/my',c.title);
+  if(MY.state==='idle'||MY.state==='loading'){
+    if(MY.state==='idle')mineLoad();
+    h+='<div style="padding:30px 0;text-align:center;color:var(--mut);font-size:13px"><span class="spin"></span> '+esc(t('my_loading'))+'</div>';
+    return [h,'v'];
+  }
+  if(MY.state==='err'){
+    h+=emptyState('info',t('mine_err'),'','<button class="btn g" data-mine-retry>'+esc(t('retry'))+'</button>');
+    return [h,'v'];
+  }
+  if(!it){
+    h+=emptyState('info',t('gone_t'),'','<button class="btn g" data-go="#/my">'+esc(c.back)+'</button>');
+    return [h,'v'];
+  }
+  if(PAY.id!==sid||PAY.kind!==kind){payReset(kind,sid);PAY.state='quote'}
+  const own=(it.images&&it.images[0])?imgUrl(it.images[0]):'';
+  h+='<div class="wrap" style="padding-top:10px">'+
+    '<div class="review" style="margin-top:0"><div class="ph'+(own?'':' empty')+'">'+
+      (own?'<img src="'+own+'" alt="">':'<span>'+ic('camera')+'</span>')+
+    '</div><div class="bd"><b>'+esc(it.title||'—')+'</b>'+
+      '<div class="kv"><span>'+esc(t('f_price'))+'</span><b>'+(it.kind==='adoption'?esc(t('adopt_badge')):(Number(it.price_pi)>0?pz(it.price_pi):esc(t('price_unset'))))+'</b></div>'+
+      '<div class="kv"><span>'+esc(t('sale_state_l'))+'</span><b>'+stChip(it.status)+'</b></div>'+
+    '</div></div>';
+
+  if(PAY.state==='quote'||PAY.state==='quoting'){
+    if(PAY.state==='quote'){PAY.state='quoting';payQuote()}
+    h+='<div style="padding:30px 0;text-align:center;color:var(--mut);font-size:13px"><span class="spin"></span> '+esc(c.stepCreate)+'</div></div><div class="gap"></div>';
+    return [h,'v'];
+  }
+  if(PAY.state==='err'){
+    h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(c.quoteFail)+'</b>'+esc(PAY.err||'')+'</div></div>'+
+      '<div style="padding-top:16px"><button class="btn w g" data-pay-quote-retry="1">'+esc(t('sale_retry'))+'</button></div></div><div class="gap"></div>';
+    return [h,'v'];
+  }
+  if(PAY.state==='done'){
+    const doneT=PAY.owed?t('owed_done_t'):c.doneT, doneB=PAY.owed?t('owed_done_b'):c.doneB;
+    h+='<div style="margin-top:14px;border:1px solid var(--mint2);background:var(--mint);border-radius:18px;padding:16px">'+
+      '<div style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink)">'+ic('check')+esc(doneT)+'</div>'+
+      '<div style="margin-top:8px;font-size:13px;line-height:1.8;color:var(--ink2)">'+esc(doneB)+'</div>'+
+      '<div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)"><span>'+esc(c.feeLbl)+'</span><b style="color:var(--ink);font-size:15px">'+payPz(PAY.doneFee)+'</b></div>'+
+      (PAY.kind==='feature'&&PAY.doneUntil?'<div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2)"><span>'+esc(t('feat_days_l'))+'</span><b style="color:var(--ink)">'+esc(t('feat_until',{d:featDate(PAY.doneUntil)}))+'</b></div>':'')+
+    '</div>'+
+    '<div style="padding-top:16px"><button class="btn w g" data-go="#/my">'+esc(c.back)+'</button></div></div><div class="gap"></div>';
+    return [h,'v'];
+  }
+
+  const q=PAY.q||{};
+  if(PAY.kind==='sale'){
+    h+='<div class="wrap" style="padding-top:12px"><div class="sh-lbl">'+esc(t('buyer_pick'))+'</div>';
+    if(PAY.buyers===null){loadBuyers(sid);h+='<div class="sub">'+esc(t('working'))+'</div>'}
+    else if(!PAY.buyers.length){h+='<div class="sub">'+esc(t('buyer_none'))+'</div>'}
+    else{
+      const noneOn=!PAY.buyer;
+      h+='<button class="setrow '+(noneOn?'on':'')+'" data-pay-buyer=""><span class="ft"><b>'+esc(t('buyer_skip'))+(noneOn?ic('check','i xs'):'')+'</b></span></button>';
+      h+=PAY.buyers.map(function(b){return '<button class="setrow '+(PAY.buyer===b.id?'on':'')+'" data-pay-buyer="'+esc(b.id)+'"><span class="ft"><b>'+esc(b.name||t('buyer_unnamed'))+(PAY.buyer===b.id?ic('check','i xs'):'')+'</b></span></button>'}).join('');
+    }
+    h+='</div>';
+  }
+  h+=payFeeCard(q,c);
+  const busy=(PAY.state!=='ready');
+  if(PAY.state==='half'){
+    h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(c.half)+'</b>'+esc(PAY.err||'')+'</div></div>'+
+      '<div style="padding-top:16px"><button class="btn w g" data-pay-retry="1">'+esc(t('sale_retry'))+'</button></div>';
+  }else if(busy){
+    h+='<div style="padding-top:16px"><button class="btn w" disabled><span class="spin sm"></span>'+esc(payStepText())+'</button></div>';
+  }else{
+    if(PAY.err)h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(PAY.err)+'</b></div></div>';
+    if(PAY.kind==='sale'&&!(window.Pi&&window.Pi.createPayment)){
+      h+='<div style="padding-top:16px"><button class="btn w o" data-pay-owe="1">'+ic('check')+esc(t('owe_cta'))+'</button></div>';
+    }else{
+      h+='<div style="padding-top:16px"><button class="btn w" data-pay-go="'+esc(sid)+'">'+ic('check')+esc(c.confirm)+'</button></div>';
+    }
+  }
+  if(PAY.kind==='feature'&&q&&q.featured_until)h+='<div class="reqnote" style="margin-top:12px">'+ic('bolt')+'<div><b>'+esc(t('feat_until_note',{d:featDate(q.featured_until)}))+'</b></div></div>';
+  const oweNow=(PAY.kind==='sale'&&!(window.Pi&&window.Pi.createPayment));
+  h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(oweNow?t('owe_note_t'):c.noteT)+'</b>'+esc(oweNow?t('owe_note_b'):c.noteB)+'</div></div>';
+  h+='</div><div class="gap"></div>';
+  return [h,'v'];
+}
+function screenSold(id){return payScreen('sale',id)}
+function screenSettle(id){return payScreen('settle',id)}
+function screenFeature(id){return payScreen('feature',id)}
 </script>
+
+
 <script>
 /* ============================================================
    SHEETS
@@ -2237,6 +2947,47 @@ function closeSheet(){
 addEventListener('popstate',function(){
   if(SHEET){SHEET='';SSTEP='';const el=$('#sheet');if(el){el.className='';el.innerHTML=''}}
 });
+
+/* ---- saved searches ---- */
+let SRCH={state:'idle',items:[]};
+function srchLoad(force){
+  if(!CFG.SIGNED_IN)return;
+  if(!force&&(SRCH.state==='loading'||SRCH.state==='ready'))return;
+  SRCH={state:'loading',items:SRCH.items};
+  zapi('search-list').then(function(j){SRCH={state:'ready',items:(j&&j.searches)||[]};go()}).catch(function(){SRCH={state:'err',items:[]};go()});
+}
+function srchLabel(){
+  const t1=CATS.filter(function(c){return c.k===FILTER.type})[0];
+  const parts=[];
+  parts.push(t1?(LANG==='ar'?t1.ar:t1.en):t('any'));
+  if(FILTER.kind)parts.push(FILTER.kind==='sale'?t('sale'):t('adoption'));
+  parts.push(cityName());
+  if(FILTER.max)parts.push('≤ '+String(FILTER.max)+' π');
+  return parts.join(' · ');
+}
+function srchSave(){
+  const q={type:FILTER.type||'',kind:FILTER.kind||'',city:(FILTER.city&&FILTER.city.name)||''};
+  if(FILTER.type==='all')q.type='';
+  zapi('search-save',{p_query:q,p_label:srchLabel()})
+    .then(function(){toast(t('srch_saved'));srchLoad(true)})
+    .catch(function(e){toast(payLine(String((e&&e.code)||''))||t('srch_fail'))});
+}
+function srchDel(id){
+  zapi('search-delete',{p_search_id:id}).then(function(){toast(t('srch_del'));srchLoad(true)}).catch(function(){toast(t('srch_fail'))});
+}
+function srchHTML(){
+  if(!CFG.SIGNED_IN)return '';
+  if(SRCH.state==='idle'){srchLoad();return ''}
+  const it=SRCH.items||[];
+  let h='<div class="sh-lbl">'+esc(t('srch_t'))+'</div>';
+  if(!it.length)h+='<div class="hint">'+esc(t('srch_none'))+'</div>';
+  h+=it.map(function(s){
+    return '<div class="row" style="border-top:1px solid var(--line)"><span class="ft"><b>'+esc(s.label||'—')+'</b></span>'+
+      '<button class="x" style="width:28px;height:28px" data-search-del="'+esc(s.id)+'" aria-label="'+esc(t('del_yes'))+'">'+ic('x')+'</button></div>';
+  }).join('');
+  h+='<div style="padding:8px 0 4px"><button class="btn sm" data-search-save="1">'+esc(t('srch_save'))+'</button></div>';
+  return h;
+}
 function renderSheet(){
   const el=$('#sheet');if(!el)return;
   if(!SHEET){closeSheet();return}
@@ -2248,30 +2999,30 @@ function sheetHTML(){
   if(SHEET==='sort'){
     const opts=[['new',t('sort_new')],['cheap',t('sort_cheap')],['exp',t('sort_exp')],['near',t('sort_near')]];
     return shHead(t('sort'))+'<div class="sh-bd">'+opts.map(o=>
-      '<button class="setrow '+(FILTER.sort===o[0]?'on':'')+'" data-sort="'+o[0]+'"><span class="ft"><b>'+esc(o[1])+'</b></span>'+
-      (FILTER.sort===o[0]?ic('check','i go'):'')+'</button>').join('')+'</div>';
+      '<button class="setrow '+(FILTER.sort===o[0]?'on':'')+'" data-sort="'+o[0]+'"><span class="ft"><b>'+esc(o[1])+(FILTER.sort===o[0]?ic('check','i xs'):'')+'</b></span></button>').join('')+'</div>';
   }
   if(SHEET==='filters'){
     const types=CATS.map(c=>'<button class="chip '+(FILTER.type===c.k?'on':'')+'" data-f-type="'+c.k+'">'+esc(LANG==='ar'?c.ar:c.en)+'</button>').join('');
     return shHead(t('filters'))+'<div class="sh-bd">'+
       '<div class="sh-lbl">'+esc(t('f_type'))+'</div><div class="toggles">'+types+'</div>'+
-      '<div class="sh-lbl">'+esc(t('f_kind'))+'</div><div class="seg">'+
-        '<button class="'+(FILTER.kind===''?'on':'')+'" data-f-kind="">'+esc(t('any'))+'</button>'+
-        '<button class="'+(FILTER.kind==='sale'?'on':'')+'" data-f-kind="sale">'+esc(t('sale'))+'</button>'+
-        '<button class="'+(FILTER.kind==='adopt'?'on':'')+'" data-f-kind="adopt">'+esc(t('adoption'))+'</button></div>'+
-      '<div class="sh-lbl">'+esc(t('f_sex'))+'</div><div class="seg">'+
-        '<button class="'+(FILTER.sex===''?'on':'')+'" data-f-sex="">'+esc(t('any'))+'</button>'+
-        '<button class="'+(FILTER.sex==='male'?'on':'')+'" data-f-sex="male">'+esc(t('male'))+'</button>'+
-        '<button class="'+(FILTER.sex==='female'?'on':'')+'" data-f-sex="female">'+esc(t('female'))+'</button></div>'+
-      '<div class="sh-lbl">'+esc(t('f_vax'))+'</div><div class="seg">'+
-        '<button class="'+(FILTER.vax===''?'on':'')+'" data-f-vax="">'+esc(t('any'))+'</button>'+
-        '<button class="'+(FILTER.vax==='true'?'on':'')+'" data-f-vax="true">'+esc(t('yes'))+'</button>'+
-        '<button class="'+(FILTER.vax==='false'?'on':'')+'" data-f-vax="false">'+esc(t('no'))+'</button></div>'+
+      '<div class="sh-lbl">'+esc(t('f_kind'))+'</div><div class="toggles">'+
+        '<button class="chip'+(FILTER.kind===''?' on':'')+'" data-f-kind="">'+esc(t('any'))+'</button>'+
+        '<button class="chip'+(FILTER.kind==='sale'?' on':'')+'" data-f-kind="sale">'+esc(t('sale'))+'</button>'+
+        '<button class="chip'+(FILTER.kind==='adopt'?' on':'')+'" data-f-kind="adopt">'+esc(t('adoption'))+'</button></div>'+
+      '<div class="sh-lbl">'+esc(t('f_sex'))+'</div><div class="toggles">'+
+        '<button class="chip'+(FILTER.sex===''?' on':'')+'" data-f-sex="">'+esc(t('any'))+'</button>'+
+        '<button class="chip'+(FILTER.sex==='male'?' on':'')+'" data-f-sex="male">'+esc(t('male'))+'</button>'+
+        '<button class="chip'+(FILTER.sex==='female'?' on':'')+'" data-f-sex="female">'+esc(t('female'))+'</button></div>'+
+      '<div class="sh-lbl">'+esc(t('f_vax'))+'</div><div class="toggles">'+
+        '<button class="chip'+(FILTER.vax===''?' on':'')+'" data-f-vax="">'+esc(t('any'))+'</button>'+
+        '<button class="chip'+(FILTER.vax==='true'?' on':'')+'" data-f-vax="true">'+esc(t('yes'))+'</button>'+
+        '<button class="chip'+(FILTER.vax==='false'?' on':'')+'" data-f-vax="false">'+esc(t('no'))+'</button></div>'+
       '<div class="sh-lbl">'+esc(t('f_price'))+'</div><div style="display:flex;gap:10px">'+
         '<input class="inp" id="f-min" type="number" inputmode="numeric" placeholder="'+esc(t('price_from'))+'" value="'+esc(FILTER.min)+'">'+
         '<input class="inp" id="f-max" type="number" inputmode="numeric" placeholder="'+esc(t('price_to'))+'" value="'+esc(FILTER.max)+'"></div>'+
       '<div class="sh-lbl">'+esc(t('f_city'))+'</div>'+
         '<button class="setrow" data-sheet="loc"><span class="ic">'+ic('pin')+'</span><span class="ft"><b>'+esc(cityName())+'</b></span>'+ic('back','i go')+'</button>'+
+      srchHTML()+
       '<div style="display:flex;gap:10px;margin-top:16px">'+
         '<button class="btn o" data-clear-filters style="flex:none">'+esc(t('clear'))+'</button>'+
         '<button class="btn g" data-apply-filters style="flex:1">'+esc(t('apply'))+'</button></div></div>';
@@ -2279,8 +3030,7 @@ function sheetHTML(){
   if(SHEET==='loc'){
     return shHead(t('set_city'))+'<div class="sh-bd">'+
       CITIES.map(c=>'<button class="setrow '+(CITY===c.k?'on':'')+'" data-city="'+c.k+'">'+
-        '<span class="ic">'+ic('pin')+'</span><span class="ft"><b>'+esc(LANG==='ar'?c.ar:c.k)+'</b></span>'+
-        (CITY===c.k?ic('check','i go'):'')+'</button>').join('')+'</div>';
+        '<span class="ic">'+ic('pin')+'</span><span class="ft"><b>'+esc(LANG==='ar'?c.ar:c.k)+(CITY===c.k?ic('check','i xs'):'')+'</b></span></button>').join('')+'</div>';
   }
   if(SHEET==='contact'){
     const p=byId(SSTEP)||{};
@@ -2293,6 +3043,25 @@ function sheetHTML(){
       (CFG.SIGNED_IN?'':'<button class="btn w g" style="margin-top:12px" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button>')+
       '<button class="btn w o" style="margin-top:10px" data-share="'+(p.id||'')+'">'+ic('share')+esc(t('share'))+'</button>'+
       '<div style="height:6px"></div></div>';
+  }
+  if(SHEET==='report'){
+    const T=REPORT_T||{};
+    return shHead(t('report_t'))+'<div class="sh-bd">'+
+      '<div class="sh-lbl">'+esc(t('report_why'))+'</div>'+
+      REPORT_REASONS.map(function(r){
+        const on=REPORT_REASON===r[0];
+        return '<button class="setrow '+(on?'on':'')+'" data-reason="'+r[0]+'"><span class="ft"><b>'+esc(t(r[1]))+(on?ic('check','i xs'):'')+'</b></span></button>';
+      }).join('')+
+      '<div class="sh-lbl" style="margin-top:10px">'+esc(t('report_note'))+'</div>'+
+      '<input class="inp" id="rep-note" maxlength="500" value="'+esc(REPORT_NOTE||'')+'" oninput="zRepNote(this.value)">'+
+      '<button class="btn w o" style="margin-top:12px" data-report-send>'+esc(t('report_send'))+'</button>'+
+      '<div style="height:4px"></div></div>';
+  }
+  if(SHEET==='needpay'){
+    return shHead(t('needpay_t'))+'<div class="sh-bd">'+
+      '<p class="sub">'+esc(t('needpay_b'))+'</p>'+
+      '<button class="btn w g" style="margin-top:12px" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button>'+
+      '<div style="height:4px"></div></div>';
   }
   if(SHEET==='needpi'){
     const link=draftLink();
@@ -2322,9 +3091,9 @@ function sheetHTML(){
    ============================================================ */
 const ROUTES={
   '/':screenHome,'/browse':screenBrowse,'/adopt':screenAdopt,'/saved':screenSaved,
-  '/my':screenMy,'/notifs':screenNotifs,'/me':screenMe,'/settings':screenSettings,
+  '/my':screenMy,'/notifs':screenNotifs,'/me':screenMe,'/settings':screenSettings,'/reports':screenReports,
   '/about':screenAbout,'/terms':()=>screenLegal('terms'),'/privacy':()=>screenLegal('privacy'),
-  '/sell':screenSell,'/msgs':screenMsgs,'/chat/':screenChat,'/pet/':screenPet,'/seller/':screenSeller,'/del/':screenDel,'/account':screenAccount
+  '/sell':screenSell,'/msgs':screenMsgs,'/chat/':screenChat,'/pet/':screenPet,'/seller/':screenSeller,'/del/':screenDel,'/sold/':screenSold,'/feature/':screenFeature,'/settle/':screenSettle,'/account':screenAccount
 };
 function navHTML(active){
   const items=[['#/','home',t('nav_home'),'h'],['#/browse','compass',t('nav_browse'),'b'],
@@ -2343,7 +3112,10 @@ function previewStrip(path){
     '<button data-hide-preview>'+esc(t('preview_strip_btn'))+'</button></div>';
 }
 const SCROLL={};
+function zImgFail(im){try{im.style.display='none';var q=im.parentNode;if(q)q.classList.add('empty')}catch(e){}}
+function zImgFix(){try{var a=document.querySelectorAll('img:not([data-fb])');for(var i=0;i<a.length;i++){(function(im){im.setAttribute('data-fb','1');im.onerror=function(){zImgFail(im)};if(im.complete&&im.naturalWidth===0)zImgFail(im)})(a[i])}}catch(e){}}
 function go(){
+  setTimeout(zImgFix,0);
   const raw=(location.hash||'#/').slice(1);
   const path=raw.split('?')[0];
   const key=Object.keys(ROUTES).filter(k=>k!=='/'&&k.endsWith('/')).find(k=>path.startsWith(k));
@@ -2355,7 +3127,10 @@ function go(){
   const sc=$('#screen');
   if(prev&&sc)SCROLL[prev]=sc.scrollTop;
   $('#screen').innerHTML=out[0];
-  $('#navhost').innerHTML=out[1]?navHTML(out[1]):'';
+  var nk=out[1];
+  var pth=String(location.hash||'').replace(/^#/,'');
+  if(/^\/(my|account|del|sold|settle|feature|edit)/.test(pth))nk='m';
+  $('#navhost').innerHTML=nk?navHTML(nk):'';
   $('#screen').scrollTop=SCROLL[path]||0;
   window._zpath=path;
   const names={'/':t('nav_home'),'/browse':t('browse_t'),'/sell':t('sell_t'),'/saved':t('saved_t'),'/me':t('me_t')};
@@ -2377,6 +3152,32 @@ document.addEventListener('click',e=>{
   const tgt=e.target;
   const fav=tgt.closest('[data-fav]');
   if(fav){e.preventDefault();e.stopPropagation();toggleFav(fav.getAttribute('data-fav'));return}
+  const pbEl=tgt.closest('[data-pay-buyer]');
+  if(pbEl){e.preventDefault();PAY.buyer=String(pbEl.getAttribute('data-pay-buyer')||'');go();return}
+  if(tgt.closest('[data-pay-owe]')){e.preventDefault();payOwe();return}
+  const rcEl=tgt.closest('[data-receipt]');
+  if(rcEl){e.preventDefault();const rid=String(rcEl.getAttribute('data-receipt')||'');zapi('sale-confirm-receipt',{p_listing_id:rid}).then(function(){toast(t('receipt_ok'));go()}).catch(function(){toast(t('receipt_fail'))});return}
+  const rstarEl=tgt.closest('[data-rate-star]');
+  if(rstarEl){e.preventDefault();RATE.stars=Number(rstarEl.getAttribute('data-rate-star'))||0;go();return}
+  const rsendEl=tgt.closest('[data-rate-send]');
+  if(rsendEl){e.preventDefault();rateSend(String(rsendEl.getAttribute('data-rate-send')||''));return}
+  if(tgt.closest('[data-search-save]')){e.preventDefault();srchSave();return}
+  const sdEl=tgt.closest('[data-search-del]');
+  if(sdEl){e.preventDefault();srchDel(String(sdEl.getAttribute('data-search-del')||''));return}
+  const osEl=tgt.closest('[data-offer-send]');
+  if(osEl){e.preventDefault();ofrSend(String(osEl.getAttribute('data-offer-send')||''));return}
+  const orEl=tgt.closest('[data-offer-resp]');
+  if(orEl){e.preventDefault();const q=String(orEl.getAttribute('data-offer-resp')||'').split('|');ofrRespond(q[0],q[1],q[2]);return}
+  const owEl=tgt.closest('[data-offer-wd]');
+  if(owEl){e.preventDefault();const q2=String(owEl.getAttribute('data-offer-wd')||'').split('|');ofrWithdraw(q2[0],q2[1]);return}
+  if(tgt.closest('[data-demo-cta]')){e.preventDefault();toast(L('ده إعلان معاينة، مش إعلان حقيقي.','This is a sample listing, not a real one.'));return}
+  const rpEl=tgt.closest('[data-report]');
+  if(rpEl){e.preventDefault();e.stopPropagation();const v=String(rpEl.getAttribute('data-report')||'').split('|');openReport(v[0]||'',v[1]||'',v[2]||'');return}
+  const rsEl=tgt.closest('[data-reason]');
+  if(rsEl){e.preventDefault();REPORT_REASON=String(rsEl.getAttribute('data-reason')||'');renderSheet();return}
+  if(tgt.closest('[data-report-send]')){e.preventDefault();reportSend();return}
+  const raEl=tgt.closest('[data-report-act]');
+  if(raEl){e.preventDefault();reportAct(String(raEl.getAttribute('data-report-act')||''),String(raEl.getAttribute('data-decision')||''));return}
   const goEl=tgt.closest('[data-go]');
   if(goEl){e.preventDefault();location.hash=goEl.getAttribute('data-go');return}
   if(tgt.closest('[data-back]')){e.preventDefault();if(history.length>1)history.back();else location.hash='#/';return}
@@ -2393,8 +3194,6 @@ document.addEventListener('click',e=>{
   if(tgt.closest('[data-close]')){closeSheet();return}
   const lang=tgt.closest('[data-lang]');
   if(lang){setLang(lang.getAttribute('data-lang'));return}
-  const th=tgt.closest('[data-theme-btn]');
-  if(th){THEME=th.getAttribute('data-theme-btn');S_set('theme',THEME);applyTheme();go();return}
   if(tgt.closest('[data-add-photo]')){const inp=document.getElementById('photo-in');if(inp)inp.click();return}
   const rmp=tgt.closest('[data-rm-photo]');
   if(rmp){PHOTOS.splice(Number(rmp.getAttribute('data-rm-photo')),1);photosSave();go();return}
@@ -2423,14 +3222,15 @@ document.addEventListener('click',e=>{
   if(tgt.closest('[data-msg-send]')){msgSendNow();return}
   if(tgt.closest('[data-hide-preview]')){S_set('preview','0');toast(L('المعاينة اتقفلت','Preview off'));loadAll();return}
   if(tgt.closest('[data-toggle-preview]')){S_set('preview',previewOn()?'0':'1');loadAll();return}
-  const bBtn=tgt.closest('[data-boost]');
-  if(bBtn){boostStart(bBtn.getAttribute('data-boost'));return}
-  if(tgt.closest('[data-boost-retry]')){boostRetry();return}
   if(tgt.closest('[data-msg-more]')){if(MSG.conv&&MSG.conv.has_more){MSG.conv.state='ready';msgLoadConv(MSG.conv.listing,MSG.conv.other,MSG.conv.next_before)}return}
   if(tgt.closest('[data-msg-reload]')){MSG.threads='idle';MSG.conv=null;go();return}
   const edb=tgt.closest('[data-edit]');if(edb){startEdit(edb.getAttribute('data-edit'));return}
   const dlb=tgt.closest('[data-del]');if(dlb){location.hash='#/del/'+dlb.getAttribute('data-del');return}
-  const sdb=tgt.closest('[data-sold]');if(sdb){doSold(sdb.getAttribute('data-sold'));return}
+  const sdb=tgt.closest('[data-sold]');if(sdb){const s0=sdb.getAttribute('data-sold');payReset('sale',s0);location.hash='#/sold/'+s0;return}
+   const fbb=tgt.closest('[data-feature]');if(fbb){const f0=fbb.getAttribute('data-feature');payReset('feature',f0);location.hash='#/feature/'+f0;return}
+   const sgb=tgt.closest('[data-pay-go]');if(sgb){payConfirm();return}
+   if(tgt.closest('[data-pay-retry]')){payRetry();return}
+   if(tgt.closest('[data-pay-quote-retry]')){payReset(PAY.kind,PAY.id);PAY.state='quote';go();return}
   const dyb=tgt.closest('[data-del-yes]');if(dyb){doRemove(dyb.getAttribute('data-del-yes'));return}
   if(tgt.closest('[data-mine-retry]')){mineLoad(true);return}
   if(tgt.closest('[data-acc-retry]')){ACC={state:'idle',p:null,err:''};go();return}
@@ -2467,11 +3267,19 @@ document.addEventListener('click',e=>{
     return;
   }
 });
+const DFIELD={title:'title',breed:'breed',age:'ageM',desc:'desc',phone:'phone',price:'price'};
 document.addEventListener('input',e=>{
-  if(e.target&&e.target.id==='acc-name'){
+  const id=e.target&&e.target.id;
+  if(id==='acc-name'){
     const c=document.getElementById('acc-count');
     if(c)c.textContent=String(e.target.value.trim().length)+'/40';
   }
+  const k=id&&/^d-/.test(id)?DFIELD[id.slice(2)]:'';
+  if(k){DRAFT[k]=e.target.value;draftSave();if(k==='price'&&STEP===3)syncReview()}
+});
+document.addEventListener('focusout',e=>{
+  const id=e.target&&e.target.id;
+  if(id&&/^d-/.test(id)&&DFIELD[id.slice(2)]){readStep2();if(STEP===3)syncReview()}
 });
 document.addEventListener('change',e=>{
   if(e.target&&e.target.id==='photo-in'){addPhotos(e.target.files);e.target.value=''}
@@ -2656,13 +3464,18 @@ function publish(){
     fields.p_id=editing;
   }
   const photoSet=(PHOTOS||[]).slice(0,6);
+  if(!editing&&!photoSet.length){
+    BUSY=null;STEP=1;TRIED=1;PHOTONEED=1;PHOTOFAIL=0;draftSave();
+    toast(L('لازم صورة حقيقية واحدة على الأقل','Add at least one real photo'));
+    go();
+    return;
+  }
   BUSY='publish';
   if(photoSet.length)toast(L('بنرفع الصور…','Uploading photos…'));
+  PHOTOFAIL=0;PHOTONEED=0;
   uploadPhotos(photoSet,tok).then(function(up){
+    if(up.failed){BUSY=null;PHOTOFAIL=up.failed;draftSave();go();toast(t('photo_fail'));return}
     if(up.paths.length)fields.p_images=up.paths;
-    if(up.failed){
-      window.Z_PHOWARN=(photoSet.length-up.failed)+'/'+photoSet.length;
-    }
     const sending=Object.keys(fields).filter(function(k){return k!=='p_id'}).length>0;
     if(!sending){BUSY=null;toast(L('مفيش حاجة اتغيرت','Nothing changed yet'));return}
     if(!photoSet.length||up.paths.length)toast(editing?t('saving'):t('publishing'));
@@ -2672,9 +3485,8 @@ function publish(){
         DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;TRIED=0;
         PHOTOS=[];photosSave();
         try{LS.removeItem('zoox.draft')}catch(e){}
-        if(up.failed&&up.paths.length)toast(L('اتنشر، بس '+up.failed+' صور مش اترفعت','Published, but '+up.failed+' photos did not upload'));
-        else if(up.failed&&!up.paths.length)toast(L('اتنشر من غير صور — رفع الصور فشل دلوقتي','Published without photos: the upload failed'));
-        else if(editing)toast(t('save_ok'));
+        PHOTOFAIL=0;
+        if(editing)toast(t('save_ok'));
         else toast(t('pub_ok'));
         if(editing){EDITID=null;EDITORIG=null;EDITNEEDPRICE=false;mineLoad(true);location.hash='#/my';return}
         mineLoad(true);
