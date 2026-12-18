@@ -1829,7 +1829,7 @@ function srateCard(id){
   }
   h+='</div>';
   if(mine)h+='<div class="cap">'+esc(t('rate_mine',{n:num(mine)}))+'</div>';
-  if(!self&&!mine&&SRATE.pick)h+='<div class="conf"><button class="btn sm" data-rate-send="'+esc(String(id))+'"'+(SRATE.busy?' disabled':'')+'>'+esc(SRATE.busy?t('working'):t('rate_confirm'))+'</button>'+
+  if(!self&&!mine&&SRATE.pick)h+='<div class="conf"><button class="btn sm" data-srate-send="'+esc(String(id))+'"'+(SRATE.busy?' disabled':'')+'>'+esc(SRATE.busy?t('working'):t('rate_confirm'))+'</button>'+
     '<button class="btn sm g" data-rate-cancel="1">'+esc(t('rate_cancel'))+'</button></div>';
   h+='</div>';
   return h;
@@ -3569,8 +3569,8 @@ document.addEventListener('click',e=>{
   const rpk=tgt.closest('[data-rate-pick]');
   if(rpk){e.preventDefault();if(!CFG.SIGNED_IN){openSheet('needpi');return}SRATE.pick=Number(rpk.getAttribute('data-rate-pick'))||0;go();return}
   if(tgt.closest('[data-rate-cancel]')){e.preventDefault();SRATE.pick=0;go();return}
-  const rsd=tgt.closest('[data-rate-send]');
-  if(rsd){e.preventDefault();srateSend(String(rsd.getAttribute('data-rate-send')));return}
+  const rsd=tgt.closest('[data-srate-send]');
+  if(rsd){e.preventDefault();srateSend(String(rsd.getAttribute('data-srate-send')));return}
   const rrt=tgt.closest('[data-rate-retry]');
   if(rrt){e.preventDefault();SRATE.id='';SRATE.state='idle';srateLoad(String(rrt.getAttribute('data-rate-retry')));go();return}
   if(tgt.closest('[data-sp-toggle]')){e.preventDefault();SRATE.open=SRATE.open?0:1;go();return}
