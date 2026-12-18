@@ -327,8 +327,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .seller{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--sh1);margin-top:16px}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--sh1)}
 .scard .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.scard .who2{display:flex;flex-direction:column;gap:5px;align-items:flex-end;text-align:end;flex:1;min-width:0}
-html[dir=ltr] .scard .who2{align-items:flex-start;text-align:start}
+.scard .who2{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:start;flex:1;min-width:0}
 .scard .nm{font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;max-width:100%}
 .scard .nm .i{width:16px;height:16px;color:var(--accent);flex:none}
 .scard .cc{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut);font-weight:600}
@@ -340,21 +339,21 @@ html[dir=ltr] .scard .who2{align-items:flex-start;text-align:start}
 .scard .spdet{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 .srate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 15px 8px;box-shadow:var(--sh1);margin-top:12px}
 .srate h3{display:flex;align-items:center;gap:7px;margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
-.srate h3 .i{width:16px;height:16px;color:var(--gold)}
+.srate h3 .i{width:16px;height:16px;color:var(--gold);fill:var(--gold);stroke:var(--gold)}
 .srate .avgrow{display:flex;align-items:center;gap:10px;padding:13px 0 14px;flex-wrap:wrap}
 .srate .stars{display:flex;gap:3px;direction:ltr}
-.srate .stars .i{width:19px;height:19px;color:var(--line2)}
-.srate .stars .i.on{color:var(--gold)}
+.srate .stars .i{width:19px;height:19px;color:var(--line2);fill:none}
+.srate .stars .i.on{color:var(--gold);fill:var(--gold);stroke:var(--gold)}
 .srate .big{font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1}
 .srate .cnt{font-size:12px;color:var(--mut);font-weight:600}
 .srate .hr{height:1px;background:var(--line);margin:0 -15px}
 .srate .yourrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0 10px;flex-wrap:wrap}
 .srate .yourrow b{font-size:14.5px;font-weight:800}
-.srate .pick{display:flex;gap:7px;direction:ltr}
-.srate .pick button{border:0;background:transparent;padding:0;color:var(--line2);cursor:pointer;line-height:0}
-.srate .pick button.on{color:var(--gold)}
-.srate .pick button .i{width:27px;height:27px}
-.srate .pick button:disabled{opacity:.45}
+.srate .rpick{display:flex;gap:7px;direction:ltr}
+.srate .rpick button{border:0;background:transparent;padding:0;color:var(--line2);cursor:pointer;line-height:0}
+.srate .rpick button .i{width:27px;height:27px;fill:none}
+.srate .rpick button.on .i{color:var(--gold);fill:var(--gold);stroke:var(--gold)}
+.srate .rpick button:disabled{opacity:.45}
 .srate .cap{font-size:11.5px;color:var(--mut);padding:0 0 12px}
 .srate .conf{display:flex;gap:8px;padding:0 0 12px}
 .av{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(150deg,#2C6E52,#0B3A2C);flex:none;letter-spacing:-.5px}
@@ -1824,7 +1823,7 @@ function srateCard(id){
   }else if(mine){
     h+='<span class="stars">'+starRow(mine)+'</span>';
   }else{
-    h+='<span class="pick">';
+    h+='<span class="rpick">';
     for(let i=1;i<=5;i++)h+='<button type="button" data-rate-pick="'+i+'" aria-label="'+i+'"'+(SRATE.busy?' disabled':'')+' class="'+(SRATE.pick>=i?'on':'')+'">'+ic('star')+'</button>';
     h+='</span>';
   }
