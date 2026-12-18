@@ -330,6 +330,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .seller .who b{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700}
 .seller .who b .v{width:14px;height:14px;color:var(--brand2)}
 .seller .who span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;font-weight:500}
+.seller .who b .vpill{display:inline-flex;flex:none;font-size:10.5px;color:var(--brand);margin-top:0}
 .prose{font-size:14px;line-height:1.85;color:var(--ink2);margin-top:10px}
 .safety{background:var(--mint);border:1px solid var(--mint2);border-radius:18px;padding:15px;margin-top:18px}
 .safety b{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--ink)}
@@ -553,6 +554,38 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .composer .snd .i{stroke-width:2.2}
 .vchip{display:inline-flex;align-items:center;gap:4px;margin-inline-start:7px;font-size:10.5px;font-weight:700;color:var(--brand);background:var(--mint);padding:2px 7px;border-radius:7px;vertical-align:middle}
 .vchip .i{width:11px;height:11px;stroke-width:2.4}
+/* verified seller: compact seal on feed cards, pill on the featured card */
+.vseal{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--brand2);color:#fff;flex:none;margin-inline-end:5px}
+.vseal .i{width:9px;height:9px;stroke-width:3.4;color:#fff}
+.vpill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--brand);background:var(--mint);border:1px solid var(--mint2);padding:3px 8px;border-radius:8px;white-space:nowrap;flex:none}
+.vpill .i{width:11px;height:11px;stroke-width:2.8}
+/* featured ad slot, pinned under the sort bar */
+.fslot{margin:4px 20px 14px}
+.fcard{position:relative;display:block;background:var(--card);border:1.5px solid #E2C98F;border-radius:20px;overflow:hidden;box-shadow:0 2px 6px rgba(190,148,64,.16),0 14px 30px rgba(16,27,22,.09);transition:transform .16s}
+.fcard:active{transform:scale(.99)}
+.fcard .fph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--mint)}
+.fcard .fph img{width:100%;height:100%;object-fit:cover}
+.fcard .fph .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,18,14,.34),rgba(8,18,14,0) 46%)}
+.fcard .fav{left:9px !important;right:auto !important;top:10px !important}
+.fcard .ftag{position:absolute;top:10px;left:auto;right:10px;display:inline-flex;align-items:center;gap:4px;background:var(--gold-soft);color:#6F5316;border:1px solid #E7D3A4;font-size:11px;font-weight:800;padding:5px 10px;border-radius:9px;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.fcard .ftag .i{width:11px;height:11px;stroke-width:2.4}
+.fcard .fb{padding:12px 14px 13px}
+.fcard h3{font-size:16.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.fcard .fmeta{color:var(--mut);font-size:12px;margin-top:5px;display:flex;align-items:center;gap:6px;font-weight:500;overflow:hidden}
+.fcard .fmeta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcard .frow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+.fcard .fseller{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.fcard .favt{width:26px;height:26px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.fcard .favt .i{width:14px;height:14px}
+.fcard .fseller b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard .price{font-size:15px;font-weight:800}
+.fpromo{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#FDF8EA,#F8F0DC);border:1.5px solid #E2C98F;border-radius:20px;padding:14px 15px;box-shadow:0 2px 6px rgba(190,148,64,.14)}
+.fpromo .fpico{width:40px;height:40px;border-radius:14px;background:#fff;color:var(--gold);display:grid;place-items:center;flex:none;border:1px solid #EFE0BD}
+.fpromo .fpico .i{width:20px;height:20px}
+.fpromo .fptxt{flex:1;min-width:0}
+.fpromo .fptxt b{display:block;font-size:13.5px;font-weight:800;color:#5E4713}
+.fpromo .fptxt span{display:block;font-size:11px;color:#8A7333;line-height:1.65;margin-top:2px}
+.fpromo .fpbtn{flex:none;border:0;background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:9px 13px;border-radius:12px}
 .bchip{display:inline-flex;align-items:center;gap:4px;background:var(--gold-soft);color:#7A5E1E;border:1px solid #EBDCB4;border-radius:9px;padding:2px 8px;font-size:10.5px;font-weight:700}
 .price.none{color:var(--ink2);font-size:12.5px;font-weight:600;letter-spacing:0}
 .pricetag.none b{font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:0}
@@ -1024,6 +1057,8 @@ const CFG={
   AUTH_URL:'https://ywcutotzsaewwfaoqykj.supabase.co/functions/v1/pi-auth',
   SIGNED_IN:false, USER:null
 };
+/* hard ceiling on any single Pi payment this app asks for */
+const MAX_CHARGE_PI=20;
 const ST={items:[],sellers:{},loading:true,error:'',real:0};
 
 function zGet(path,params){
@@ -1161,25 +1196,25 @@ function norm(r){
    Sample listings used only while the market is small, so the design can be
    judged at real density. Labelled in the UI and switchable in Settings. */
 const DEMO=[
-  {t:['قط بريتش شورتهير رمادي','Grey British Shorthair'],br:'بريتش شورتهير',brEn:'British Shorthair',type:'cats',price:8500,ageM:3,sex:'female',vax:1,city:['القاهرة','Cairo'],kind:'sale',days:1,
+  {t:['قط بريتش شورتهير رمادي','Grey British Shorthair'],br:'بريتش شورتهير',brEn:'British Shorthair',type:'cats',feat:1,price:17,ageM:3,sex:'female',vax:1,city:['القاهرة','Cairo'],kind:'sale',days:1,
    d:['هادية ومتعودة على الليتر، اتطعمت ومتربية في البيت. بتحب الحضن وبتنام جنبك.','Calm, litter trained, vaccinated, raised indoors. Loves a lap and sleeps next to you.'],
-   s:['سارة ح.','Sara H.'],r:4.9,rv:12},
-  {t:['لابرادور أصفر، ٣ شهور','Yellow Labrador, 3 months'],br:'لابرادور',brEn:'Labrador',type:'dogs',price:12000,ageM:3,sex:'male',vax:1,city:['الجيزة','Giza'],kind:'sale',days:2,
+   s:['بيت الحيوانات الأليفة','بيت الحيوانات الأليفة'],r:4.8,rv:36,org:1,v:1},
+  {t:['لابرادور أصفر، ٣ شهور','Yellow Labrador, 3 months'],br:'لابرادور',brEn:'Labrador',type:'dogs',price:20,ageM:3,sex:'male',vax:1,city:['الجيزة','Giza'],kind:'sale',days:2,
    d:['كتكوت اجتماعي وبيحب اللعب، متطعم بأول تطعيم وعنده كارنيه. مناسب لبيت فيه أطفال.','Sociable pup, loves to play, first vaccination done with a card. Good with children.'],
    s:['محمود ع.','Mahmoud A.'],r:4.7,rv:8},
-  {t:['حمام زاجل بلدي','Local racing pigeon'],br:'زاجل',brEn:'Racing pigeon',type:'pigeons',price:900,ageM:8,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:1,
+  {t:['حمام زاجل بلدي','Local racing pigeon'],br:'زاجل',brEn:'Racing pigeon',type:'pigeons',price:5,ageM:8,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:1,
    d:['طير قوي ومسافات مفتوحة، جاي من سلالة معروفة في المنطقة. معاه شهادة نسب.','Strong flyer, open distances, from a known local line. Comes with a pedigree note.'],
    s:['مربي الهضبة','El-Hadaba lofts'],r:4.8,rv:23},
-  {t:['سمك بيتا هاف مون','Halfmoon Betta'],br:'بيتا',brEn:'Betta',type:'fish',price:350,ageM:6,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:3,
+  {t:['سمك بيتا هاف مون','Halfmoon Betta'],br:'بيتا',brEn:'Betta',type:'fish',price:2,ageM:6,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:3,
    d:['بيتا ذكر بألوان قوية، في حوض نضيف ومنفصل. بيتسلم في كيس تنقل مع أكل أسبوعين.','Male betta with strong colour, kept in a clean single tank. Arrives in a transport bag with two weeks of food.'],
    s:['بتاع الأسماك','The Fish Room'],r:4.6,rv:31},
-  {t:['أرنب لوب هولندي','Dutch lop rabbit'],br:'لوب',brEn:'Lop',type:'rabbits',price:800,ageM:4,sex:'female',vax:0,city:['الإسكندرية','Alexandria'],kind:'sale',days:4,
+  {t:['أرنب لوب هولندي','Dutch lop rabbit'],br:'لوب',brEn:'Lop',type:'rabbits',price:4,ageM:4,sex:'female',vax:0,city:['الإسكندرية','Alexandria'],kind:'sale',days:4,
    d:['أرنبة أليفة ومتعودة على الإيد، بتاكل برسيم ودراي فود. القفص مش داخل في السعر.','Friendly and used to being handled. Eats hay and dry food. Cage not included.'],
    s:['نورا ف.','Nora F.'],r:4.5,rv:6},
-  {t:['بادجي أليف، ذكر','Tame budgie, male'],br:'بادجي',brEn:'Budgie',type:'birds',price:400,ageM:10,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:5,
+  {t:['بادجي أليف، ذكر','Tame budgie, male'],br:'بادجي',brEn:'Budgie',type:'birds',price:3,ageM:10,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:5,
    d:['بيطلع على الإيد وبيرد على الصفير، متعود على البيت. القفص معاه.','Steps onto a hand and answers whistling, used to a home. Cage included.'],
    s:['أحمد ش.','Ahmed Sh.'],r:4.9,rv:15},
-  {t:['سيامي نقط، أنثى','Seal point Siamese, female'],br:'سيامي',brEn:'Siamese',type:'cats',price:6000,ageM:5,sex:'female',vax:1,city:['القاهرة','Cairo'],kind:'sale',days:2,
+  {t:['سيامي نقط، أنثى','Seal point Siamese, female'],br:'سيامي',brEn:'Siamese',type:'cats',price:12,ageM:5,sex:'female',vax:1,city:['القاهرة','Cairo'],kind:'sale',days:2,
    d:['كتكوتة كلامها كتير وبتتبعك في البيت، متطعمة بالكامل ومعاها كارنيه.','Chatty kitten that follows you around the flat. Fully vaccinated with a card.'],
    s:['سارة ح.','Sara H.'],r:4.9,rv:12},
   {t:['كلب بلدي لطيف بيدور على بيت','Friendly baladi dog looking for a home'],br:'بلدي',brEn:'Baladi',type:'dogs',price:0,ageM:14,sex:'male',vax:1,city:['القاهرة','Cairo'],kind:'adopt',days:1,
@@ -1188,10 +1223,10 @@ const DEMO=[
   {t:['قطة صغيرة بتحتاج بيت','Kitten needs a home'],br:'مكس',brEn:'Mixed',type:'cats',price:0,ageM:4,sex:'female',vax:1,city:['الجيزة','Giza'],kind:'adopt',days:3,
    d:['اتلقيت في مدخل عمارة، اتطعمت واتعالجت. بتحب اللعب وبتهدى بسرعة.','Found in a building entrance, vaccinated and treated. Playful and settles fast.'],
    s:['ملجأ الرحمة','El-Rahma shelter'],r:5,rv:41,org:1},
-  {t:['جوبي وأسماك زينة، طقم','Guppies and tank mates, set'],br:'جوبي',brEn:'Guppy',type:'fish',price:250,ageM:6,sex:'',vax:0,city:['المنصورة','Mansoura'],kind:'sale',days:6,
+  {t:['جوبي وأسماك زينة، طقم','Guppies and tank mates, set'],br:'جوبي',brEn:'Guppy',type:'fish',price:1.5,ageM:6,sex:'',vax:0,city:['المنصورة','Mansoura'],kind:'sale',days:6,
    d:['٦ أسماك جوبي ألوان + نبات طبيعي، صحتهم كويسة. مناسب لحوض ٦٠ سم.','Six coloured guppies plus live plants, all healthy. Suits a 60 cm tank.'],
    s:['بتاع الأسماك','The Fish Room'],r:4.6,rv:31},
-  {t:['حمام فرنسي (كشك)','Fancy pigeon (kishk)'],br:'كشك',brEn:'Fancy',type:'pigeons',price:1500,ageM:12,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:7,
+  {t:['حمام فرنسي (كشك)','Fancy pigeon (kishk)'],br:'كشك',brEn:'Fancy',type:'pigeons',price:7,ageM:12,sex:'male',vax:0,city:['القاهرة','Cairo'],kind:'sale',days:7,
    d:['زوج جاهز للتفريخ، ريش نضيف وعين صافية. معاه قفص خشب.','Breeding pair, clean feathering and clear eyes. Comes with a wooden box.'],
    s:['مربي الهضبة','El-Hadaba lofts'],r:4.8,rv:23}
 ];
@@ -1204,8 +1239,9 @@ function demoItem(d,i){
   return {id:'dm-'+i,demo:true,real:false,kind:d.kind,type:d.type,
     title:nm({ar:d.t[0],en:d.t[1]}),breed:nm({ar:d.br,en:d.brEn}),city:nm({ar:d.city[0],en:d.city[1]}),
     country:'EG',price:d.price,ageM:d.ageM,sex:d.sex,vax:!!d.vax,desc:nm({ar:d.d[0],en:d.d[1]}),
-    seller:{id:'s-'+i,name:nm({ar:d.s[0],en:d.s[1]}),rating:d.r,reviews:d.rv,verified:false,org:!!d.org,since:2026},
-    photo:{src:PH[pk]||PH.dog,own:false},days:d.days,boosted:false,views:0};
+    seller:{id:'s-'+i,name:nm({ar:d.s[0],en:d.s[1]}),rating:d.r,reviews:d.rv,verified:!!d.v,org:!!d.org,since:2026},
+    photo:{src:PH[pk]||PH.dog,own:false},days:d.days,boosted:!!d.feat,views:0,
+    boosted_until:d.feat?new Date(Date.now()+30*86400000).toISOString():null};
 }
 
 /* ---------- load ---------- */
@@ -1326,11 +1362,40 @@ function card(p,extra){
       (!p.photo.own&&!p.photo.missing?'<span class="ill">'+esc(t('illus_short'))+'</span>':'')+
       '<button class="fav '+(isFav(p.id)?'on':'')+'" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
     '</div>'+
-    '<div class="cb"><h3><span class="tt">'+esc(p.title)+(p.seller.verified?ic('verified','v'):'')+'</span></h3>'+
+    '<div class="cb"><h3>'+(p.seller.verified?'<span class="vseal" title="'+esc(t('verified'))+'">'+ic('check')+'</span>':'')+'<span class="tt">'+esc(p.title)+'</span></h3>'+
       '<div class="meta"><span class="ell">'+esc(p.breed||(LANG==='ar'?c.ar:c.en))+'</span><i class="dotsep"></i><span>'+esc(cityAr(p.city))+'</span></div>'+
       '<div class="foot">'+priceSlot(p)+
         (p.seller.rating?'<span class="rate">'+ic('star')+p.seller.rating.toFixed(1)+'</span>':'')+
       '</div></div></div>';
+}
+/* ---------- featured ad slot, pinned under the sort bar ---------- */
+function featuredCard(p){
+  const c=catOf(p.type);
+  const s=p.seller||{};
+  const sexTxt=p.sex?(p.sex==='female'?L('أنثى','Female'):L('ذكر','Male')):'';
+  return '<div class="fslot"><div class="fcard" data-go="#/pet/'+p.id+'">'+
+    '<div class="fph">'+(p.photo.missing?nophTile():'<img src="'+p.photo.src+'" alt="'+esc(p.title)+'" loading="lazy">')+
+      (p.photo.missing?'':'<div class="scrim"></div>')+
+      '<span class="ftag">'+ic('sparkle','i xs')+esc(L('إعلان مميز','Featured ad'))+'</span>'+
+      '<button class="fav '+(isFav(p.id)?'on':'')+'" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
+    '</div>'+
+    '<div class="fb"><h3>'+esc(p.title)+'</h3>'+
+      '<div class="fmeta">'+(sexTxt?'<span>'+esc(sexTxt)+'</span><i class="dotsep"></i>':'')+
+        '<span>'+esc(cityAr(p.city))+'</span><i class="dotsep"></i><span>'+esc(p.breed||(LANG==='ar'?c.ar:c.en))+'</span></div>'+
+      '<div class="frow"><span class="fseller">'+
+        '<span class="favt">'+(s.nameIsHandle?ic('user'):esc(String(s.name||'?').slice(0,1)))+'</span>'+
+        '<b>'+esc(s.name||'')+'</b>'+
+        (s.verified?'<span class="vpill">'+ic('verified','v')+esc(L('بائع موثق','Verified seller'))+'</span>':'')+
+      '</span>'+priceSlot(p)+'</div>'+
+    '</div></div></div>';
+}
+function featuredPromo(){
+  return '<div class="fslot"><div class="fpromo">'+
+    '<span class="fpico">'+ic('sparkle','i l')+'</span>'+
+    '<div class="fptxt"><b>'+esc(L('إعلان مميز','Featured ad'))+'</b><span>'+
+      esc(L('إعلانك يظهر فوق السوق ٣٠ يوم — الدفع بـ Pi بس، بحد أقصى 20 π.','Your listing on top of the market for 30 days — paid in Pi only, 20 π max.'))+'</span></div>'+
+    '<button class="fpbtn" data-go="#/my">'+esc(L('ميّز','Feature'))+'</button>'+
+  '</div></div>';
 }
 function rail(list){return '<div class="rail">'+list.map(p=>card(p)).join('')+'</div>'}
 function grid(list){return '<div class="grid">'+list.map(p=>card(p)).join('')+'</div>'}
@@ -1455,7 +1520,12 @@ function screenBrowse(){
     h+=emptyState('search',t('no_results'),t('no_results_s'),
       '<button class="btn o" data-clear-filters>'+esc(t('clear'))+'</button>');
   }else{
-    h+=grid(list);
+    /* one featured placement pinned above the grid; a real paid listing wins over a demo one */
+    const feats=list.filter(isFeatured);
+    const feat=feats.find(x=>!x.demo)||feats[0]||null;
+    h+=feat?featuredCard(feat):featuredPromo();
+    const rest=feat?list.filter(x=>String(x.id)!==String(feat.id)):list;
+    if(rest.length)h+=grid(rest);
   }
   h+='<div class="gap"></div>';
   return [h,'b'];
@@ -1589,7 +1659,7 @@ function screenSeller(id){
   let h=phead('#/browse',t('seller'));
   h+='<div class="wrap" style="padding-top:8px"><div class="seller" style="margin-top:0">'+
      '<span class="av" style="width:54px;height:54px;border-radius:18px;font-size:20px">'+(s.nameIsHandle?ic('user'):esc(s.name.slice(0,1)))+'</span>'+
-     '<span class="who"><b style="font-size:16px">'+sellerNameHTML(s)+((s.verified&&!(items[0]&&items[0].demo))?'<span class="vchip">'+ic('verified','v')+esc(t('verified'))+'</span>':'')+'</b>'+
+     '<span class="who"><b style="font-size:16px">'+sellerNameHTML(s)+((s.verified&&!(items[0]&&items[0].demo))?'<span class="vpill">'+ic('verified','v')+esc(L('بائع موثق','Verified seller'))+'</span>':'')+'</b>'+
      '<span>'+esc(t('member_since',{y:String(s.since)}))+' · '+esc(nListings(items.length))+'</span></span></div>';
   if(s.rating)h+='<div class="note" style="margin-top:12px">'+ic('star')+'<div>'+s.rating.toFixed(1)+' ★ · '+esc(t('reviews'))+' ('+num(s.reviews)+')</div></div>';
   h+='<button class="setrow" style="margin-top:10px" data-report="seller|'+esc(id)+'"><span class="ic">'+ic('info')+'</span><span class="ft"><b>'+esc(t('report_cta'))+'</b></span>'+ic('back','i go')+'</button>';
@@ -1997,7 +2067,7 @@ function screenLegal(kind){
     L('إعلانات الحيوانات مسؤولية البائع، ولازم تكون صور وبيانات صحيحة.','Animal listings are the seller responsibility and must be accurate.'),
     L('رسوم التطبيق بتتدفع بـ Pi جوه التطبيق. السعر نفسه بيتفق عليه البائع والمشتري، والتطبيق مش طرف في الاتفاق.','App fees are paid in Pi inside the app. The price itself is agreed between the buyer and the seller, and the app is not a party to that agreement.'),
     L('البيع عليه رسوم 2% من سعر البيع، بتتحصل من البائع بعد إتمام الصفقة. لو الدفع اتلغى أو فشل، الإعلان بيفضل زي ما هو ومفيش حاجة بتتخصم.','A sale carries a 2% fee on the sale price, charged to the seller once the deal is complete. If the payment is cancelled or fails, the listing stays as it is and nothing is charged.'),
-    L('تمييز الإعلان عليه رسوم 5% من سعر الإعلان، بتتحصل من البائع مرة واحدة، والإعلان بيظهر مميز 30 يوم. لو الدفع اتلغى أو فشل، الإعلان مش بيتغير ومفيش حاجة بتتخصم.','Featuring a listing costs 5% of the listing price, charged once to the seller, and the listing shows as featured for 30 days. If the payment is cancelled or fails, the listing is unchanged and nothing is charged.'),
+    L('تمييز الإعلان عليه رسوم 5% من سعر الإعلان، بتتحصل من البائع مرة واحدة، والإعلان بيظهر مميز 30 يوم. أقصى رسوم 20 π. لو الدفع اتلغى أو فشل، الإعلان مش بيتغير ومفيش حاجة بتتخصم.','Featuring a listing costs 5% of the listing price, charged once to the seller, and the listing shows as featured for 30 days. The fee never goes above 20 π. If the payment is cancelled or fails, the listing is unchanged and nothing is charged.'),
     L('الإعلانات بتتنشر على طول من غير مراجعة قبل النشر. أي إعلان مخالف أو فيه إساءة للحيوان بنتصرف فيه لما يتبلغ لنا، وممكن يتشال.','Listings publish immediately, with no review before they go live. When a listing breaks the rules or harms an animal and it is reported to us, we act on it and it can be removed.'),
     L('التبنّي مجاني دايمًا. أي حد بيطلب فلوس على تبنّي، بلّغنا عنه.','Adoption is always free. Report anyone charging for it.')
   ]:[
@@ -2597,6 +2667,8 @@ function payConfirm(){
   if(PAY.state!=='ready')return;
   const q=PAY.q;
   if(!q||!(Number(q.fee_pi)>0)){PAY.state='err';PAY.err=payLine('AMOUNT_MISMATCH');go();return}
+  /* the app never asks for more than MAX_CHARGE_PI in one payment */
+  if(Number(q.fee_pi)>MAX_CHARGE_PI){PAY.state='cap';PAY.err='';PAY.code='OVER_CAP';go();return}
   if(!(window.Pi&&window.Pi.createPayment)){openSheet('needpay');return}
   PAY.state='creating';PAY.step='create';PAY.err='';PAY.code='';PAY.pid='';PAY.txid='';go();
   PAY.timer=setTimeout(function(){
@@ -2704,6 +2776,7 @@ function payFeeCard(q,c){
   let rows='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;font-size:11px;color:var(--mut)"><span>'+esc(c.priceLbl)+'</span><b style="color:var(--ink);font-size:14px">'+priceS+'</b></div>';
   rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:11px;color:var(--mut)"><span>'+esc(c.feeLbl)+'</span><b style="color:var(--accent);font-size:15px">'+feeS+'</b></div>';
   if(c.days)rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)"><span>'+esc(t('feat_days_l'))+'</span><b style="color:var(--ink)">'+esc(t('feat_days',{n:String((q&&q.days)||30)}))+'</b></div>';
+  rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:11px;color:var(--mut)"><span>'+esc(L('سقف الدفع','Payment cap'))+'</span><b style="color:var(--ink2);font-size:13px">'+MAX_CHARGE_PI+' π</b></div>';
   rows+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;border-top:1.5px solid var(--line2);background:transparent;font-size:13px;color:var(--ink)"><b style="font-weight:600">'+esc(c.totalLbl)+'</b><b style="color:var(--brand);font-size:21px;font-weight:800">'+feeS+'</b></div>';
   return '<div style="margin-top:14px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;background:transparent;box-shadow:none">'+rows+'</div>';
 }
@@ -2771,6 +2844,12 @@ function payScreen(kind,id){
     h+='</div>';
   }
   h+=payFeeCard(q,c);
+  if(PAY.state==='cap'){
+    h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(L('الرسوم أعلى من سقف الدفع 20 π.','The fee is above the 20 π payment cap.'))+'</b>'+
+      esc(L('التطبيق مش بيخصم أكتر من 20 π في دفعة واحدة، فالدفعة دي ماتعملتش ومفيش حاجة اتخصمت. قلّل سعر الإعلان وجرّب تاني.','The app never charges more than 20 π in one payment, so this payment was not started and nothing was charged. Lower the listing price and try again.'))+'</div></div>'+
+      '<div style="padding-top:16px"><button class="btn w g" data-go="#/my">'+esc(c.back)+'</button></div></div><div class="gap"></div>';
+    return [h,'v'];
+  }
   const busy=(PAY.state!=='ready');
   if(PAY.state==='half'){
     h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(c.half)+'</b>'+esc(PAY.err||'')+'</div></div>'+
@@ -2788,6 +2867,7 @@ function payScreen(kind,id){
   if(PAY.kind==='feature'&&q&&q.featured_until)h+='<div class="reqnote" style="margin-top:12px">'+ic('bolt')+'<div><b>'+esc(t('feat_until_note',{d:featDate(q.featured_until)}))+'</b></div></div>';
   const oweNow=(PAY.kind==='sale'&&!(window.Pi&&window.Pi.createPayment));
   h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(oweNow?t('owe_note_t'):c.noteT)+'</b>'+esc(oweNow?t('owe_note_b'):c.noteB)+'</div></div>';
+
   h+='</div><div class="gap"></div>';
   return [h,'v'];
 }
