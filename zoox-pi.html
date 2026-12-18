@@ -3692,8 +3692,8 @@ function piLoginNow(){
     if(!u.uid)throw new Error('nouser');
     const row={uid:String(u.uid),username:String(u.username||u.uid),token:String((a&&a.accessToken)||'')};
     /* the Pi token stays in this device's session only; it is never written to a table */
-    const tbl={uid:row.uid,username:row.username};
-    return fetch(CFG.URL+'/rest/v1/pi_users?on_conflict=uid',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(tbl)}).catch(()=>{}).then(()=>row);
+    /* the pi_users row is written by the server on the first call that needs it; the browser never writes tables */
+    return Promise.resolve(row);
   }).then(row=>{
     const s={uid:row.uid,username:row.username,token:row.token,exp:Math.floor(Date.now()/1000)+7*24*3600};
     LS.setItem(ZSESS,JSON.stringify(s));
