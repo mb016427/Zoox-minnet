@@ -57,7 +57,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B3A2C">
-<meta name="description" content="ZOOX — سوق الحيوانات الأليفة: قطط، كلاب، حمام وأسماك زينة من بائعين موثقين.">
+<meta name="description" content="ZOOX — سوق الحيوانات الأليفة: قطط، كلاب، حمام وأسماك زينة من بائعين في القاهرة.">
 <title>ZOOX · سوق الحيوانات الأليفة</title>
 <style>
 
@@ -592,6 +592,8 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .vseal .i{width:9px;height:9px;stroke-width:3.4;color:#fff}
 .vpill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--brand);background:var(--mint);border:1px solid var(--mint2);padding:3px 8px;border-radius:8px;white-space:nowrap;flex:none}
 .vpill .i{width:11px;height:11px;stroke-width:2.8}
+.vpill.pmem{color:var(--ink2);background:var(--card2);border-color:var(--line)}
+.nvchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;color:var(--mut);background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:1px 6px;white-space:nowrap;flex:none}
 /* featured ad slot, pinned under the sort bar */
 .fslot{margin:4px 20px 14px}
 .fcard{position:relative;display:block;background:var(--card);border:1.5px solid #E2C98F;border-radius:20px;overflow:hidden;box-shadow:0 2px 6px rgba(190,148,64,.16),0 14px 30px rgba(16,27,22,.09);transition:transform .16s}
@@ -871,7 +873,7 @@ ar:{
   sec_adopt:'بيدوّر على بيت',sec_adopt_s:'تبنّي مجاني من ملاجئ وأفراد',
   sec_new:'وصل حديثًا',sec_new_s:'آخر اللي نزل السوق',
   see_all:'شوف الكل',
-  trust_pay:'تبنّي مجاني',trust_seller:'بائع بحساب Pi موثّق',trust_health:'حالة صحية موضحة',
+  trust_pay:'تبنّي مجاني',trust_seller:'بائع بعضوية ZOOX مدفوعة',trust_health:'حالة صحية موضحة',
   banner_eyebrow:'للبائعين',
   banner_h:'عندك حيوان بيدوّر على بيت؟',
   banner_p:'انشر إعلانك في دقيقتين. الصور والتفاصيل الواضحة هي اللي بتبيع.',
@@ -889,9 +891,9 @@ ar:{
   rate_seller_t:'قيم البائع',rate_yours:'تقييمك',rate_none:'لسه محدش قيّم البائع ده. كن أول واحد.',
   rate_self:'ده حسابك. مش هتقدر تقيّم نفسك.',rate_mine:'قيّمت البائع ده {n} ★',rate_dup:'انت قيّمت البائع ده قبل كده.',
   rate_confirm:'أرسل التقييم',rate_cancel:'إلغاء',rate_ok2:'تقييمك اتسجل. شكرًا!',rate_err:'التقييم متمش. جرّب تاني.',
-  profile_btn:'عرض الملف الشخصي',profile_hide:'إخفاء الملف',sr_since:'عضو من',sr_listings:'الإعلانات',sr_city:'المدينة',sr_country:'الدولة',sr_verified:'التوثيق',
-  v_yes:'موثّق',v_no:'مش موثّق',
-  verified:'حساب Pi موثّق',member_since:'عضو من {y}',listings_n:'{n} إعلان',
+  profile_btn:'عرض الملف الشخصي',profile_hide:'إخفاء الملف',sr_since:'عضو من',sr_listings:'الإعلانات',sr_city:'المدينة',sr_country:'الدولة',sr_verified:'العضوية',
+  v_yes:'عضو مدفوع',v_no:'مش عضو',
+  verified:'عضو مدفوع',member_since:'عضو من {y}',listings_n:'{n} إعلان',
   safe_t:'اقرا ده قبل ما تدفع',
   safe_1:'اتكلم مع البائع وشوف الحيوان بنفسك قبل أي دفع.',
   safe_2:'اتفق على السعر والاستلام مع البائع، ومتحوّلش قبل ما تشوف الحيوان.',
@@ -953,15 +955,15 @@ ar:{
   guide_2_t:'اتأكد من التطعيمات',guide_2_b:'اطلب كارنيه التطعيمات وشهادة من دكتور بيطري.',
   guide_3_t:'اتفق على الدفع قدام الناس',guide_3_b:'خلي الدفع بـ Pi، ومتحوّلش أي حاجة قبل ما تشوف الحيوان. أي حد يطلب تحويل بطريقة تانية، ابعد.',
   open_pi:'افتح من Pi Browser عشان تسجّل الدخول.',
-  verify_row_cta:'وثّق دلوقتي',verify_row:'وثّق حسابك',verify_row_free:'1 π في السنة',verify_row_ok:'حسابك موثّق',verify_row_on:'موثّق لحد {d}',verify_row_exp:'التوثيق انتهى، جدّده',
-  verify_t:'توثيق الحساب',verify_price_l:'سعر التوثيق',verify_period_l:'المدة',verify_period:'سنة واحدة',verify_total_l:'المطلوب دفعه',
-  verify_confirm:'ادفع 1 π ووثّق حسابك',verify_renew:'جدّد التوثيق',
-  verify_step_create:'بنجهز الدفع…',verify_step_approve:'بنوافق على الدفعة…',verify_step_complete:'بنفعّل التوثيق…',
-  verify_note_t:'قبل ما تدفع: ',verify_note_b:'التوثيق عليه 1 π في السنة، بتتحصل منك مرة واحدة. شعار البائع الموثق بيظهر على إعلاناتك لمدة سنة من لحظة إتمام الدفع. لو لغيت الدفع، حسابك زي ما هو ومفيش حاجة بتتخصم.',
-  verify_done_t:'حسابك بقى موثق',verify_done_b:'التوثيق شغال لحد {d}، وشعار البائع الموثق ظاهر على إعلاناتك.',
-  verify_until_note:'موثّق حالياً لحد {d}، والدفع الجديد هيمدّ المدة سنة كمان من تاريخ الانتهاء.',
-  verify_fail:'التوثيق ماتفعّلش ومفيش حاجة اتخصمت.',verify_quote_fail:'مش قادرين نجيب رسوم التوثيق دلوقتي.',
-  verify_cancel:'مفيش حاجة اتخصمت. حسابك زي ما هو.',verify_half:'الدفع اتوافق بس التوثيق ماتفعّلش. جرّب تكمّل من هنا.',verify_back:'ارجع لحسابي',
+  verify_row_cta:'اشترك دلوقتي',verify_row:'اشترك في عضوية ZOOX',verify_row_free:'1 π في السنة',verify_row_ok:'حسابك عضو مدفوع',verify_row_on:'العضوية لحد {d}',verify_row_exp:'العضوية انتهت، جدّدها',
+  verify_t:'عضوية ZOOX',verify_price_l:'سعر العضوية',verify_period_l:'المدة',verify_period:'سنة واحدة',verify_total_l:'المطلوب دفعه',
+  verify_confirm:'ادفع 1 π واشترك في العضوية',verify_renew:'جدّد العضوية',
+  verify_step_create:'بنجهز الدفع…',verify_step_approve:'بنوافق على الدفعة…',verify_step_complete:'بنفعّل العضوية…',
+  verify_note_t:'قبل ما تدفع: ',verify_note_b:'العضوية عليها 1 π في السنة، بتتحصل منك مرة واحدة. شارة «عضو مدفوع» بتظهر على إعلاناتك لمدة سنة من لحظة إتمام الدفع. دي عضوية مدفوعة ومش توثيق هوية. لو لغيت الدفع، حسابك زي ما هو ومفيش حاجة بتتخصم.',
+  verify_done_t:'بقيت عضو مدفوع',verify_done_b:'العضوية شغالة لحد {d}، وشارة «عضو مدفوع» ظاهرة على إعلاناتك.',
+  verify_until_note:'العضوية شغالة لحد {d}، والدفع الجديد هيمدّ المدة سنة كمان من تاريخ الانتهاء.',
+  verify_fail:'العضوية ماتفعّلتش ومفيش حاجة اتخصمت.',verify_quote_fail:'مش قادرين نجيب رسوم التوثيق دلوقتي.',
+  verify_cancel:'مفيش حاجة اتخصمت. حسابك زي ما هو.',verify_half:'الدفع اتوافق بس العضوية ماتفعّلتش. جرّب تكمّل من هنا.',verify_back:'ارجع لحسابي',
 },
 en:{
   app_tagline:'Pet marketplace',
@@ -978,7 +980,7 @@ en:{
   sec_adopt:'Looking for a home',sec_adopt_s:'Free adoption from shelters and individuals',
   sec_new:'Just arrived',sec_new_s:'The newest listings on ZOOX',
   see_all:'See all',
-  trust_pay:'Free adoption',trust_seller:'Sellers with a verified Pi account',trust_health:'Health stated up front',
+  trust_pay:'Free adoption',trust_seller:'Sellers with a paid ZOOX membership',trust_health:'Health stated up front',
   banner_eyebrow:'For sellers',
   banner_h:'Got an animal that needs a home?',
   banner_p:'Two minutes to list. Clear photos and honest details are what sell.',
@@ -996,9 +998,9 @@ en:{
   rate_seller_t:'Seller rating',rate_yours:'Your rating',rate_none:'No ratings yet. Be the first.',
   rate_self:'This is your account. You cannot rate yourself.',rate_mine:'You rated this seller {n} ★',rate_dup:'You already rated this seller.',
   rate_confirm:'Send rating',rate_cancel:'Cancel',rate_ok2:'Rating saved. Thank you!',rate_err:'Rating did not go through. Try again.',
-  profile_btn:'View profile',profile_hide:'Hide profile',sr_since:'Member since',sr_listings:'Listings',sr_city:'City',sr_country:'Country',sr_verified:'Verification',
-  v_yes:'Verified',v_no:'Not verified',
-  verified:'Pi account verified',member_since:'Member since {y}',listings_n:'{n} listings',
+  profile_btn:'View profile',profile_hide:'Hide profile',sr_since:'Member since',sr_listings:'Listings',sr_city:'City',sr_country:'Country',sr_verified:'Membership',
+  v_yes:'Paid member',v_no:'Not a member',
+  verified:'Paid member',member_since:'Member since {y}',listings_n:'{n} listings',
   safe_t:'Read this before you pay',
   safe_1:'Talk to the seller and meet the animal before any payment.',
   safe_2:'Agree the price and pickup with the seller, and never send anything before you meet the animal.',
@@ -1060,15 +1062,15 @@ en:{
   guide_2_t:'Check vaccinations',guide_2_b:'Ask for the vaccination card and a vet note.',
   guide_3_t:'Agree payment in person',guide_3_b:'Keep payment in Pi, and send nothing before you have seen the animal. Anyone asking for a transfer some other way is a red flag.',
   open_pi:'Open inside Pi Browser to sign in.',
-  verify_row_cta:'Verify now',verify_row:'Verify your account',verify_row_free:'1 π a year',verify_row_ok:'Your account is verified',verify_row_on:'Verified until {d}',verify_row_exp:'Verification expired, renew it',
-  verify_t:'Account verification',verify_price_l:'Verification price',verify_period_l:'Period',verify_period:'One year',verify_total_l:'You pay',
-  verify_confirm:'Pay 1 π and verify your account',verify_renew:'Renew verification',
-  verify_step_create:'Preparing the payment…',verify_step_approve:'Approving the payment…',verify_step_complete:'Turning verification on…',
-  verify_note_t:'Before you pay: ',verify_note_b:'Verification costs 1 π a year, charged once. The verified seller badge shows on your listings for one year from the moment the payment completes. If you cancel the payment, your account is unchanged and nothing is charged.',
-  verify_done_t:'Your account is verified',verify_done_b:'Verification runs until {d}, and the verified seller badge shows on your listings.',
-  verify_until_note:'Verified now until {d}. Paying again adds another year from that date.',
-  verify_fail:'Verification was not turned on and nothing was charged.',verify_quote_fail:'We could not load the verification price right now.',
-  verify_cancel:'Nothing was charged. Your account is unchanged.',verify_half:'The payment was approved but verification was not turned on. Try again to finish it.',verify_back:'Back to my account',
+  verify_row_cta:'Join now',verify_row:'Join ZOOX membership',verify_row_free:'1 π a year',verify_row_ok:'You are a paid member',verify_row_on:'Membership until {d}',verify_row_exp:'Membership expired, renew it',
+  verify_t:'ZOOX membership',verify_price_l:'Membership price',verify_period_l:'Period',verify_period:'One year',verify_total_l:'You pay',
+  verify_confirm:'Pay 1 π and join the membership',verify_renew:'Renew membership',
+  verify_step_create:'Preparing the payment…',verify_step_approve:'Approving the payment…',verify_step_complete:'Turning membership on…',
+  verify_note_t:'Before you pay: ',verify_note_b:'Membership costs 1 π a year, charged once. A paid-member label shows on your listings for one year from the moment the payment completes. It is a paid membership, not an identity check. If you cancel the payment, your account is unchanged and nothing is charged.',
+  verify_done_t:'You are a paid member',verify_done_b:'Membership runs until {d}, and the paid-member label shows on your listings.',
+  verify_until_note:'Membership runs until {d}. Paying again adds another year from that date.',
+  verify_fail:'Membership was not turned on and nothing was charged.',verify_quote_fail:'We could not load the verification price right now.',
+  verify_cancel:'Nothing was charged. Your account is unchanged.',verify_half:'The payment was approved but membership was not turned on. Try again to finish it.',verify_back:'Back to my account',
 }};
 </script>
 <script>
@@ -1233,6 +1235,15 @@ function isVer(p){
   if(isNaN(d.getTime()))return true;
   return d.getTime()>Date.now();
 }
+/* real identity verification is off until PiVerify production access lands.
+   flip VERIFY_LIVE and a passed verification_status starts showing as موثّق;
+   until then every listing carries the muted غير موثّق label. */
+const VERIFY_LIVE=false;
+function vStat(s){return String((s&&s.vst)||'not_started')}
+function vChip(s){
+  if(VERIFY_LIVE&&vStat(s)==='passed')return '<span class="vchip">'+ic('verified','i xs')+esc(L('موثّق','Verified'))+'</span>';
+  return '<span class="nvchip">'+esc(L('غير موثّق','Not verified'))+'</span>';
+}
 function sellerRec(sid){
   const p=ST.sellers[sid];
   if(!p)return null;
@@ -1240,12 +1251,12 @@ function sellerRec(sid){
   const nameIsHandle=!dn||dn===handle;
   return {id:sid,name:nameIsHandle?(handle?'@'+handle:''):dn,handle:handle,nameIsHandle:nameIsHandle,
     rating:Number(p.rating)||0,
-    reviews:Number(p.reviews_count)||0,verified:isVer(p),org:!!p.is_org,
+    reviews:Number(p.reviews_count)||0,verified:isVer(p),org:!!p.is_org,vst:String(p.verification_status||'not_started'),
     since:new Date(p.created_at||Date.now()).getFullYear(),city:p.city||'',country:p.country||''};
 }
 function sellerOf(r){
   const s=sellerRec(r.seller_id);
-  if(!s)return {id:r.seller_id,name:'',unknown:true,rating:0,reviews:0,verified:false,since:0,org:false};
+  if(!s)return {id:r.seller_id,name:'',unknown:true,rating:0,reviews:0,verified:false,since:0,org:false,vst:'not_started'};
   return s;
 }
 
@@ -1326,7 +1337,7 @@ async function loadAll(){
     const listings=await zGet('/listings',{select:'id,seller_id,kind,title,animal_type,breed,city,country,price_pi,age_months,gender,vaccinated,description,images,contact_phone,boosted_until,views,created_at',status:'eq.active',order:'created_at.desc',limit:String(CFG.LIMIT)});
     let profiles=[];
     try{
-      profiles=await zGet('/profiles',{select:'id,username,display_name,city,country,verified,verified_until,is_org,rating,reviews_count,created_at',order:'created_at.asc',limit:'200'});
+      profiles=await zGet('/profiles',{select:'id,username,display_name,city,country,verified,verified_until,verification_status,is_org,rating,reviews_count,created_at',order:'created_at.asc',limit:'200'});
     }catch(e){profiles=[]}
     ST.sellers={};(profiles||[]).forEach(p=>ST.sellers[p.id]=p);
     const real=(listings||[]).map(norm);
@@ -1437,8 +1448,8 @@ function card(p,extra){
       (!p.photo.own&&!p.photo.missing?'<span class="ill">'+esc(t('illus_short'))+'</span>':'')+
       '<button class="fav '+(isFav(p.id)?'on':'')+'" data-fav="'+p.id+'" aria-label="save">'+ic('heart')+'</button>'+
     '</div>'+
-    '<div class="cb"><h3>'+(p.seller.verified?'<span class="vseal" title="'+esc(t('verified'))+'">'+ic('check')+'</span>':'')+'<span class="tt">'+esc(p.title)+'</span></h3>'+
-      '<div class="meta"><span class="ell">'+esc(p.breed||(LANG==='ar'?c.ar:c.en))+'</span><i class="dotsep"></i><span>'+esc(cityAr(p.city))+'</span></div>'+
+    '<div class="cb"><h3><span class="tt">'+esc(p.title)+'</span></h3>'+
+      '<div class="meta"><span class="ell">'+esc(p.breed||(LANG==='ar'?c.ar:c.en))+'</span><i class="dotsep"></i><span>'+esc(cityAr(p.city))+'</span><i class="dotsep"></i>'+vChip(p.seller)+'</div>'+
       '<div class="foot">'+priceSlot(p)+
         (p.seller.rating?'<span class="rate">'+ic('star')+p.seller.rating.toFixed(1)+'</span>':'')+
       '</div></div></div>';
@@ -1460,7 +1471,7 @@ function featuredCard(p){
       '<div class="frow"><span class="fseller">'+
         '<span class="favt">'+(s.nameIsHandle?ic('user'):esc(String(s.name||'?').slice(0,1)))+'</span>'+
         '<b>'+esc(s.name||'')+'</b>'+
-        (s.verified?'<span class="vpill">'+ic('verified','v')+esc(L('بائع موثق','Verified seller'))+'</span>':'')+
+        (s.verified?'<span class="vpill pmem">'+esc(L('عضو مدفوع','Paid member'))+'</span>':'')+
       '</span>'+priceSlot(p)+'</div>'+
     '</div></div></div>';
 }
@@ -1529,7 +1540,7 @@ function screenHome(){
       '</div></div>';
   h+='<div class="trust">'+
       '<div>'+ic('heart')+'<span>'+esc(t('trust_pay'))+'</span></div>'+
-      '<div>'+ic('verified')+'<span>'+esc(t('trust_seller'))+'</span></div>'+
+      '<div>'+ic('star')+'<span>'+esc(t('trust_seller'))+'</span></div>'+
       '<div>'+ic('health')+'<span>'+esc(t('trust_health'))+'</span></div>'+
     '</div>';
   if(demo){
@@ -1671,7 +1682,7 @@ function screenPet(id){
   h+='<div class="dsheet">';
   h+='<div class="titlerow"><div style="flex:1"><h1 dir="auto">'+esc(p.title)+'</h1>'+
      '<div class="loc">'+ic('pin')+esc(cityAr(p.city))+(p.breed?' · '+esc(p.breed):'')+
-       (p.real?' · <span class="mut">'+esc(nViews(VIEWS[p.id]!==undefined?VIEWS[p.id]:(p.views||0)))+'</span>':'')+'</div></div>'+
+       (p.real?' · <span class="mut">'+esc(nViews(VIEWS[p.id]!==undefined?VIEWS[p.id]:(p.views||0)))+'</span>':'')+' '+vChip(p.seller)+'</div></div>'+
      priceTag(p)+'</div>';
   h+='<div class="specs">'+
      '<div class="spec"><span>'+esc(t('sp_age'))+'</span><b>'+esc(ageTxt(p.ageM))+'</b></div>'+
@@ -1697,7 +1708,7 @@ function screenPet(id){
     h+='<div class="seller"><span class="who"><b>'+esc(t('seller'))+'</b><span>'+esc(t('seller_unknown_s'))+'</span></span></div>';
   }else{
   h+='<div class="seller">'+(p.seller.nameIsHandle?'<span class="av">'+ic('user')+'</span>':'<span class="av">'+esc(String(p.seller.name||'Z').slice(0,1))+'</span>')+
-     '<span class="who"><b>'+sellerNameHTML(p.seller)+(p.seller.verified?ic('verified','v'):'')+'</b>'+
+     '<span class="who"><b>'+sellerNameHTML(p.seller)+(p.seller.verified?'<span class="vchip">'+esc(L('عضو مدفوع','Paid member'))+'</span>':'')+'</b>'+
      '<span>'+esc(t('member_since',{y:String(p.seller.since)}))+(p.seller.rating?' · '+p.seller.rating.toFixed(1)+' ★ ('+num(p.seller.reviews)+')':'')+'</span></span>'+
      '<button class="btn o sm" data-go="#/seller/'+p.seller.id+'">'+esc(L('الملف','Profile'))+'</button></div>';
   }
@@ -1845,7 +1856,7 @@ function screenSeller(id){
   let h=phead('#/browse',t('seller'));
   h+='<div class="wrap" style="padding-top:6px">';
   h+='<div class="scard"><div class="top">'+
-      '<div class="who2"><span class="nm">'+esc(rec.name||'—')+(rec.verified?ic('verified'):'')+'</span>'+
+      '<div class="who2"><span class="nm">'+esc(rec.name||'—')+(rec.verified?'<span class="vchip">'+esc(L('عضو مدفوع','Paid member'))+'</span>':'')+'</span>'+
       '<span class="cc">'+(cc&&CFLAG[cc]?('<span class="fl">'+CFLAG[cc]+'</span><b dir="ltr">'+esc(cc)+'</b>'):esc(rec.country||''))+'</span></div>'+
       '<span class="avc">'+(rec.nameIsHandle?ic('user'):esc(String(rec.name||'Z').replace('@','').slice(0,1).toUpperCase()))+'</span>'+
      '</div>'+
@@ -1994,7 +2005,7 @@ function screenSell(){
         (has(DRAFT.desc)?'<div class="kv" style="display:block;padding-top:9px"><span>'+esc(t('f_desc'))+'</span><div dir="auto" style="font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:3px">'+esc(DRAFT.desc)+'</div></div>':'')+
       '</div></div>'+
       '<div id="rv-banner">'+reviewBanner()+'</div>'+
-      '<div class="note" style="margin-top:14px">'+ic(u?'verified':'lock')+'<div style="flex:1">'+esc(u?t('sell_as',{u:u}):t('sell_guest'))+'</div></div>'+
+      '<div class="note" style="margin-top:14px">'+ic(u?'user':'lock')+'<div style="flex:1">'+esc(u?t('sell_as',{u:u}):t('sell_guest'))+'</div></div>'+
     '</div>';
   }
   h+='<div class="wrap" style="padding-top:18px"><div style="display:flex;gap:10px">'+
@@ -2075,14 +2086,14 @@ function screenMe(){
   let h=phead('#/',t('me_t'));
   h+='<div class="wrap" style="padding-top:8px"><div class="seller" style="margin-top:0">'+
      '<span class="av" style="width:52px;height:52px;border-radius:17px">'+esc(u?String(u.username||'P').slice(0,1):'Z')+'</span>'+
-     '<span class="who"><b style="font-size:15px">'+esc(u?u.username:L('زائر','Guest'))+((u&&meVerified())?ic('verified','v'):'')+'</b>'+
+     '<span class="who"><b style="font-size:15px">'+esc(u?u.username:L('زائر','Guest'))+((u&&meVerified())?'<span class="vchip">'+esc(L('عضو مدفوع','Paid member'))+'</span>':'')+'</b>'+
      '<span>'+esc(u?L('داخل بحساب Pi','Signed in with Pi'):t('open_pi'))+'</span></span>'+
      (u?'':'<button class="btn o sm" data-pi-login>'+esc(t('pi_login'))+'</button>')+'</div></div>';
   h+='<div class="rows">'+
      '<button class="row" data-go="#/saved">'+ic('heart','i lead')+'<span class="ft"><b>'+esc(t('saved_t'))+'</b></span>'+ic('back','i go')+'</button>'+
      '<button class="row" data-go="#/msgs">'+ic('chat','i lead')+'<span class="ft"><b>'+esc(t('msgs_t'))+'</b></span><span class="un" data-unread style="display:none;margin-inline-end:6px"></span>'+ic('back','i go')+'</button>'+
      '<button class="row" data-go="#/account">'+ic('user','i lead')+'<span class="ft"><b>'+esc(t('acc_t'))+'</b></span>'+ic('back','i go')+'</button>'+
-     (u?'<button class="row" data-go="#/verify">'+ic('verified','i lead')+'<span class="ft"><b>'+esc(isVer(verProfile())?t('verify_t'):t('verify_row'))+'</b></span><span style="font-size:12px;color:var(--mut);padding-inline-end:6px">'+esc(verRowSub())+'</span>'+ic('back','i go')+'</button>':'')+
+     (u?'<button class="row" data-go="#/verify">'+ic('star','i lead')+'<span class="ft"><b>'+esc(isVer(verProfile())?t('verify_t'):t('verify_row'))+'</b></span><span style="font-size:12px;color:var(--mut);padding-inline-end:6px">'+esc(verRowSub())+'</span>'+ic('back','i go')+'</button>':'')+
      '<button class="row" data-go="#/my">'+ic('grid','i lead')+'<span class="ft"><b>'+esc(t('my_t'))+'</b></span>'+ic('back','i go')+'</button>'+
      '<button class="row" data-go="#/notifs">'+ic('bell','i lead')+'<span class="ft"><b>'+esc(t('notif_t'))+'</b></span>'+ic('back','i go')+'</button>'+
      '<button class="row" data-go="#/settings">'+ic('sliders','i lead')+'<span class="ft"><b>'+esc(t('set_t'))+'</b></span>'+ic('back','i go')+'</button>'+
@@ -2266,7 +2277,7 @@ function screenLegal(kind){
     L('رسوم التطبيق بتتدفع بـ Pi جوه التطبيق. السعر نفسه بيتفق عليه البائع والمشتري، والتطبيق مش طرف في الاتفاق.','App fees are paid in Pi inside the app. The price itself is agreed between the buyer and the seller, and the app is not a party to that agreement.'),
     L('البيع عليه رسوم 1% من سعر البيع، بتتحصل من البائع بعد إتمام الصفقة. لو الدفع اتلغى أو فشل، الإعلان بيفضل زي ما هو ومفيش حاجة بتتخصم.','A sale carries a 1% fee on the sale price, charged to the seller once the deal is complete. If the payment is cancelled or fails, the listing stays as it is and nothing is charged.'),
     L('تمييز الإعلان عليه رسوم 5% من سعر الإعلان، بتتحصل من البائع مرة واحدة، والإعلان بيظهر مميز 30 يوم. أقصى رسوم 20 π. لو الدفع اتلغى أو فشل، الإعلان مش بيتغير ومفيش حاجة بتتخصم.','Featuring a listing costs 5% of the listing price, charged once to the seller, and the listing shows as featured for 30 days. The fee never goes above 20 π. If the payment is cancelled or fails, the listing is unchanged and nothing is charged.'),
-    L('توثيق الحساب عليه 1 π في السنة، بتتحصل من البائع مرة واحدة كل سنة، وشعار البائع الموثق بيظهر على إعلاناته طول المدة. لو الدفع اتلغى أو فشل، التوثيق زي ما هو ومفيش حاجة بتتخصم.','Verifying an account costs 1 π a year, charged to the seller once a year, and the verified seller badge shows on their listings for that period. If the payment is cancelled or fails, verification is unchanged and nothing is charged.'),
+    L('العضوية عليها 1 π في السنة، بتتحصل من البائع مرة واحدة كل سنة، وشارة «عضو مدفوع» بتظهر على إعلاناته طول المدة. دي عضوية مدفوعة ومش توثيق هوية. لو الدفع اتلغى أو فشل، العضوية زي ما هي ومفيش حاجة بتتخصم.','Membership costs 1 π a year, charged to the seller once a year, and a paid-member label shows on their listings for that period. It is a paid membership, not an identity check. If the payment is cancelled or fails, membership is unchanged and nothing is charged.'),
     L('الإعلانات بتتنشر على طول من غير مراجعة قبل النشر. أي إعلان مخالف أو فيه إساءة للحيوان بنتصرف فيه لما يتبلغ لنا، وممكن يتشال.','Listings publish immediately, with no review before they go live. When a listing breaks the rules or harms an animal and it is reported to us, we act on it and it can be removed.'),
     L('التبنّي مجاني دايمًا. أي حد بيطلب فلوس على تبنّي، بلّغنا عنه.','Adoption is always free. Report anyone charging for it.')
   ]:[
@@ -2401,7 +2412,7 @@ function screenMy(){
   if(ACC.state==='idle')accLoad();
   const vp=verProfile();
   if(ACC.state==='ready'&&!(vp&&isVer(vp))){
-    h+='<div class="wrap" style="padding-top:12px"><div class="reqnote" style="margin-top:0">'+ic('verified')+
+    h+='<div class="wrap" style="padding-top:12px"><div class="reqnote" style="margin-top:0">'+ic('star')+
       '<div><b>'+esc(t('verify_row'))+'</b>'+esc(verifyRowFreeTxt())+
       '<div style="padding-top:10px"><button class="btn g sm" style="width:auto" data-go="#/verify">'+esc(t('verify_row_cta'))+'</button></div></div></div></div>';
   }
@@ -3160,7 +3171,7 @@ function verComplete(pid,txid){
       const pr=verProfile();
       if(pr){pr.verified=true;if(VER.doneUntil)pr.verified_until=VER.doneUntil}
       if(ACC.p){ACC.p.verified=true;if(VER.doneUntil)ACC.p.verified_until=VER.doneUntil}
-      toast(L('حسابك بقى موثق لحد '+verDate(VER.doneUntil),'Your account is verified until '+verDate(VER.doneUntil)));
+      toast(L('العضوية شغالة لحد '+verDate(VER.doneUntil),'Membership runs until '+verDate(VER.doneUntil)));
       go();
     })
     .catch(function(e){verClear();VER.state='half';VER.step='';VER.code=String((e&&e.code)||'');VER.err=payLine(VER.code);go()});
@@ -3211,7 +3222,7 @@ function screenVerify(){
   const q=VER.q||{};
   const fee=payPz(q.fee_pi||0);
   h+='<div class="wrap" style="padding-top:10px">';
-  h+='<div class="note" style="flex-direction:column;align-items:flex-start;gap:6px;padding:16px">'+ic('verified')+
+  h+='<div class="note" style="flex-direction:column;align-items:flex-start;gap:6px;padding:16px">'+ic('star')+
      '<b style="font-size:15px">'+esc(on?t('verify_renew'):t('verify_row'))+'</b>'+
      '<div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('verify_row_free'))+'</div></div>';
   if(VER.state==='quoting'){
@@ -3238,7 +3249,7 @@ function screenVerify(){
     if(VER.err)h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(VER.err)+'</b></div></div>';
     h+='<div style="padding-top:16px"><button class="btn w" data-ver-go="1">'+ic('check')+esc(on?t('verify_renew'):t('verify_confirm'))+'</button></div>';
   }
-  if(on&&until)h+='<div class="reqnote" style="margin-top:12px">'+ic('verified')+'<div><b>'+esc(t('verify_until_note',{d:until}))+'</b></div></div>';
+  if(on&&until)h+='<div class="reqnote" style="margin-top:12px">'+ic('star')+'<div><b>'+esc(t('verify_until_note',{d:until}))+'</b></div></div>';
   h+='<div class="reqnote" style="margin-top:14px">'+ic('info')+'<div><b>'+esc(t('verify_note_t'))+'</b>'+esc(t('verify_note_b'))+'</div></div>';
   h+='</div><div class="gap"></div>';
   return [h,'m'];
@@ -3349,7 +3360,7 @@ function sheetHTML(){
     const p=byId(SSTEP)||{};
     return shHead(t('contact_h'))+'<div class="sh-bd">'+
       '<div class="seller" style="margin-top:4px"><span class="av">'+esc((p.seller&&p.seller.name||'Z').slice(0,1))+'</span>'+
-      '<span class="who"><b>'+esc(p.seller?p.seller.name:'')+(p.seller&&p.seller.verified?ic('verified','v'):'')+'</b>'+
+      '<span class="who"><b>'+esc(p.seller?p.seller.name:'')+(p.seller&&p.seller.verified?'<span class="vchip">'+esc(L('عضو مدفوع','Paid member'))+'</span>':'')+'</b>'+
       '<span>'+esc(cityAr(p.city||''))+'</span></span></div>'+
       '<p class="sub" style="margin-top:14px">'+esc(t('contact_b'))+'</p>'+
       '<div class="note" style="margin-top:12px">'+ic('info')+'<div>'+esc(CFG.SIGNED_IN?t('safe_2'):t('phone_hidden'))+'</div></div>'+
