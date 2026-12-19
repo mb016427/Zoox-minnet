@@ -1325,7 +1325,7 @@ function demoItem(d,i){
   return {id:'dm-'+i,demo:true,real:false,kind:d.kind,type:d.type,
     title:nm({ar:d.t[0],en:d.t[1]}),breed:nm({ar:d.br,en:d.brEn}),city:nm({ar:d.city[0],en:d.city[1]}),
     country:'EG',price:d.price,ageM:d.ageM,sex:d.sex,vax:!!d.vax,desc:nm({ar:d.d[0],en:d.d[1]}),
-    seller:{id:'s-'+i,name:nm({ar:d.s[0],en:d.s[1]}),rating:d.r,reviews:d.rv,verified:!!d.v,org:!!d.org,since:2026},
+    seller:{id:'s-'+i,name:nm({ar:d.s[0],en:d.s[1]}),rating:0,reviews:0,verified:!!d.v,org:!!d.org,since:2026},
     photo:{src:PH[pk]||PH.dog,own:false},days:d.days,boosted:!!d.feat,views:0,
     boosted_until:d.feat?new Date(Date.now()+30*86400000).toISOString():null};
 }
