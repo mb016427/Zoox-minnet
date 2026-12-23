@@ -6,6 +6,7 @@ This folder is a record of what is live, not a deploy pipeline.
 | Function | Project | Deployed | Captured |
 | --- | --- | --- | --- |
 | `zoo-post-listing` | `ywcutotzsaewwfaoqykj` | v28, ACTIVE | 2026-12-21 |
+| `verify-demo` | `ywcutotzsaewwfaoqykj` | v2, ACTIVE, `verify_jwt` false | 2026-12-23 |
 | `pi-auth` | not deployed in this project | - | not captured, see below |
 
 ## zoo-post-listing
@@ -38,3 +39,28 @@ Nothing here deploys. A deploy replaces what is live:
     supabase functions deploy zoo-post-listing --project-ref ywcutotzsaewwfaoqykj
 
 Run it only when you mean to change production.
+
+## verify-demo
+
+Sandbox-only demo endpoint for the seller-verification trial (`verify-demo.html` at the
+repo root). It is deliberately separate from `zoo-post-listing` and touches no app data:
+no profiles, no listings, no payments. Its only job is to create and read PiVerify
+*sandbox* KYC sessions.
+
+    POST {action:"create", external_user_id, idempotency_key?}
+    GET|POST {action:"status", session_id}      (?session_id= for GET)
+    GET {action:"health"}
+
+The PiVerify sandbox key is never in the browser. It is read, in order, from the function
+environment (`PIVERIFY_SANDBOX_KEY`) and, when that secret is not set, from Supabase Vault
+through the security-definer RPC `verify_demo_piverify_key()` (execute granted to
+`service_role` only). The Vault route exists because the deploy token used in December 2026
+could deploy functions but had no edge-function-secrets permission. Setting the function
+secret later overrides the Vault copy with no code change.
+
+`Access-Control-Allow-Origin: *` is intentional: the endpoint holds no credentials and can
+only create free, simulated sandbox sessions.
+
+When production access lands this function and `verify-demo.html` are throwaway. Real
+verification belongs in `zoo-post-listing` (or a successor) with a webhook, a `live_` key,
+and `verification_status` written to the seller's profile.
