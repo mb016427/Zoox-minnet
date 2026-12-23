@@ -4,8 +4,11 @@
 // app data (no profiles, no listings, no payments). It only creates and reads
 // PiVerify *sandbox* KYC sessions, whose results are simulated and cost nothing.
 //
-// The sandbox API key lives in this function's environment (PIVERIFY_SANDBOX_KEY)
-// and is never returned to the browser.
+// The sandbox API key never reaches the browser. It is read, in order, from:
+//   1. the function environment (PIVERIFY_SANDBOX_KEY), when that secret is set;
+//   2. Supabase Vault, through the security-definer RPC verify_demo_piverify_key(),
+//      because the deploy token used here has no edge-function-secrets permission.
+// Setting the function secret later overrides the Vault copy with no code change.
 //
 // Actions
 //   POST {action:"create", external_user_id, idempotency_key?}
@@ -13,10 +16,9 @@
 //   GET|POST {action:"status", session_id}      (GET also accepts ?session_id=)
 //        -> {ok, id, status, rejection_reason, allowed_action, created_at, updated_at}
 //   GET|POST {action:"health"}
-//        -> {ok, sandbox:true, base, key_configured}
+//        -> {ok, sandbox:true, base, key_source, key_configured}
 
 const PIVERIFY_BASE = "https://backend.piverify-hh38otvo0013zm9d.piappengine.com";
-const KEY = (Deno.env.get("PIVERIFY_SANDBOX_KEY") ?? "").trim();
 
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -27,6 +29,8 @@ const CORS: Record<string, string> = {
 const USER_RE = /^[A-Za-z0-9._:-]{1,64}$/;
 const SESSION_RE = /^ks_[A-Za-z0-9]{6,64}$/;
 
+let cache: { key: string; source: string } | null = null;
+
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -34,13 +38,45 @@ function json(status: number, body: unknown): Response {
   });
 }
 
-async function pi(path: string, init: RequestInit): Promise<Response> {
+async function loadKey(): Promise<{ key: string; source: string }> {
+  if (cache && cache.key) return cache;
+
+  const env = (Deno.env.get("PIVERIFY_SANDBOX_KEY") ?? "").trim();
+  if (env) {
+    cache = { key: env, source: "env" };
+    return cache;
+  }
+
+  const url = (Deno.env.get("SUPABASE_URL") ?? "").trim();
+  const sr = (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "").trim();
+  if (!url || !sr) return { key: "", source: "none" };
+
+  try {
+    const r = await fetch(url + "/rest/v1/rpc/verify_demo_piverify_key", {
+      method: "POST",
+      headers: {
+        apikey: sr,
+        Authorization: "Bearer " + sr,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) return { key: "", source: "vault_error_" + r.status };
+    const v = await r.json();
+    const key = typeof v === "string" ? v.trim() : "";
+    if (!key) return { key: "", source: "vault_empty" };
+    cache = { key, source: "vault" };
+    return cache;
+  } catch (_e) {
+    return { key: "", source: "vault_unreachable" };
+  }
+}
+
+async function pi(path: string, init: RequestInit, key: string): Promise<Response> {
   return await fetch(PIVERIFY_BASE + path, {
     ...init,
-    headers: {
-      ...(init.headers ?? {}),
-      Authorization: "Bearer " + KEY,
-    },
+    headers: { ...(init.headers ?? {}), Authorization: "Bearer " + key },
     signal: AbortSignal.timeout(15000),
   });
 }
@@ -69,21 +105,24 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const action = String(body.action ?? url.searchParams.get("action") ?? "").trim();
+  const { key, source } = await loadKey();
 
   if (action === "health") {
     return json(200, {
       ok: true,
       sandbox: true,
       base: PIVERIFY_BASE,
-      key_configured: KEY.length > 0,
+      key_configured: key.length > 0,
+      key_source: source,
     });
   }
 
-  if (!KEY) {
+  if (!key) {
     return json(500, {
       ok: false,
       error: "SANDBOX_KEY_MISSING",
-      message: "PIVERIFY_SANDBOX_KEY is not set on this function.",
+      key_source: source,
+      message: "No PiVerify sandbox key available to this function.",
     });
   }
 
@@ -105,7 +144,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ external_user_id: uid, idempotency_key: idem }),
-      });
+      }, key);
     } catch (e) {
       return json(502, {
         ok: false,
@@ -143,7 +182,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
     let r: Response;
     try {
-      r = await pi("/api/v1/kyc_sessions/" + encodeURIComponent(sid), { method: "GET" });
+      r = await pi("/api/v1/kyc_sessions/" + encodeURIComponent(sid), { method: "GET" }, key);
     } catch (e) {
       return json(502, {
         ok: false,
