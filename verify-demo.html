@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EB">
+<meta name="robots" content="noindex,nofollow">
+<title>ZOOX · تجربة توثيق البائع (Sandbox)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ZOOX — verify-demo.html
+   Standalone sandbox trial of the PiVerify seller verification.
+   Same design tokens as the live app; touches nothing live.
+   ============================================================ */
+:root{
+  --bg:#F7F3EB; --bg2:#EFE9DC; --card:#FFFFFF; --card2:#FCFAF5;
+  --ink:#101B16; --ink2:#41544B; --mut:#8B978F;
+  --brand:#0B3A2C; --brand2:#165A43; --mint:#E4EFE7; --mint2:#CFE3D6;
+  --accent:#DE5F2B; --accent2:#C74E1D; --accent-soft:#FBEBE2;
+  --gold:#BE9440; --gold-soft:#F8F0DC;
+  --line:#E8E0D1; --line2:#D9CEB8;
+  --sh1:0 1px 2px rgba(16,27,22,.05),0 6px 18px rgba(16,27,22,.055);
+  --sh2:0 2px 8px rgba(16,27,22,.07),0 18px 40px rgba(16,27,22,.11);
+  --r:22px; --r2:28px;
+  --safe:env(safe-area-inset-bottom,0px);
+  --font:"IBM Plex Sans Arabic",-apple-system,"SF Arabic","Geeza Pro","Segoe UI",system-ui,sans-serif;
+  --display:"Archivo","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:var(--font);background:var(--bg2);color:var(--ink);
+  display:flex;justify-content:center;align-items:stretch;
+  -webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5;
+}
+#app{width:100%;max-width:460px;min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;position:relative}
+@media(min-width:760px){
+  body{padding:24px 0;background:radial-gradient(900px 500px at 20% 0%,#FBF7EF 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#EFE4D2 0%,transparent 55%),#E7E0D1}
+  #app{border-radius:38px;box-shadow:0 40px 90px rgba(16,27,22,.22),0 2px 0 #fff inset;border:1px solid rgba(16,27,22,.08);min-height:0;height:calc(100vh - 48px);max-height:900px;overflow:hidden}
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.i{width:22px;height:22px;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i.s{width:18px;height:18px}
+.i.xs{width:14px;height:14px;stroke-width:2.2}
+.i.fill{fill:currentColor;stroke:none}
+
+/* ---------- sandbox banner ---------- */
+.sbx{
+  position:sticky;top:0;z-index:40;background:var(--gold-soft);border-bottom:1px solid #E6D3A6;
+  padding:9px 16px 10px;display:flex;gap:9px;align-items:flex-start;
+  box-shadow:0 2px 10px rgba(190,148,64,.16);
+}
+.sbx .tag{
+  flex:none;background:var(--gold);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;
+  padding:3px 7px;border-radius:6px;margin-top:1px;direction:ltr;
+}
+.sbx b{display:block;font-size:12.5px;line-height:1.45;color:#5C4413}
+.sbx span.t{font-size:11.5px;line-height:1.5;color:#7A5F26;display:block;margin-top:1px}
+
+/* ---------- header ---------- */
+.top{padding:16px 20px 6px;display:flex;align-items:flex-start;gap:10px}
+.wordmark{direction:ltr;font-family:var(--display);font-weight:900;font-size:30px;line-height:.84;letter-spacing:-.055em;text-transform:uppercase;color:var(--ink)}
+.wordmark span{color:var(--accent)}
+.wm-sub{display:block;font-size:10.5px;font-weight:600;color:var(--mut);margin-top:4px}
+.top .sp{flex:1}
+.pill{font-size:10.5px;font-weight:700;color:var(--brand);background:var(--mint);border:1px solid var(--mint2);border-radius:8px;padding:4px 8px;white-space:nowrap;margin-top:4px}
+
+.screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:34px}
+.wrap{padding:0 20px}
+h1{font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.4px}
+h2{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.sub{color:var(--ink2);font-size:13.5px;line-height:1.75}
+.mut{color:var(--mut)}
+.sec{padding:26px 20px 10px}
+.sec h2{font-size:17px}
+.sec .sub{font-size:12.5px;margin-top:3px}
+
+/* ---------- chips (same as the live app) ---------- */
+.vchip{display:inline-flex;align-items:center;gap:4px;margin-inline-start:7px;font-size:10.5px;font-weight:700;color:var(--brand);background:var(--mint);padding:2px 7px;border-radius:7px;vertical-align:middle}
+.vchip .i{width:11px;height:11px;stroke-width:2.6}
+.nvchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;color:var(--mut);background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:1px 6px;white-space:nowrap;flex:none}
+.pnchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#8A5A12;background:var(--gold-soft);border:1px solid #EBD9AE;border-radius:7px;padding:1px 7px;white-space:nowrap;flex:none}
+.pnchip .i{width:11px;height:11px;stroke-width:2.4}
+
+/* ---------- seller card ---------- */
+.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--sh1)}
+.scard.st-approved{border-color:var(--mint2);box-shadow:0 0 0 3px rgba(22,90,67,.07),var(--sh1)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;border-radius:17px;background:linear-gradient(150deg,#2C6E52,#0B3A2C);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;position:relative}
+.av .seal{position:absolute;inset-inline-end:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--brand2);color:#fff;display:none;place-items:center;border:2px solid var(--card)}
+.scard.st-approved .av .seal{display:grid}
+.who2{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.nm{font-weight:700;font-size:16px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.meta{font-size:11.5px;color:var(--mut)}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.drow:last-of-type{border-bottom:0}
+.drow span{color:var(--ink2)}
+.drow b{font-weight:600;font-size:12.5px;text-align:end;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.drow code{font-family:var(--mono);font-size:11px;color:var(--brand);background:var(--mint);border-radius:6px;padding:2px 6px;direction:ltr;display:inline-block}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border-radius:15px;padding:14px 20px;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(222,95,43,.32),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .12s,filter .12s}
+.btn:active{transform:translateY(1px) scale(.995);filter:brightness(.97)}
+.btn .i{width:19px;height:19px;stroke-width:2.1}
+.btn.w{display:flex;width:100%}
+.btn.g{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(11,58,44,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.o{background:var(--card);color:var(--ink);border:1.5px solid var(--line2);box-shadow:var(--sh1)}
+.btn.sm{padding:10px 15px;font-size:13px;border-radius:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-row{display:flex;gap:9px;margin-top:14px}
+.btn-row>*{flex:1}
+
+/* ---------- steps ---------- */
+.steps{display:flex;gap:8px;margin-top:14px}
+.step{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:center}
+.step b{display:block;font-size:10.5px;color:var(--ink2);font-weight:600}
+.step i{display:block;font-style:normal;font-size:10px;color:var(--mut);margin-top:2px}
+.step.on{background:var(--mint);border-color:var(--mint2)}
+.step.on b{color:var(--brand)}
+.step.done{background:var(--mint);border-color:var(--mint2)}
+.step.done b{color:var(--brand)}
+
+/* ---------- notice / result ---------- */
+.note{display:flex;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.note .i{color:var(--brand2);margin-top:2px}
+.note.warn{background:var(--accent-soft);border-color:#F0CDB8;color:#7A3A1B}
+.note.warn .i{color:var(--accent)}
+.note.ok{background:var(--mint);border-color:var(--mint2);color:var(--brand)}
+.note.ok .i{color:var(--brand2)}
+.mono{font-family:var(--mono);font-size:11px;direction:ltr;unicode-bidi:embed;word-break:break-all}
+
+/* ---------- buyer listing preview ---------- */
+.toggle{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;margin:12px 0 12px}
+.toggle button{font-size:12px;font-weight:700;color:var(--ink2);padding:7px 12px;border-radius:9px}
+.toggle button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+.pc{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh1);border:1px solid var(--line);position:relative}
+.pc .ph{position:relative;aspect-ratio:4/3.1;background:linear-gradient(150deg,#DDEBE0,#C6DCCC 55%,#B4D0BC);display:grid;place-items:center;color:#5C8570}
+.pc .ph .i{width:64px;height:64px;stroke-width:1.2;opacity:.55}
+.pc .ph .tag{position:absolute;top:10px;inset-inline-start:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);color:#101B16;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:9px;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.pc .ph .tag .i{width:11px;height:11px;stroke-width:2.4;opacity:1}
+.pc .pb{padding:12px 13px 14px}
+.pc .pt{font-weight:600;font-size:13.5px;line-height:1.45}
+.pc .pr{display:flex;align-items:baseline;gap:4px;margin-top:5px}
+.pc .pr b{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.pc .pr small{font-size:12px;color:var(--mut);font-weight:600}
+.pc .seller{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--mut)}
+.pc .seller .av{width:24px;height:24px;border-radius:8px;font-size:11px}
+.pc .seller .nm2{color:var(--ink);font-weight:600;font-size:11.5px;display:flex;align-items:center;gap:2px}
+.hidden{display:none!important}
+
+/* ---------- technical ---------- */
+details.tech{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details.tech summary{font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech[open] summary{margin-bottom:9px}
+details.tech ul{margin:0;padding-inline-start:16px}
+details.tech li{font-size:12px;line-height:1.8;color:var(--ink2)}
+details.tech pre{font-family:var(--mono);font-size:10.5px;direction:ltr;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;color:var(--ink2);margin-top:9px}
+.foot{text-align:center;font-size:10.5px;color:var(--mut);padding:24px 20px 6px;line-height:1.9}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;transform:translateY(8px)}
+#toast.on{opacity:1;transform:none}
+#toast div{background:#101B16;color:#fff;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:12px;box-shadow:var(--sh2);max-width:86%}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:sp .7s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="sbx">
+    <span class="tag">SANDBOX</span>
+    <div>
+      <b>تجربة تجريبية — مش تحقق هوية حقيقي</b>
+      <span class="t">دي بيئة PiVerify التجريبية (Sandbox). كل النتائج محاكاة، مفيش بيانات بتتحفظ، ومفيش أي ربط بالتطبيق الحقيقي.</span>
+    </div>
+  </div>
+
+  <div class="top">
+    <div>
+      <span class="wordmark">ZOOX<span>.</span></span>
+      <span class="wm-sub">توثيق البائع · تجربة</span>
+    </div>
+    <div class="sp"></div>
+    <span class="pill">Sandbox</span>
+  </div>
+
+  <div class="screen" id="screen">
+
+    <div class="wrap" style="padding-top:8px">
+      <h1>وثّق حسابك كبائع</h1>
+      <p class="sub" style="margin-top:8px">التوثيق بيقول للمشتري إن اللي بيبيع شخص حقيقي. جرّب الرحلة كاملة هنا: من زرار التوثيق، لصفحة PiVerify، لحد ما العلامة تظهر على إعلاناتك.</p>
+    </div>
+
+    <div class="wrap" style="margin-top:16px">
+      <div class="scard" id="sellerCard">
+        <div class="who">
+          <div class="av">م
+            <span class="seal"><svg class="i xs" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          </div>
+          <div class="who2">
+            <span class="nm">محمد صلاح <span id="chip"></span></span>
+            <span class="meta">@mohamed · عضو من 2026 · 4.8 ★ (12)</span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="drow"><span>حالة التوثيق</span><b id="stTxt">غير موثّق</b></div>
+          <div class="drow"><span>جلسة PiVerify</span><b id="sessTxt">لسه ما بدأتش</b></div>
+          <div class="drow"><span>آخر تحديث</span><b id="updTxt">—</b></div>
+        </div>
+
+        <div id="action"></div>
+
+        <div class="steps" id="steps">
+          <div class="step" id="st1"><b>١ · جلسة</b><i>السيرفر بيسأل PiVerify</i></div>
+          <div class="step" id="st2"><b>٢ · تحقق</b><i>صفحة PiVerify</i></div>
+          <div class="step" id="st3"><b>٣ · النتيجة</b><i>الكارت بيتحدّث</i></div>
+        </div>
+      </div>
+
+      <div id="feedback" style="margin-top:12px"></div>
+    </div>
+
+    <div class="sec">
+      <h2>شكل إعلانك عند المشتري</h2>
+      <p class="sub">الفرق اللي التوثيق بيعمله في صفحة الإعلان.</p>
+    </div>
+    <div class="wrap">
+      <div class="toggle">
+        <button id="tglBefore" class="on" type="button">قبل التوثيق</button>
+        <button id="tglAfter" type="button">بعد التوثيق</button>
+      </div>
+
+      <div class="pc">
+        <div class="ph">
+          <svg class="i" viewBox="0 0 24 24"><path d="M10 5.5c0 1.4-1.1 2.5-2.5 2.5S5 6.9 5 5.5 6.1 3 7.5 3 10 4.1 10 5.5zM19 5.5c0 1.4-1.1 2.5-2.5 2.5S14 6.9 14 5.5 15.1 3 16.5 3 19 4.1 19 5.5zM4.5 13c0 1.4-1.1 2.5-2.5 2.5S0 14.4 0 13s1.1-2.5 2.5-2.5S4.5 11.6 4.5 13zM24 13c0 1.4-1.1 2.5-2.5 2.5S19 14.4 19 13s1.1-2.5 2.5-2.5S24 11.6 24 13zM12 10c-3 0-6 2.6-6 5.5 0 1.9 1.5 3.5 3.5 3.5 1 0 1.8-.4 2.5-.9.7.5 1.5.9 2.5.9 2 0 3.5-1.6 3.5-3.5 0-2.9-3-5.5-6-5.5z"/></svg>
+          <span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg> مميز</span>
+        </div>
+        <div class="pb">
+          <div class="pt">جيرمن شيبرد · ذكر · ٦ شهور · متطعّم</div>
+          <div class="pr"><b>3500</b><small>π</small></div>
+          <div class="seller">
+            <span class="av">م</span>
+            <span class="nm2">محمد صلاح <span id="buyerChip"></span></span>
+            <span style="margin-inline-start:auto">القاهرة</span>
+          </div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:12px" id="buyerNote"></div>
+    </div>
+
+    <div class="sec">
+      <h2>إيه الحقيقي وإيه المحاكاة؟</h2>
+    </div>
+    <div class="wrap">
+      <details class="tech">
+        <summary><svg class="i s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.6"/></svg> تفاصيل تقنية</summary>
+        <ul>
+          <li><b>حقيقي:</b> الجلسة بتتعمل فعلًا من سيرفرنا على PiVerify Sandbox بمفتاح <span class="mono">sbx_</span> محفوظ في السيرفر — مفيش مفتاح في الصفحة دي.</li>
+          <li><b>حقيقي:</b> صفحة التحقق اللي بتفتحها هي صفحة PiVerify نفسها، والحالة اللي بتوصل هنا بتُقرأ من <span class="mono">GET /api/v1/kyc_sessions/:id</span>.</li>
+          <li><b>محاكاة:</b> الكاميرا والـ ID والـ liveness كلهم واجهات تجريبية، والنتيجة بتختارها انت بنفسك في الخطوة ٥ (Approve / Reject).</li>
+          <li><b>مش موجود:</b> مفيش webhook، ولا حفظ للحالة في قاعدة بيانات، ولا أي علاقة بحساب البائع الحقيقي في ZOOX.</li>
+        </ul>
+        <pre id="rawBox">لا توجد جلسة بعد.</pre>
+      </details>
+      <p class="foot">ZOOX · تجربة توثيق البائع · PiVerify Sandbox<br>صفحة مستقلة تمامًا عن التطبيق الحقيقي</p>
+    </div>
+
+  </div>
+</div>
+<div id="toast"><div></div></div>
+<script>
+(function(){
+  var FN = "https://ywcutotzsaewwfaoqykj.supabase.co/functions/v1/verify-demo";
+  var LS = "zoox-verify-demo-v1";
+  var TEST_USERS = [
+    { id: "zoox-demo-seller-a", label: "مستخدم أ" },
+    { id: "zoox-demo-seller-b", label: "مستخدم ب" },
+    { id: "zoox-demo-seller-c", label: "مستخدم ج" }
+  ];
+  var state = { phase: "idle", session: null, err: "", userId: TEST_USERS[0].id, poll: null, since: 0 };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
+  var ICON = {
+    shield: '<svg class="i" viewBox="0 0 24 24"><path d="M12 20.8s7-3.3 7-9V5.7L12 3.1 5 5.7v6.1c0 5.7 7 9 7 9z"/><path d="m9.1 11.7 2.2 2.2 4-4.1"/></svg>',
+    verified: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.2 2.5 2.5 4.7-4.9"/></svg>',
+    check: '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    x: '<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    clock: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 2"/></svg>',
+    ext: '<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M19 14v4.5A1.5 1.5 0 0 1 17.5 20h-12A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5H10"/></svg>',
+    refresh: '<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/></svg>',
+    info: '<svg class="i s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.6"/></svg>'
+  };
+
+  function nowTxt(){
+    try { return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+    catch(e){ return new Date().toLocaleTimeString(); }
+  }
+  function toast(msg){
+    var t = $("toast"); t.firstChild.textContent = msg; t.classList.add("on");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 3200);
+  }
+  function save(){
+    try {
+      localStorage.setItem(LS, JSON.stringify({ phase: state.phase, session: state.session, userId: state.userId }));
+    } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(LS); if(!raw) return false;
+      var d = JSON.parse(raw);
+      if(!d || !d.phase) return false;
+      state.phase = d.phase; state.session = d.session || null;
+      if(d.userId) state.userId = d.userId;
+      return !!state.session;
+    } catch(e){ return false; }
+  }
+  function reset(){
+    stopPoll();
+    state.phase = "idle"; state.session = null; state.err = ""; state.since = 0;
+    try { localStorage.removeItem(LS); } catch(e){}
+    render();
+  }
+
+  function api(action, body){
+    return fetch(FN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ action: action }, body || {}))
+    }).then(function(r){ return r.json().catch(function(){ return { ok: false, error: "BAD_RESPONSE" }; }); });
+  }
+
+  function create(){
+    if(state.phase === "creating") return;
+    state.phase = "creating"; state.err = ""; render();
+    var uid = state.userId;
+    api("create", { external_user_id: uid, idempotency_key: "zoox-demo-" + uid + "-" + Date.now() })
+      .then(function(d){
+        if(!d || !d.ok || !d.id){
+          state.phase = "error";
+          state.err = (d && (d.message || d.error)) || "مش عارف أعمل الجلسة دلوقتي.";
+          render(); return;
+        }
+        state.session = d; state.phase = "pending"; state.since = Date.now(); save(); render(); startPoll();
+      })
+      .catch(function(e){
+        state.phase = "error"; state.err = "الاتصال بالسيرفر فشل: " + (e && e.message ? e.message : e); render();
+      });
+  }
+
+  function poll(manual){
+    if(!state.session || !state.session.id) return Promise.resolve();
+    if(state.phase !== "pending" && !manual) return Promise.resolve();
+    return api("status", { session_id: state.session.id }).then(function(d){
+      if(!d || !d.ok) return;
+      state.session.status = d.status;
+      state.session.rejection_reason = d.rejection_reason || null;
+      state.session.allowed_action = d.allowed_action || null;
+      state.session.updated_at = d.updated_at || state.session.updated_at;
+      var s = String(d.status || "");
+      if(s === "approved"){ state.phase = "approved"; stopPoll(); save(); render(); toast("تم التوثيق ✓ (نتيجة محاكاة)"); }
+      else if(s === "rejected"){ state.phase = "rejected"; stopPoll(); save(); render(); toast("التحقق اترفض (نتيجة محاكاة)"); }
+      else if(s === "failed" || s === "expired"){ state.phase = "rejected"; stopPoll(); save(); render(); }
+      else { save(); render(); }
+    }).catch(function(){});
+  }
+  function startPoll(){
+    stopPoll();
+    state.poll = setInterval(function(){
+      if(Date.now() - state.since > 20 * 60 * 1000){ stopPoll(); return; }
+      poll(false);
+    }, 3000);
+  }
+  function stopPoll(){ if(state.poll){ clearInterval(state.poll); state.poll = null; } }
+
+  function chipHTML(){
+    if(state.phase === "approved") return '<span class="vchip">' + ICON.check + 'موثّق</span>';
+    if(state.phase === "pending" || state.phase === "creating") return '<span class="pnchip">' + ICON.clock + 'قيد المراجعة</span>';
+    return '<span class="nvchip">غير موثّق</span>';
+  }
+
+  function actionHTML(){
+    var p = state.phase;
+    if(p === "idle"){
+      return '<div class="btn-row" style="margin-top:14px">' +
+        '<button class="btn w" id="btnStart" type="button">' + ICON.shield + 'وثّق حسابك</button></div>' +
+        '<div class="note" style="margin-top:12px">' + ICON.info +
+        '<div>هنعمل جلسة تحقق على PiVerify Sandbox ونفتحلك صفحتها. الخطوات تجريبية وبتختار النتيجة بنفسك في الآخر.</div></div>';
+    }
+    if(p === "creating"){
+      return '<div class="btn-row" style="margin-top:14px"><button class="btn w" disabled><span class="spin"></span> بنعمل الجلسة…</button></div>';
+    }
+    if(p === "pending"){
+      var u = state.session && state.session.hosted_flow_url ? state.session.hosted_flow_url : "#";
+      return '<a class="btn g w" style="margin-top:14px" href="' + esc(u) + '" target="_blank" rel="noopener">' + ICON.ext + 'افتح صفحة التحقق</a>' +
+        '<div class="btn-row">' +
+          '<button class="btn o sm" id="btnRefresh" type="button">' + ICON.refresh + 'حدّث الحالة</button>' +
+          '<button class="btn o sm" id="btnReset" type="button">ابدأ من جديد</button>' +
+        '</div>' +
+        '<div class="note warn" style="margin-top:12px">' + ICON.clock +
+        '<div>صفحة PiVerify اتفتحت في تاب تاني. كمّل الخطوات هناك لحد الخطوة ٥ واختار <b>Approve</b> أو <b>Reject</b>، وبعدين ارجع هنا — الكارت بيتحدّث لوحده.</div></div>';
+    }
+    if(p === "approved"){
+      return '<div class="note ok" style="margin-top:14px">' + ICON.check +
+        '<div><b>تم التوثيق.</b> العلامة ظهرت على حسابك وعلى إعلاناتك. (نتيجة محاكاة — مفيش فحص هوية حقيقي اتعمل.)</div></div>' +
+        '<div class="btn-row">' +
+          '<button class="btn g sm" id="btnSeeBuyer" type="button">شوف الإعلان كمشتري</button>' +
+          '<button class="btn o sm" id="btnReset" type="button">ابدأ من جديد</button>' +
+        '</div>';
+    }
+    if(p === "rejected"){
+      var why = state.session && state.session.rejection_reason ? state.session.rejection_reason : "مفيش سبب محدد من الـ sandbox.";
+      var st = state.session && state.session.status ? state.session.status : "";
+      return '<div class="note warn" style="margin-top:14px">' + ICON.x +
+        '<div><b>التحقق ما نجحش' + (st && st !== "rejected" ? " (" + esc(st) + ")" : "") + '.</b><br>السبب: ' + esc(why) + '<br>ده نتيجة محاكاة من الـ sandbox، مش رفض حقيقي.</div></div>' +
+        '<div class="btn-row">' +
+          '<button class="btn sm" id="btnStart" type="button">' + ICON.refresh + 'جرّب تاني</button>' +
+          '<button class="btn o sm" id="btnReset" type="button">ابدأ من جديد</button>' +
+        '</div>';
+    }
+    return '<div class="note warn" style="margin-top:14px">' + ICON.info +
+      '<div><b>حصلت مشكلة.</b><br>' + esc(state.err || "حاول تاني.") + '</div></div>' +
+      '<div class="btn-row"><button class="btn sm" id="btnStart" type="button">' + ICON.refresh + 'جرّب تاني</button></div>';
+  }
+
+  function render(){
+    $("chip").innerHTML = chipHTML();
+    $("buyerChip").innerHTML = chipHTML();
+
+    var card = $("sellerCard");
+    card.className = "scard" + (state.phase === "approved" ? " st-approved" : "");
+
+    var stTxt = "غير موثّق";
+    if(state.phase === "creating" || state.phase === "pending") stTxt = "قيد المراجعة";
+    else if(state.phase === "approved") stTxt = "موثّق";
+    else if(state.phase === "rejected") stTxt = "مرفوض";
+    $("stTxt").textContent = stTxt;
+
+    var sess = state.session;
+    $("sessTxt").innerHTML = sess && sess.id ? '<code>' + esc(sess.id) + '</code>' : "لسه ما بدأتش";
+    $("updTxt").textContent = sess && sess.updated_at ? new Date(sess.updated_at).toLocaleString("ar-EG") : (sess ? nowTxt() : "—");
+
+    $("action").innerHTML = actionHTML();
+
+    $("st1").className = "step" + (sess ? " done" : (state.phase === "creating" ? " on" : ""));
+    $("st2").className = "step" + (state.phase === "pending" ? " on" : (sess && (state.phase === "approved" || state.phase === "rejected") ? " done" : ""));
+    $("st3").className = "step" + (state.phase === "approved" || state.phase === "rejected" ? " done" : "");
+
+    var fb = $("feedback");
+    if(state.phase === "pending"){
+      fb.innerHTML = '<div class="note">' + ICON.info + '<div>بتسأل PiVerify كل ٣ ثواني عن الحالة. لو قفلت الصفحة ورجعت، الحالة بتترجع من جديد — الجلسة محفوظة عندك في المتصفح.</div></div>';
+    } else if(state.phase === "approved"){
+      fb.innerHTML = '<div class="note ok">' + ICON.verified + '<div>الحالة اللي فوق جاية من <span class="mono">GET /api/v1/kyc_sessions/' + esc(sess.id) + '</span> وطلعت <b>approved</b>.</div></div>';
+    } else if(state.phase === "idle"){
+      fb.innerHTML = '<div class="note">' + ICON.info + '<div><b>مستخدم تجريبي:</b> <span class="mono">' + esc(state.userId) + '</span><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
+        TEST_USERS.map(function(t){ return '<button type="button" data-uid="' + t.id + '" class="btn o sm" style="padding:5px 10px;font-size:11px;border-radius:9px' + (t.id === state.userId ? ';border-color:var(--brand);color:var(--brand);font-weight:700' : '') + '">' + t.label + '</button>'; }).join("") +
+        '</div></div></div>';
+    } else { fb.innerHTML = ""; }
+
+    $("buyerNote").innerHTML = state.phase === "approved"
+      ? ICON.check + '<div>المشتري بيشوف علامة <b>موثّق</b> جنب اسمك. التوثيق بيقلل الأسئلة قبل الدفع.</div>'
+      : ICON.info + '<div>المشتري بيشوف <b>غير موثّق</b> جنب اسمك دلوقتي. اضغط «وثّق حسابك» فوق وشوف الفرق.</div>';
+
+    $("rawBox").textContent = sess ? JSON.stringify(sess, null, 2) : "لا توجد جلسة بعد.";
+
+    var b = $("btnStart"); if(b) b.onclick = create;
+    var rf = $("btnRefresh"); if(rf) rf.onclick = function(){ rf.innerHTML = '<span class="spin" style="border-color:rgba(16,27,22,.2);border-top-color:#101B16"></span> بنحدّث…'; poll(true).then(function(){ render(); }); };
+    var rs = $("btnReset"); if(rs) rs.onclick = reset;
+    var sb = $("btnSeeBuyer"); if(sb) sb.onclick = function(){ setToggle(true); $("tglBefore").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    var uids = document.querySelectorAll("[data-uid]");
+    for(var i = 0; i < uids.length; i++){
+      uids[i].onclick = function(){ state.userId = this.getAttribute("data-uid"); render(); };
+    }
+
+    document.body.setAttribute("data-phase", state.phase);
+  }
+
+  function setToggle(after){
+    $("tglBefore").className = after ? "" : "on";
+    $("tglAfter").className = after ? "on" : "";
+    $("buyerChip").innerHTML = after ? '<span class="vchip">' + ICON.check + 'موثّق</span>' : '<span class="nvchip">غير موثّق</span>';
+  }
+
+  $("tglBefore").onclick = function(){ setToggle(false); };
+  $("tglAfter").onclick = function(){ setToggle(true); };
+
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible" && state.phase === "pending") poll(true); });
+  window.addEventListener("focus", function(){ if(state.phase === "pending") poll(true); });
+
+  var had = load();
+  render();
+  setToggle(state.phase === "approved");
+  if(had && state.phase === "pending"){ startPoll(); poll(true); }
+})();
+</script>
+</body>
+</html>
