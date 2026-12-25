@@ -5,7 +5,7 @@ This folder is a record of what is live, not a deploy pipeline.
 
 | Function | Project | Deployed | Captured |
 | --- | --- | --- | --- |
-| `zoo-post-listing` | `ywcutotzsaewwfaoqykj` | v28, ACTIVE | 2026-12-21 |
+| `zoo-post-listing` | `ywcutotzsaewwfaoqykj` | v29, ACTIVE | 2026-12-25 |
 | `verify-demo` | `ywcutotzsaewwfaoqykj` | v2, ACTIVE, `verify_jwt` false | 2026-12-23 |
 | `pi-auth` | not deployed in this project | - | not captured, see below |
 
@@ -64,3 +64,26 @@ only create free, simulated sandbox sessions.
 When production access lands this function and `verify-demo.html` are throwaway. Real
 verification belongs in `zoo-post-listing` (or a successor) with a webhook, a `live_` key,
 and `verification_status` written to the seller's profile.
+
+## Seller verification (manual, owner-reviewed)
+
+Added in v29. The app no longer waits for PiVerify: a seller asks to be verified,
+the owner checks the seller himself on the phone number the seller gives, and
+approves or rejects from inside the app. No ID documents are collected or stored.
+
+Actions on `zoo-post-listing` (all require the Pi access token, `p_token`):
+
+| Action | Who | What |
+| --- | --- | --- |
+| `vreq-create` | any signed-in seller | `p_phone` (8-15 digits). Creates a `verification_requests` row with `status='pending'` and sets `profiles.verification_status='pending'`. Re-sending while pending updates the phone on the open request. |
+| `vreq-mine` | any signed-in seller | Returns `profiles.verification_status` and the seller's newest request (phone, status, created_at, reviewed_at, note). |
+| `vreq-list` | owner only (`app_secrets.OWNER_UID`) | `p_status` = pending / approved / rejected. Returns requests joined with the seller's name, city, active listing count, plus counts per status. |
+| `vreq-review` | owner only | `p_request_id`, `p_decision` (approved / rejected), `p_note`. Writes `status`, `reviewed_at`, `reviewed_by` (owner username) on the request and mirrors the decision into `profiles.verification_status`. |
+
+The badge in the app (`vChip`) shows موثّق only when `profiles.verification_status = 'approved'`;
+anything else shows غير موثّق. `profiles.verified` / `verified_until` remain the separate
+paid-membership flag and are untouched by this flow.
+
+`verification_requests` is service-role only: RLS is on with no policies, and the table
+holds the phone number, so the browser never reads it directly. The public status is
+`profiles.verification_status` (readable through the existing `profiles` read policy).

@@ -80,7 +80,11 @@ const ACT = [
   'search-list',
   'search-delete',
   'sale-buyers',
-  'sale-confirm-receipt'
+  'sale-confirm-receipt',
+  'vreq-create',
+  'vreq-mine',
+  'vreq-list',
+  'vreq-review'
 ];
 const MSGMAX = 1000;
 const MSGRATE = 60;
@@ -1525,6 +1529,164 @@ Deno.serve(async (q)=>{
         id: rid,
         status: dec,
         hidden: hiddenR
+      });
+    }
+    if (act === 'vreq-create') {
+      let vph;
+      try {
+        vph = ph(p.p_phone);
+      } catch  {
+        return f(400, 'BAD_FIELD', 'p_phone: 8 to 15 digits, optional leading +.');
+      }
+      if (!vph) return f(400, 'BAD_FIELD', 'Send the WhatsApp number a seller can be reached on.');
+      const pr0 = await db.from('profiles').select('verification_status').eq('id', sid).limit(1);
+      if (pr0.error) return f(500, 'SERVER_ERROR', 'profiles read: ' + pr0.error.message, 'SERVER_ERROR_PROFILE');
+      const cur = s(pr0.data && pr0.data[0] ? pr0.data[0].verification_status : '');
+      if (cur === 'approved') return j(200, {
+        ok: true,
+        already: true,
+        status: 'approved'
+      });
+      const lastV = await db.from('verification_requests').select('id,status').eq('user_id', sid).order('created_at', {
+        ascending: false
+      }).limit(1);
+      if (lastV.error) return f(500, 'SERVER_ERROR', 'verification read: ' + lastV.error.message, 'SERVER_ERROR_VERIFY');
+      const L0 = lastV.data && lastV.data.length ? lastV.data[0] : null;
+      if (L0 && s(L0.status) === 'pending') {
+        const upV = await db.from('verification_requests').update({
+          phone: vph
+        }).eq('id', String(L0.id)).select('id').limit(1);
+        if (upV.error) return f(500, 'SERVER_ERROR', 'verification update: ' + upV.error.message, 'SERVER_ERROR_VERIFY');
+        return j(200, {
+          ok: true,
+          already: true,
+          status: 'pending',
+          id: L0.id,
+          updated: true
+        });
+      }
+      const insV = await db.from('verification_requests').insert({
+        user_id: sid,
+        phone: vph,
+        status: 'pending'
+      }).select('id,created_at').limit(1);
+      if (insV.error) return f(500, 'SERVER_ERROR', 'verification insert: ' + insV.error.message, 'SERVER_ERROR_VERIFY');
+      const upP = await db.from('profiles').update({
+        verification_status: 'pending'
+      }).eq('id', sid).select('id').limit(1);
+      if (upP.error) return f(500, 'SERVER_ERROR', 'profiles update: ' + upP.error.message, 'SERVER_ERROR_PROFILE');
+      const rowV = insV.data && insV.data.length ? insV.data[0] : null;
+      return j(200, {
+        ok: true,
+        status: 'pending',
+        id: rowV ? rowV.id : null,
+        created_at: rowV ? rowV.created_at : new Date().toISOString()
+      });
+    }
+    if (act === 'vreq-mine') {
+      const pr1 = await db.from('profiles').select('verification_status').eq('id', sid).limit(1);
+      if (pr1.error) return f(500, 'SERVER_ERROR', 'profiles read: ' + pr1.error.message, 'SERVER_ERROR_PROFILE');
+      const rq = await db.from('verification_requests').select('id,phone,status,created_at,reviewed_at,note').eq('user_id', sid).order('created_at', {
+        ascending: false
+      }).limit(1);
+      if (rq.error) return f(500, 'SERVER_ERROR', 'verification read: ' + rq.error.message, 'SERVER_ERROR_VERIFY');
+      const st1 = s(pr1.data && pr1.data[0] ? pr1.data[0].verification_status : '') || 'not_started';
+      return j(200, {
+        ok: true,
+        status: st1,
+        request: rq.data && rq.data.length ? rq.data[0] : null
+      });
+    }
+    if (act === 'vreq-list' || act === 'vreq-review') {
+      const ownV = await ownerUid(db);
+      if (!ownV || String(ownV) !== String(uid)) return f(403, 'NOT_OWNER', 'Only the app owner can review seller verification.');
+      if (act === 'vreq-list') {
+        const want = one(s(p.p_status), [
+          'pending',
+          'approved',
+          'rejected'
+        ]) ? s(p.p_status) : 'pending';
+        const lrV = await db.from('verification_requests').select('id,user_id,phone,status,created_at,reviewed_at,reviewed_by,note').eq('status', want).order('created_at', {
+          ascending: want === 'pending'
+        }).limit(100);
+        if (lrV.error) return f(500, 'SERVER_ERROR', 'verification read: ' + lrV.error.message, 'SERVER_ERROR_VERIFY');
+        const rowsV = lrV.data || [];
+        const idsV = Array.from(new Set(rowsV.map((x)=>String(x.user_id || '')).filter((x)=>U.test(x))));
+        const profV = {};
+        if (idsV.length) {
+          const pqV = await db.from('profiles').select('id,username,display_name,city,created_at').in('id', idsV).limit(100);
+          if (!pqV.error && pqV.data) for (const x of pqV.data)profV[String(x.id)] = x;
+        }
+        const cntV = {};
+        if (idsV.length) {
+          const lqV = await db.from('listings').select('seller_id').in('seller_id', idsV).eq('status', 'active').limit(500);
+          if (!lqV.error && lqV.data) for (const x of lqV.data)cntV[String(x.seller_id)] = (cntV[String(x.seller_id)] || 0) + 1;
+        }
+        const countsV = {};
+        for (const stV of [
+          'pending',
+          'approved',
+          'rejected'
+        ]){
+          const cqV = await db.from('verification_requests').select('id', {
+            count: 'exact',
+            head: true
+          }).eq('status', stV);
+          countsV[stV] = cqV.count || 0;
+        }
+        return j(200, {
+          ok: true,
+          requests: rowsV.map((x)=>({
+              id: x.id,
+              status: x.status,
+              phone: x.phone,
+              created_at: x.created_at,
+              reviewed_at: x.reviewed_at,
+              reviewed_by: x.reviewed_by,
+              note: x.note,
+              seller_id: x.user_id,
+              username: (profV[String(x.user_id)] || {}).username || '',
+              display_name: (profV[String(x.user_id)] || {}).display_name || '',
+              city: (profV[String(x.user_id)] || {}).city || '',
+              member_since: (profV[String(x.user_id)] || {}).created_at || '',
+              active_listings: cntV[String(x.user_id)] || 0
+            })),
+          counts: countsV
+        });
+      }
+      const ridV = s(p.p_request_id), decV = s(p.p_decision), noteV = s(p.p_note).slice(0, 200);
+      if (!U.test(ridV)) return f(400, 'BAD_FIELD', 'Send p_request_id.');
+      if (!one(decV, [
+        'approved',
+        'rejected'
+      ])) return f(400, 'BAD_FIELD', 'p_decision must be approved or rejected.');
+      const r0V = await db.from('verification_requests').select('id,user_id,status').eq('id', ridV).limit(1);
+      if (r0V.error) return f(500, 'SERVER_ERROR', 'verification read: ' + r0V.error.message, 'SERVER_ERROR_VERIFY');
+      if (!r0V.data || !r0V.data.length) return f(404, 'NOT_FOUND', 'No such verification request.');
+      const R0V = r0V.data[0];
+      let byV = '';
+      try {
+        const oqV = await db.from('profiles').select('username').eq('pi_uid', ownV).limit(1);
+        if (!oqV.error && oqV.data && oqV.data.length) byV = s(oqV.data[0].username);
+      } catch  {}
+      const nowV = new Date().toISOString();
+      const upV2 = await db.from('verification_requests').update({
+        status: decV,
+        reviewed_at: nowV,
+        reviewed_by: byV || 'owner',
+        note: noteV || null
+      }).eq('id', ridV).select('id').limit(1);
+      if (upV2.error) return f(500, 'SERVER_ERROR', 'verification update: ' + upV2.error.message, 'SERVER_ERROR_VERIFY');
+      const upP2 = await db.from('profiles').update({
+        verification_status: decV
+      }).eq('id', String(R0V.user_id)).select('id').limit(1);
+      if (upP2.error) return f(500, 'SERVER_ERROR', 'profiles update: ' + upP2.error.message, 'SERVER_ERROR_PROFILE');
+      return j(200, {
+        ok: true,
+        id: ridV,
+        status: decV,
+        reviewed_by: byV || 'owner',
+        reviewed_at: nowV
       });
     }
     if (act === 'fee-settle-quote' || act === 'fee-settle-approve' || act === 'fee-settle-complete') {
