@@ -872,7 +872,7 @@ ar:{
   cat_all:'الكل',cat_dogs:'كلاب',cat_cats:'قطط',cat_pigeons:'حمام',cat_fish:'أسماك زينة',cat_rabbits:'أرانب',cat_birds:'طيور',
   hero_eyebrow:'مختار هذا الأسبوع',
   hero_h:'بيت فيه حياة',
-  hero_p:'قطط وكلاب من ناس في القاهرة بتشتغل بجد ومحبة.',
+  hero_p:'قطط وكلاب وحمام وأسماك زينة، من ناس في القاهرة بتشتغل بجد ومحبة.',
   hero_cta:'اتفرج على المعروض',
   sec_curated:'مختار بعناية',sec_curated_s:'إعلانات بصور واضحة وبيانات كاملة',
   sec_adopt:'بيدوّر على بيت',sec_adopt_s:'تبنّي مجاني من ملاجئ وأفراد',
@@ -953,7 +953,7 @@ ar:{
   ph_remove:'شيل الصورة',en_text:'النص ده كتبه البائع بالإنجليزي',
   back_home:'ارجع للرئيسية',go_browse:'اتفرج على السوق',
   home_trust_t:'ليه الناس بتثق في ZOOX',
-  about_h:'عن التطبيق',about_b:'ZOOX سوق للقطط والكلاب جوه Pi. الإعلانات بتتنشر على طول من غير مراجعة قبل النشر، ورسوم التطبيق بس هي اللي بتتدفع بـ Pi، والسعر والاستلام بيتفقوا بين البائع والمشتري.',
+  about_h:'عن التطبيق',about_b:'ZOOX سوق للحيوانات الأليفة جوه Pi: قطط، كلاب، حمام، أسماك زينة، أرانب وطيور. الإعلانات بتتنشر على طول من غير مراجعة قبل النشر، ورسوم التطبيق بس هي اللي بتتدفع بـ Pi، والسعر والاستلام بيتفقوا بين البائع والمشتري.',
   contact_h:'تواصل مع البائع',contact_b:'البيانات دي من الإعلان. اتفق على المعاينة والاستلام قبل أي دفع.',
   phone_reveal:'اعرض رقم البائع',phone_hidden:'الرقم بيظهر بعد ما تسجل دخول.',
   guide_t:'قبل ما تشتري',guide_1_t:'شوف الحيوان بنفسك',guide_1_b:'صورة حلوة مش بديل عن معاينة. اتفرج على الحيوان في بيته.',
@@ -979,7 +979,7 @@ en:{
   cat_all:'All',cat_dogs:'Dogs',cat_cats:'Cats',cat_pigeons:'Pigeons',cat_fish:'Ornamental fish',cat_rabbits:'Rabbits',cat_birds:'Birds',
   hero_eyebrow:'Picked this week',
   hero_h:'A home with life in it',
-  hero_p:'Cats and dogs from people in Cairo who take it seriously.',
+  hero_p:'Cats, dogs, pigeons and ornamental fish from people in Cairo who take it seriously.',
   hero_cta:'See what is listed',
   sec_curated:'Chosen with care',sec_curated_s:'Clear photos, complete details',
   sec_adopt:'Looking for a home',sec_adopt_s:'Free adoption from shelters and individuals',
@@ -1060,7 +1060,7 @@ en:{
   ph_remove:'Remove photo',en_text:'Written in English by the seller',
   back_home:'Back home',go_browse:'Browse the market',
   home_trust_t:'Why people trust ZOOX',
-  about_h:'About',about_b:'ZOOX is a pet marketplace inside Pi for cats and dogs. Listings publish immediately with no review before publishing. Only the app fees are paid in Pi; the price and the pickup are agreed between the buyer and the seller.',
+  about_h:'About',about_b:'ZOOX is a pet marketplace inside Pi: cats, dogs, pigeons, ornamental fish, rabbits and birds. Listings publish immediately with no review before publishing. Only the app fees are paid in Pi; the price and the pickup are agreed between the buyer and the seller.',
   contact_h:'Contact the seller',contact_b:'These details come from the listing. Agree on a viewing and pickup before paying.',
   phone_reveal:'Show seller number',phone_hidden:'The number appears after you sign in.',
   guide_t:'Before you buy',guide_1_t:'Meet the animal',guide_1_b:'A good photo is not a viewing. See the animal where it lives.',
@@ -1243,7 +1243,11 @@ function clk(d){
 const CATS=[
   {k:'all',ar:'الكل',en:'All',ic:'grid'},
   {k:'dogs',ar:'كلاب',en:'Dogs',ic:'dog',ph:'dog'},
-  {k:'cats',ar:'قطط',en:'Cats',ic:'cat',ph:'cat'}
+  {k:'cats',ar:'قطط',en:'Cats',ic:'cat',ph:'cat'},
+  {k:'pigeons',ar:'حمام',en:'Pigeons',ic:'pigeon',ph:'pigeon'},
+  {k:'fish',ar:'أسماك زينة',en:'Fish',ic:'fish',ph:'fish'},
+  {k:'rabbits',ar:'أرانب',en:'Rabbits',ic:'rabbit',ph:'rabbit'},
+  {k:'birds',ar:'طيور',en:'Birds',ic:'bird',ph:'bird'}
 ];
 const catOf=k=>CATS.find(c=>c.k===k)||CATS[0];
 
@@ -1415,7 +1419,7 @@ async function loadAll(){
     const real=(listings||[]).map(norm);
     ST.real=real.length;
     ST.items=real.slice();
-    if(previewOn()&&ST.real<8)ST.items=real.concat(DEMO.filter(function(d){return d.type==='cats'||d.type==='dogs'}).map(demoItem));
+    if(previewOn()&&ST.real<8)ST.items=real.concat(DEMO.map(demoItem));
   }catch(e){ST.error=(e&&e.message)||String(e)}
   ST.loading=false;paintBoot();
   try{go()}catch(e){}
