@@ -1541,11 +1541,13 @@ Deno.serve(async (q)=>{
       if (!vph) return f(400, 'BAD_FIELD', 'Send the WhatsApp number a seller can be reached on.');
       const pr0 = await db.from('profiles').select('verification_status').eq('id', sid).limit(1);
       if (pr0.error) return f(500, 'SERVER_ERROR', 'profiles read: ' + pr0.error.message, 'SERVER_ERROR_PROFILE');
+      /* profiles speak passed / failed; requests speak approved / rejected.
+         either word means this seller is already verified - never reset them. */
       const cur = s(pr0.data && pr0.data[0] ? pr0.data[0].verification_status : '');
-      if (cur === 'approved') return j(200, {
+      if (cur === 'passed' || cur === 'approved') return j(200, {
         ok: true,
         already: true,
-        status: 'approved'
+        status: 'passed'
       });
       const lastV = await db.from('verification_requests').select('id,status').eq('user_id', sid).order('created_at', {
         ascending: false

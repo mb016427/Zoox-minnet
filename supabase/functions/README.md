@@ -87,3 +87,16 @@ paid-membership flag and are untouched by this flow.
 `verification_requests` is service-role only: RLS is on with no policies, and the table
 holds the phone number, so the browser never reads it directly. The public status is
 `profiles.verification_status` (readable through the existing `profiles` read policy).
+
+### Grants the function needs
+
+`verification_requests` and `app_secrets` were created without table grants for
+`service_role`, so every read from the function answered `permission denied for table`.
+Both need:
+
+    grant select, insert, update, delete on public.verification_requests to service_role;
+    grant select on public.app_secrets to service_role;
+    revoke all on public.verification_requests from anon, authenticated;
+
+Without the `app_secrets` grant the owner check in `ownerUid()` silently reads nothing and
+every owner-only action answers NOT_OWNER, including to the owner himself.
