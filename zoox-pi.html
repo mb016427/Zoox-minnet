@@ -1097,6 +1097,7 @@ Object.assign(STR.ar,{
   vreq_rejected_t:'الطلب ماتقبلش',
   vreq_rejected_b:'سبب الرفض: {n}',
   vreq_rejected_nb:'مفيش سبب مكتوب. تقدر تبعت طلب تاني بالرقم الصح.',
+  vreq_rejected_nb2:'ماتقبلش المرة اللي فاتت. ابعت طلب تاني بالرقم الصح، أو كلّمنا تعرف السبب.',
   vreq_privacy:'مش بنطلب صور بطاقة ولا مستندات، ورقمك مش بيظهر لأي حد.',
   vreq_bad_phone:'اكتب رقم صحيح، ٨ أرقام على الأقل.',
   vreq_err:'مش قادرين نعرض حالة التوثيق دلوقتي. جرّب تحدّث الصفحة.',
@@ -1131,6 +1132,7 @@ Object.assign(STR.en,{
   vreq_rejected_t:'That request was not accepted',
   vreq_rejected_b:'Reason: {n}',
   vreq_rejected_nb:'No reason was written. You can send a new request with the right number.',
+  vreq_rejected_nb2:'It was not accepted last time. Send a new request with the right number, or ask us why.',
   vreq_privacy:'We never ask for ID photos or documents, and your number is not shown to anyone.',
   vreq_bad_phone:'Enter a valid number with at least 8 digits.',
   vreq_err:'We cannot load your verification status right now. Try refreshing.',
@@ -2419,9 +2421,9 @@ function screenVreq(){
       (rq&&rq.phone?'<div style="font-size:12px;color:var(--mut)">'+esc(t('vreq_pending_ph',{p:String(rq.phone)}))+'</div>':'')+
       '</div>'+vreqPhoneField(rq&&rq.phone?rq.phone:'')+vreqSendBtn(t('vreq_resend'));
   } else {
-    if(st==='rejected'&&rq){
-      const nn=rq.note?String(rq.note):'';
-      h+='<div class="reqnote" style="margin-top:0">'+ic('info')+'<div><b>'+esc(t('vreq_rejected_t'))+'</b>'+esc(nn?t('vreq_rejected_b',{n:nn}):t('vreq_rejected_nb'))+'</div></div>';
+    if(st==='rejected'){
+      const nn=rq&&rq.note?String(rq.note):'';
+      h+='<div class="reqnote" style="margin-top:0">'+ic('info')+'<div><b>'+esc(t('vreq_rejected_t'))+'</b>'+esc(nn?t('vreq_rejected_b',{n:nn}):(rq?t('vreq_rejected_nb'):t('vreq_rejected_nb2')))+'</div></div>';
     }
     h+='<div class="note" style="flex-direction:column;align-items:flex-start;gap:8px;padding:16px;margin-top:'+(st==='rejected'?'14px':'0')+'">'+
       ic('shield')+'<b style="font-size:15px">'+esc(t('vreq_what_t'))+'</b>'+
