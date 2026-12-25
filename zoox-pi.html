@@ -2410,7 +2410,7 @@ function screenVreq(){
       '<div style="display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink)">'+ic('check')+esc(t('vreq_approved_t'))+'</div>'+
       '<div style="margin-top:8px;font-size:13px;line-height:1.8;color:var(--ink2)">'+esc(t('vreq_approved_b',{d:d?' '+d:''}))+'</div>'+
       '<div style="margin-top:12px"><span class="vchip">'+ic('verified','i xs')+esc(L('موثّق','Verified'))+'</span></div></div>'+
-      '<div class="reqnote" style="margin-top:14px">'+ic('shield')+'<div><b>'+esc(t('vreq_what_t'))+'</b>'+esc(t('vreq_what_b'))+'</div></div>';
+      '<div class="note" style="margin-top:14px">'+ic('shield')+'<div><b>'+esc(t('vreq_what_t'))+'</b>'+esc(t('vreq_what_b'))+'</div></div>';
   } else if(st==='pending'){
     const d=rq&&rq.created_at?clk2(rq.created_at):'';
     h+='<div class="note" style="flex-direction:column;align-items:flex-start;gap:8px;padding:16px">'+ic('info')+
