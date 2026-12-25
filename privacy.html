@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F4A35">
 <title>سياسة الخصوصية · ZOOX | Privacy Policy</title>
-<meta name="description" content="ZOOX · Privacy · الخصوصية">
+<meta name="description" content="ZOOX · Privacy Policy · سياسة الخصوصية">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F4A35'/%3E%3Ccircle cx='16' cy='17' r='6.5' fill='none' stroke='%23E0902A' stroke-width='3'/%3E%3Cpath d='M11.5 9.6l3 1.2-2 1.9zM20.5 9.6l-3 1.2 2 1.9z' fill='%23E0902A'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -22,11 +22,6 @@ body{
 }
 a{color:var(--forest2);text-decoration:none}
 .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 22px}
-
-/* draft strip: delete before publishing */
-.notice{background:#FBF3DF;border-bottom:1px solid #EBD9AE;color:#5A4A22;font-size:12.5px;line-height:1.65;padding:9px 22px;text-align:center}
-.notice b{font-weight:800}
-.notice .ph{background:#F3E2BC;border-radius:6px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;display:inline-block;unicode-bidi:isolate}
 
 header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:12px;padding:13px 0}
@@ -50,6 +45,7 @@ h1{font-size:33px;line-height:1.25;letter-spacing:-.02em;margin:10px 0 8px;color
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 12px;
   box-shadow:0 1px 2px rgba(18,36,28,.03),0 12px 30px rgba(18,36,28,.04)}
 .card h2{font-size:17px;line-height:1.45;font-weight:800;color:var(--forest);margin:24px 0 8px}
+.card h3{font-size:14.5px;line-height:1.5;font-weight:800;color:var(--ink);margin:18px 0 4px}
 .card h2:first-child{margin-top:0}
 .card p{margin:0 0 12px;color:var(--ink2)}
 .card ul{margin:0 0 14px;padding:0;list-style:none}
@@ -62,6 +58,14 @@ bdi{white-space:nowrap}
   border-radius:14px;padding:13px 15px;margin:0 0 20px}
 .callout svg{flex:none;width:21px;height:21px;margin-top:2px}
 .callout p{margin:0;color:#12362A;font-weight:600;font-size:14.5px;line-height:1.6}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:13px 15px;background:#FFFDF8}
+.box .lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.box.pub .lab{color:#8A6B25}
+.box.priv .lab{color:var(--forest)}
+.box p{margin:0;font-size:14px;line-height:1.6}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
 
 .contact{margin:16px 0 8px;background:#FBF3DF;border:1px solid #EBD9AE;border-radius:14px;padding:13px 16px}
 .contact .lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6B25;margin:0 0 4px}
@@ -121,109 +125,290 @@ footer .dot{color:#C9C0AC}
 <section id="ar" dir="rtl" lang="ar">
   <p class="kicker">ZOOX · سوق القطط والكلاب</p>
   <h1>سياسة الخصوصية</h1>
-  <p class="meta">سارية من 4 ديسمبر 2026</p>
-  <p class="lead">ZOOX تطبيق سوق للقطط والكلاب، بيشتغل جوه <bdi>Pi Browser</bdi> وبيستخدم تسجيل الدخول بحساب Pi. الصفحة دي بتوضح إيه البيانات اللي بناخدها، وليه، وفين بتتخزن.</p>
+  <p class="meta">سارية من 25 ديسمبر 2026 · النسخة 2 · بتحل محل نسخة 4 ديسمبر 2026</p>
+  <p class="lead">ZOOX سوق للقطط والكلاب والحمام وأسماك الزينة والأرانب والطيور، شغال جوه <bdi>Pi Browser</bdi> وبتدخل عليه بحساب Pi. الصفحة دي بتقول بالظبط إيه البيانات اللي بناخدها، وليه، وفين بتتخزن، ومين يقدر يشوفها، وإيه اللي تقدر تطلبه مننا.</p>
 
   <div class="card">
-    <h2>البيانات اللي بنجمعها</h2>
-    <p>لما تسجل الدخول بحساب Pi، بناخد تلات حاجات بس:</p>
-    <ul>
-      <li>اسم المستخدم بتاعك على Pi (<bdi>username</bdi>)</li>
-      <li>معرّف المستخدم بتاعك على Pi (<bdi>uid</bdi>)</li>
-      <li>تاريخ ووقت أول مرة دخلت فيها التطبيق</li>
-    </ul>
-    <p>مش بناخد إيميل، ولا رقم تليفون، ولا كلمة سر، ولا أي بيانات كارت أو دفع.</p>
-
-    <h2>ليه بنجمعها</h2>
-    <ul>
-      <li>عشان نسجّل دخولك ونفتكرك في المرة الجاية.</li>
-      <li>عشان نعرف إنك استخدمت التطبيق.</li>
-    </ul>
-    <p>مفيش استخدام تاني.</p>
-
-    <h2>فين بتتخزن</h2>
-    <p>في قاعدة بيانات على <bdi>Supabase</bdi>، ودي خدمة استضافة قواعد بيانات على السحابة. الوصول للبيانات مقصور على صاحب التطبيق.</p>
-
-    <h2>مش بنبيع ولا بنشارك</h2>
     <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="#0F4A35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 5 6v5.2c0 4.4 3 8.1 7 9.3 4-1.2 7-4.9 7-9.3V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
-      <p>مش بنبيع بياناتك، ومش بنشاركها مع أي طرف تالت لأغراض تسويق أو إعلانات. التطبيق مافيهوش أدوات تحليل أو تتبع إعلاني، وكل اتصال خارجي ليه سببه واضح: قاعدة بياناتنا، و<bdi>Pi SDK</bdi> بتاع <bdi>Pi Network</bdi> عشان تسجيل الدخول.</p>
+      <p>باختصار: بنحفظ اسم المستخدم بتاعك على Pi ومعرّفك، واللي بتنشره، والرسايل اللي بتبعتها، والمدفوعات اللي بتدفعها لخدمات التطبيق. إعلاناتك ظاهرة للناس. مش بنبيع بياناتك، ومفيش إعلانات، ومفيش أدوات تتبع أو تحليل.</p>
     </div>
 
-    <h2>مدة الحفظ والحذف</h2>
-    <p>بنحتفظ بسجلك طول ما حسابك مستخدم. لو عايز نمسحه، ابعت لنا على الإيميل اللي تحت وهنمسح بياناتك في مدة أقصاها 30 يوم، وهنرد عليك بتأكيد.</p>
+    <h2>مين المسؤول عن البيانات</h2>
+    <p>ZOOX بيطوره ويشغله مطور مستقل مقيم في مصر، وهو المسؤول عن البيانات اللي التطبيق بيحفظها. التواصل في آخر الصفحة.</p>
 
-    <h2>حقوقك</h2>
-    <p>تقدر تطلب نسخة من البيانات اللي عندنا عنك، أو تصحيحها، أو حذفها في أي وقت. كلمنا على نفس الإيميل.</p>
+    <h2>البيانات اللي بنجمعها</h2>
+
+    <h3>من تسجيل الدخول بحساب Pi</h3>
+    <ul>
+      <li>معرّف المستخدم بتاعك على Pi (<bdi>uid</bdi>) واسم المستخدم (<bdi>username</bdi>).</li>
+      <li>رمز دخول (<bdi>access token</bdi>) بيرجعه Pi للتطبيق. الرمز ده بيتخزن على جهازك بس، وبينتهي بعد 7 أيام، وعمره ما بيتحفظ في قاعدة بياناتنا.</li>
+    </ul>
+
+    <h3>الملف الشخصي</h3>
+    <ul>
+      <li>الاسم اللي بتختاره يظهر للناس، والمدينة، والدولة. الحقول دي اختيارية.</li>
+      <li>حالة العضوية المدفوعة وتاريخ انتهائها، وتقييمك وعدد التقييمات اللي عليك.</li>
+    </ul>
+
+    <h3>الإعلانات</h3>
+    <ul>
+      <li>العنوان، ونوع الحيوان، والسلالة، والمدينة، والدولة، والسعر بالـ Pi، والعمر بالشهور، والجنس، وهل متطعم ولا لأ، والوصف.</li>
+      <li>لحد 6 صور بترفعها.</li>
+      <li>رقم تليفون للتواصل لو انت اخترت تكتبه. الحقل ده اختياري، ولو كتبته هيظهر مع الإعلان لأي حد.</li>
+    </ul>
+
+    <h3>الرسايل والعروض</h3>
+    <ul>
+      <li>نص الرسالة (لحد 1000 حرف)، ومين بعتها ومين مستلمها، والإعلان اللي هي عنه، ووقت الإرسال ووقت القراءة.</li>
+      <li>العروض: المبلغ بالـ Pi، والملاحظة اللي بتكتبها، وحالة العرض (منتظر، مقبول، مرفوض).</li>
+    </ul>
+
+    <h3>التقييمات والبلاغات</h3>
+    <ul>
+      <li>التقييم: عدد النجوم والنص اللي بتكتبه عن البائع.</li>
+      <li>البلاغ: اللي اتبلغ عنه، وسببه، والملاحظة اللي بتكتبها.</li>
+    </ul>
+
+    <h3>حاجات تانية جوه التطبيق</h3>
+    <ul>
+      <li>عمليات البحث المحفوظة: الاسم اللي بتديهالها، وكلمة البحث، وهل التنبيهات شغالة ولا لأ.</li>
+      <li>الإشعارات اللي التطبيق بيولّدها ليك (زي رسالة جديدة أو عرض جديد).</li>
+      <li>مشاهدات الإعلانات: بنسجل إن إعلان معين اتشاف، وبواسطة مين، وفي أي يوم، مرة واحدة في اليوم للعرض الواحد. ده عشان عدّاد المشاهدات ما يتضخمش.</li>
+    </ul>
+
+    <h3>المدفوعات</h3>
+    <ul>
+      <li>بنحفظ رقم عملية الدفع اللي Pi بيرجعه، والإعلان، والمبلغ، والوصف اللي بيظهر في المحفظة، وحالة العملية.</li>
+      <li>إحنا مش بنشوف ومش بنحفظ مفاتيح محفظتك ولا كلمة الاسترداد بتاعتك ولا أي بيانات كارت أو بنك. Pi Network هو اللي بيعالج الدفع.</li>
+    </ul>
+
+    <h3>على جهازك</h3>
+    <ul>
+      <li>بيانات جلستك (المعرّف، واسم المستخدم، والرمز، وتاريخ الانتهاء) عشان تفضل داخل.</li>
+      <li>مسودة الإعلان والصور اللي اخترتها، وانت لسه بتكتب الإعلان.</li>
+      <li>اختيار اللغة، وعلامة يومية بسيطة عشان المشاهدة تتعد مرة واحدة.</li>
+    </ul>
+
+    <h2>إيه اللي الناس تشوفه وإيه اللي مش بتشوفه</h2>
+    <div class="two">
+      <div class="box pub"><p class="lab">ظاهر لأي حد</p><p>الإعلانات وصورها، والسعر، وتفاصيل الحيوان، والمدينة، والوصف، والاسم اللي بيظهر للبائع، وشارة العضوية، والتقييم وعدد التقييمات، ورقم التليفون لو البائع كتبه. الحاجات دي أي حد يقدر يقراها، حتى من بره التطبيق.</p></div>
+      <div class="box priv"><p class="lab">خاص</p><p>الرسايل والعروض بينك وبين الطرف التاني في المحادثة. البلاغات وملاحظاتها بتوصل لصاحب التطبيق بس. رمز الدخول بتاع Pi بيفضل على جهازك.</p></div>
+    </div>
+    <p>عشان نقدر نتعامل مع بلاغ أو مشكلة، صاحب التطبيق عنده وصول لقاعدة البيانات، وممكن يقرا المحادثة المرتبطة ببلاغ وقت التحقيق فيه.</p>
+
+    <h2>ليه بنستخدم البيانات</h2>
+    <ul>
+      <li>عشان تسجل دخول وتفضل داخل، وتنشر إعلان وتعدله أو تمسحه.</li>
+      <li>عشان السوق يشتغل: البحث، والفلاتر، والمحفوظات، والرسايل، والعروض، والتقييمات، والإشعارات، والبلاغات.</li>
+      <li>عشان نستلم مدفوعات خدمات التطبيق (العضوية السنوية، وتثبيت الإعلان، والإعلان المميز، وعمولة البيع) ونطابقها مع الإعلان.</li>
+      <li>عشان نحمي المستخدمين: منع الاحتيال، والتعامل مع البلاغات، وتنفيذ الشروط.</li>
+      <li>عشان ننفذ التزامات قانونية لو طُلبت مننا.</li>
+    </ul>
+
+    <h2>إيه اللي عمرنا ما بنعمله</h2>
+    <ul>
+      <li>مش بنبيع بياناتك، ومش بنشاركها مع أي حد لأغراض تسويق أو إعلانات.</li>
+      <li>مفيش أدوات تحليل أو تتبع إعلاني جوه التطبيق، ومفيش بيكسل ولا <bdi>SDK</bdi> إعلانات.</li>
+      <li>مش بنبعت رسايل تسويق على تليفونك أو إيميلك، لأننا أصلاً مش بناخدهم.</li>
+    </ul>
+
+    <h2>مين بنشارك البيانات معاه</h2>
+    <ul>
+      <li><bdi>Supabase</bdi>: قاعدة البيانات وتخزين الصور. الوصول ليها مقصور على صاحب التطبيق ومفاتيحها على السيرفر مش في المتصفح.</li>
+      <li><bdi>Pi Network</bdi>: تسجيل الدخول ومعالجة المدفوعات، من خلال <bdi>Pi SDK</bdi>. Pi بتتعامل مع بيانات حسابك حسب سياستها هي.</li>
+    </ul>
+    <p>مفيش طرف تالت تاني. ممكن نكشف بيانات لو القانون ألزمنا، أو لو ده ضروري لحماية مستخدم من ضرر واضح.</p>
+
+    <h2>فين بتتخزن وقد تتنقل فين</h2>
+    <p>البيانات بتتخزن على سيرفرات <bdi>Supabase</bdi> السحابية، وممكن تكون خارج مصر. المدفوعات بتحصل على شبكة Pi. بنستخدم اتصال مشفر (<bdi>HTTPS</bdi>) في كل التعاملات.</p>
+
+    <h2>مدة الحفظ</h2>
+    <ul>
+      <li>بيانات حسابك: طول ما حسابك مستخدم.</li>
+      <li>الإعلانات: لحد ما تمسحها أو تمسح حسابك.</li>
+      <li>الرسايل: طول ما المحادثة موجودة.</li>
+      <li>البلاغات: بنحتفظ بيها مدة معقولة بعد ما تتقفل، عشان نرجع لها لو تكرر نفس الشخص.</li>
+      <li>سجلات المدفوعات: بنحتفظ بيها للمحاسبة وتسوية العمولات.</li>
+    </ul>
+
+    <h2>حذف بياناتك وحقوقك</h2>
+    <p>تقدر في أي وقت تطلب:</p>
+    <ul>
+      <li>نسخة من البيانات اللي عندنا عنك.</li>
+      <li>تصحيح أي بيانات غلط.</li>
+      <li>حذف حسابك وبياناتك.</li>
+      <li>توقف استخدام معين للبيانات، أو تعترض عليه.</li>
+      <li>سحب موافقتك على أي حاجة اختيارية، زي رقم التليفون.</li>
+    </ul>
+    <p>ابعت الطلب على الإيميل اللي تحت، وهنرد في مدة أقصاها 30 يوم، وهنأكدلك لما الحذف يتم. ولو انت في مكان بيضمن لك حق الشكوى، تقدر تشتكي للجهة المختصة في بلدك.</p>
 
     <h2>الأطفال</h2>
-    <p>التطبيق مش موجه للأطفال. استخدام Pi محتاج حساب <bdi>Pioneer</bdi> متحقق (<bdi>KYC</bdi>)، وده متاح لسن 18 سنة أو أكتر.</p>
+    <p>التطبيق مش موجه للأطفال. استخدام Pi محتاج حساب <bdi>Pioneer</bdi> متحقق (<bdi>KYC</bdi>)، وده متاح لسن 18 سنة أو أكتر. لو عرفنا إن فيه بيانات طفل وصلت لنا بالغلط، هنمسحها.</p>
+
+    <h2>العضوية والتوثيق</h2>
+    <p>الشارة اللي بتظهر جنب الاسم دلوقتي هي <b>عضوية مدفوعة سنوية</b> بتتدفع بالـ Pi، ومعناها إن العضو دفع الاشتراك، مش إننا راجعنا هويته. لو التطبيق شغّل خدمة توثيق هوية للبائع بعدين، هنحدّث الصفحة دي قبل ما تتفعل.</p>
+
+    <h2>الأمان</h2>
+    <p>الوصول لقاعدة البيانات مقصور على صاحب التطبيق، والمفاتيح الحساسة على السيرفر، والاتصالات مشفرة. مفيش نظام آمن 100%، لكن بنتعامل مع البيانات على إنها مسؤولية، وبنراجع الصلاحيات.</p>
 
     <h2>تغييرات على السياسة</h2>
-    <p>لو السياسة اتغيرت، هنحدّث الصفحة دي وهنغيّر تاريخ السريان اللي فوق. استخدامك للتطبيق بعد التغيير معناه إنك موافق على النسخة الجديدة.</p>
+    <p>لو السياسة اتغيرت، هنحدّث الصفحة دي وهنغيّر التاريخ اللي فوق. التغيير الجوهري هنعلن عنه جوه التطبيق. استخدامك للتطبيق بعد التغيير معناه إنك موافق على النسخة الجديدة.</p>
 
     <h2>التواصل</h2>
-    <p>لأي سؤال عن بياناتك:</p>
+    <p>لأي سؤال عن بياناتك أو لطلب حذف:</p>
     <div class="contact"><p class="lab"><bdi>Email</bdi></p><a href="mailto:mb016427@gmail.com">mb016427@gmail.com</a></div>
   </div>
 </section>
+
 <div class="divider"></div>
 
 <section id="en" dir="ltr" lang="en">
-  <p class="kicker">ZOOX · Cats &amp; dogs marketplace</p>
+  <p class="kicker">ZOOX · Pet marketplace</p>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective 4 December 2026</p>
-  <p class="lead">ZOOX is a marketplace for cats and dogs that runs inside Pi Browser and uses Pi Sign-In. This page says what we collect, why, and where it is kept.</p>
+  <p class="meta">Effective 25 December 2026 · Version 2 · replaces the version dated 4 December 2026</p>
+  <p class="lead">ZOOX is a marketplace for cats, dogs, pigeons, ornamental fish, rabbits and birds. It runs inside Pi Browser and you sign in with your Pi account. This page states exactly what we collect, why, where it is kept, who can see it, and what you can ask us to do with it.</p>
 
   <div class="card">
-    <h2>What we collect</h2>
-    <p>When you sign in with your Pi account we receive and store three things:</p>
-    <ul>
-      <li>your Pi username</li>
-      <li>your Pi user ID (uid)</li>
-      <li>the date and time you first opened the app</li>
-    </ul>
-    <p>We do not collect your email, your phone number, your password, or any card or payment details.</p>
-
-    <h2>Why we collect it</h2>
-    <ul>
-      <li>to sign you in and recognise you next time</li>
-      <li>to know that you have used the app</li>
-    </ul>
-    <p>Nothing else.</p>
-
-    <h2>Where it is stored</h2>
-    <p>In a database hosted on Supabase, a cloud database service. Access is limited to the app owner.</p>
-
-    <h2>We do not sell or share it</h2>
     <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="#0F4A35" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 5 6v5.2c0 4.4 3 8.1 7 9.3 4-1.2 7-4.9 7-9.3V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
-      <p>We do not sell your data and we do not share it with any third party for marketing or advertising. The app has no analytics and no ad trackers. Its only external connections are to our database and to Pi Network's own SDK, which handles sign-in.</p>
+      <p>The short version: we keep your Pi username and uid, what you post, the messages you send, and the payments you make for app services. Your listings are public. We do not sell your data, we run no ads, and the app has no analytics or tracking tools.</p>
     </div>
 
-    <h2>How long we keep it, and deletion</h2>
-    <p>We keep your record for as long as your account is in use. To have it deleted, email the address below and we will delete your data within 30 days and confirm back to you.</p>
+    <h2>Who is responsible</h2>
+    <p>ZOOX is built and operated by an independent developer based in Egypt, who is responsible for the data the app stores. Contact details are at the end of this page.</p>
 
-    <h2>Your rights</h2>
-    <p>You can ask for a copy of the data we hold about you, ask us to correct it, or ask us to delete it at any time. Write to the same address.</p>
+    <h2>What we collect</h2>
+
+    <h3>From Pi Sign-In</h3>
+    <ul>
+      <li>Your Pi user ID (<bdi>uid</bdi>) and your Pi username.</li>
+      <li>An access token that Pi returns to the app. It is kept on your device only, it expires after 7 days, and it is never written to our database.</li>
+    </ul>
+
+    <h3>Your profile</h3>
+    <ul>
+      <li>The display name you choose, your city and your country. These fields are optional.</li>
+      <li>Your paid membership status and its expiry date, and your seller rating and review count.</li>
+    </ul>
+
+    <h3>Listings</h3>
+    <ul>
+      <li>Title, animal type, breed, city, country, price in Pi, age in months, sex, whether the animal is vaccinated, and the description.</li>
+      <li>Up to 6 photos you upload.</li>
+      <li>A contact phone number, if you choose to type one. It is optional, and if you add it, it is shown with the listing to anyone.</li>
+    </ul>
+
+    <h3>Messages and offers</h3>
+    <ul>
+      <li>Message text (up to 1,000 characters), who sent it, who received it, which listing it is about, when it was sent and when it was read.</li>
+      <li>Offers: the amount in Pi, any note you write, and the status of the offer (pending, accepted, declined).</li>
+    </ul>
+
+    <h3>Reviews and reports</h3>
+    <ul>
+      <li>A review: the star rating and the text you write about a seller.</li>
+      <li>A report: what was reported, the reason, and any note you write.</li>
+    </ul>
+
+    <h3>Other things inside the app</h3>
+    <ul>
+      <li>Saved searches: the label you give, the search query, and whether alerts are on.</li>
+      <li>Notifications the app generates for you, such as a new message or a new offer.</li>
+      <li>Listing views: that a listing was viewed, by which account, and on which day, recorded once per listing per viewer per day so view counts are not inflated.</li>
+    </ul>
+
+    <h3>Payments</h3>
+    <ul>
+      <li>The Pi payment identifier, the listing, the amount, the memo that appears in your wallet, and the status of the payment.</li>
+      <li>We never see or store your wallet keys, your passphrase, or any card or bank details. Pi Network processes the payment.</li>
+    </ul>
+
+    <h3>On your device</h3>
+    <ul>
+      <li>Your session (user ID, username, token and expiry) so you stay signed in.</li>
+      <li>Your draft listing and the photos you picked, while you are writing a listing.</li>
+      <li>Your language choice, and a small daily flag so a view is counted once.</li>
+    </ul>
+
+    <h2>What others can see, and what they cannot</h2>
+    <div class="two">
+      <div class="box pub"><p class="lab">Public</p><p>Listings and their photos, the price, the animal details, the city, the description, the seller's display name, the membership badge, the rating and review count, and the phone number if the seller added one. Anyone can read these, including people outside the app.</p></div>
+      <div class="box priv"><p class="lab">Private</p><p>Messages and offers are visible to you and the other person in the conversation. Reports and their notes go to the app owner only. Your Pi access token stays on your device.</p></div>
+    </div>
+    <p>To be able to handle a report or a dispute, the app owner has access to the database and may read the conversation connected to a report while investigating it.</p>
+
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To sign you in, keep you signed in, and let you publish, edit and remove listings.</li>
+      <li>To run the marketplace: search, filters, saved items, messages, offers, reviews, notifications and reports.</li>
+      <li>To take payments for app services (the annual membership, a listing boost, a featured listing, and the sale fee) and match them to the right listing.</li>
+      <li>To keep people safe: preventing fraud, handling reports, and enforcing the terms.</li>
+      <li>To meet a legal obligation where one applies to us.</li>
+    </ul>
+
+    <h2>What we never do</h2>
+    <ul>
+      <li>We do not sell your data and we do not share it with anyone for marketing or advertising.</li>
+      <li>The app has no analytics, no ad trackers, no pixels and no advertising SDKs.</li>
+      <li>We do not send marketing to your phone or email, because we do not collect them.</li>
+    </ul>
+
+    <h2>Who we share it with</h2>
+    <ul>
+      <li><bdi>Supabase</bdi>: our database and image storage. Access is limited to the app owner and its keys sit on the server, not in the browser.</li>
+      <li><bdi>Pi Network</bdi>: sign-in and payment processing, through the <bdi>Pi SDK</bdi>. Pi handles your account data under its own policy.</li>
+    </ul>
+    <p>There is no one else. We may disclose data if the law requires it, or where it is necessary to protect a user from clear harm.</p>
+
+    <h2>Where it is stored, and transfers</h2>
+    <p>Data is stored on Supabase cloud servers, which may be outside Egypt. Payments happen on the Pi network. All traffic uses an encrypted connection (<bdi>HTTPS</bdi>).</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>Account data: for as long as your account is in use.</li>
+      <li>Listings: until you delete them or delete your account.</li>
+      <li>Messages: for as long as the conversation exists.</li>
+      <li>Reports: for a reasonable period after they are closed, so we can spot a repeat offender.</li>
+      <li>Payment records: kept for accounting and fee settlement.</li>
+    </ul>
+
+    <h2>Deleting your data, and your rights</h2>
+    <p>At any time you can ask us to:</p>
+    <ul>
+      <li>give you a copy of the data we hold about you;</li>
+      <li>correct anything that is wrong;</li>
+      <li>delete your account and your data;</li>
+      <li>stop a particular use of your data, or object to it;</li>
+      <li>withdraw consent for anything optional, such as the phone number.</li>
+    </ul>
+    <p>Email the address below and we will reply within 30 days at most, and confirm when a deletion is done. If the law where you live gives you the right to complain, you can complain to your local data protection authority.</p>
 
     <h2>Children</h2>
-    <p>The app is not aimed at children. Using Pi requires a verified Pioneer account, which is available to people aged 18 and over.</p>
+    <p>The app is not for children. Using Pi requires a verified Pioneer account (<bdi>KYC</bdi>), which is available from age 18. If we learn that a child's data reached us by mistake, we delete it.</p>
+
+    <h2>Membership and verification</h2>
+    <p>The badge next to a name today is an <b>annual paid membership</b> bought with Pi. It means the member paid the subscription; it does not mean we have checked their identity. If the app later launches identity verification for sellers, this page will be updated before that goes live.</p>
+
+    <h2>Security</h2>
+    <p>Database access is limited to the app owner, sensitive keys live on the server, and connections are encrypted. No system is perfectly secure, but we treat this data as a responsibility and review who can reach it.</p>
 
     <h2>Changes to this policy</h2>
-    <p>If this policy changes we will update this page and the effective date above. Using the app after a change means you accept the updated version.</p>
+    <p>If the policy changes we update this page and the date at the top. A material change will be announced inside the app. Using the app after a change means you accept the new version.</p>
 
     <h2>Contact</h2>
-    <p>For any question about your data:</p>
-    <div class="contact"><p class="lab">Email</p><a href="mailto:mb016427@gmail.com">mb016427@gmail.com</a></div>
+    <p>For any question about your data, or to request deletion:</p>
+    <div class="contact"><p class="lab"><bdi>Email</bdi></p><a href="mailto:mb016427@gmail.com">mb016427@gmail.com</a></div>
   </div>
 </section>
-
 </main>
+
 <footer><div class="wrap frow">
-  <span dir="ltr">© 2026 ZOOX</span>
+  <a href="./">ZOOX</a><span class="dot">·</span>
+  <a href="terms.html">Terms · الشروط</a><span class="dot">·</span>
+  <a href="#ar">العربية</a><span class="dot">·</span>
+  <a href="#en">English</a>
   <span class="sp"></span>
-  <a href="privacy.html">سياسة الخصوصية</a>
-  <span class="dot">·</span>
-  <a href="terms.html">الشروط والأحكام</a>
+  <span>© 2026 ZOOX</span>
 </div></footer>
+
 </body>
 </html>
