@@ -1677,8 +1677,9 @@ Deno.serve(async (q)=>{
         note: noteV || null
       }).eq('id', ridV).select('id').limit(1);
       if (upV2.error) return f(500, 'SERVER_ERROR', 'verification update: ' + upV2.error.message, 'SERVER_ERROR_VERIFY');
+      /* profiles.verification_status has its own vocabulary: passed / failed */
       const upP2 = await db.from('profiles').update({
-        verification_status: decV
+        verification_status: decV === 'approved' ? 'passed' : 'failed'
       }).eq('id', String(R0V.user_id)).select('id').limit(1);
       if (upP2.error) return f(500, 'SERVER_ERROR', 'profiles update: ' + upP2.error.message, 'SERVER_ERROR_PROFILE');
       return j(200, {

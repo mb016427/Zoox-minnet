@@ -1311,7 +1311,7 @@ function isVer(p){
 const VERIFY_LIVE=true;
 function vStat(s){return String((s&&s.vst)||'not_started')}
 function vChip(s){
-  if(VERIFY_LIVE&&vStat(s)==='approved')return '<span class="vchip">'+ic('verified','i xs')+esc(L('موثّق','Verified'))+'</span>';
+  if(VERIFY_LIVE&&vStat(s)==='passed')return '<span class="vchip">'+ic('verified','i xs')+esc(L('موثّق','Verified'))+'</span>';
   return '<span class="nvchip">'+esc(L('غير موثّق','Not verified'))+'</span>';
 }
 function sellerRec(sid){
@@ -2325,9 +2325,16 @@ function screenReports(){
 
 /* ---------- seller verification: seller side ---------- */
 let MYV={state:'idle',status:'',req:null,err:''};
+/* profiles.verification_status speaks passed / failed; the screen speaks approved / rejected */
+function vreqNorm(st){
+  const v=String(st||'');
+  if(v==='passed')return 'approved';
+  if(v==='failed')return 'rejected';
+  return v||'not_started';
+}
 function vreqStatus(){
-  if(MYV.state==='ready'&&MYV.status)return MYV.status;
-  if(ACC.state==='ready'&&ACC.p&&ACC.p.verification_status)return String(ACC.p.verification_status);
+  if(MYV.state==='ready'&&MYV.status)return vreqNorm(MYV.status);
+  if(ACC.state==='ready'&&ACC.p&&ACC.p.verification_status)return vreqNorm(ACC.p.verification_status);
   return 'not_started';
 }
 function vreqRowSub(){
@@ -2395,7 +2402,7 @@ function screenVreq(){
     h+='<div style="padding:34px 20px;text-align:center;color:var(--mut);font-size:13px"><span class="spin"></span></div><div class="gap"></div>';
     return [h,'m'];
   }
-  const st=MYV.status||'not_started', rq=MYV.req||null;
+  const st=vreqNorm(MYV.status), rq=MYV.req||null;
   h+='<div class="wrap" style="padding-top:10px">';
   if(st==='approved'){
     const d=rq&&rq.reviewed_at?clk2(rq.reviewed_at):'';
