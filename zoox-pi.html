@@ -2347,8 +2347,10 @@ function vreqLoad(force){
     MYV={state:'ready',status:String((j&&j.status)||'not_started'),req:(j&&j.request)||null,err:''};go();
   }).catch(function(e){
     /* the status itself is a public profile field, so the screen still tells the truth without a session */
-    zGet('/profiles',{select:'verification_status',pi_uid:'eq.'+String(u.uid||''),limit:'1'}).then(function(rows){
-      const r=(rows&&rows[0])||null;
+    zGet('/profiles',{select:'id,username,verification_status,created_at',order:'created_at.asc',limit:'200'}).then(function(rows){
+      const un=String(u.username||'');
+      const mine=(rows||[]).filter(function(r){return String(r.username||'')===un});
+      const r=mine.length?mine[0]:null;
       MYV={state:'ready',status:String((r&&r.verification_status)||'not_started'),req:null,err:String((e&&(e.hint||e.message))||e)};go();
     }).catch(function(){
       MYV={state:'err',status:'',req:null,err:String((e&&(e.hint||e.message))||e)};go();
